@@ -93,7 +93,7 @@
   "schema_sha256": "a0673f4c3f531961139633f5ce634d111ddc6fcdd5d695775b92d16184b2cf17",
   "source_files_sha256": {
     ".github/workflows/huggingface-space.yml": "e4e3fd36d331045c93e5c1d4b462e99f41a994e2881f3600c4bd9e60876b1faa",
-    ".github/workflows/tests.yml": "2c037208f8d383d834a84287e69d7102ccd070e5ee79007d5157b8923f7952e9",
+    ".github/workflows/tests.yml": "8d3e84f19aeea512d13b2b441d44fd8771521c112b3de184f0210582ef46142b",
     "Dockerfile": "277ab0717a8172723e47116d79fac59023eea974aaa7b7665135717d34accc01",
     "pyproject.toml": "dd6de982922a7655e667b77558337ca0754afb71eecd16da42ad4ed71f185a79",
     "requirements-integration.lock": "a07961af237437505e654d3f873924bf96f7ec0702d5a1b37c15a6becf4949f6",
@@ -157,7 +157,7 @@
     "src/xblago/integrations/static/sw.js": "a7f8817b4b4ea0ff898b072ba9d464fc4a110d7f24774050238136b0f91dc2ed",
     "src/xblago/integrations/telegram.py": "2e94e93ffdf009932baab78cb6102c4df3538ec289470ec6f87f9793090e26cf",
     "src/xblago/integrations/web.py": "8b564af00a67ed5256d01585cae9355177e3fdea479784b4d0341a7b51a175fd",
-    "tests/browser_living_recipient.py": "83d98759ef286076ae5180af1290b521709c53d90835fdbac6b4c2513cf55a7f",
+    "tests/browser_living_recipient.py": "7944c6bcbfac3b24a68ce39c6551764d8d30f2f2bb7071a59b01e00ec42aa367",
     "tests/test_agent_context.py": "81ebac8675f8a43c6e47b414678d9f5db2aaf7ff3698254916672154e03242ac",
     "tests/test_agent_context_live_check.py": "16fb9508dd61ef2fe5a74254928c916d1cfc2586a2f54bd5524117af549e9dd4",
     "tests/test_asset_registry.py": "df7db586725ed1c3d377a16201161e6a7987ca322466b9af1bf5ab29548cfb39",

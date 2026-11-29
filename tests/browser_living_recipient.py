@@ -2,6 +2,7 @@
 import os
 
 from test_living_consent_lab import ConsentHTTPTests
+from tools.living_consent_lab import PASSWORD, ROLES
 
 
 class RecipientBrowserTests(ConsentHTTPTests):
@@ -25,6 +26,7 @@ class RecipientBrowserTests(ConsentHTTPTests):
             card = page.locator('#inbox button')
             task = page.locator('#task')
             offer = page.locator('#offer-area')
+
             def assert_cleared():
                 for field in ('task', 'referrer', 'receipt'):
                     expect(page.locator('#' + field)).to_have_text('')
@@ -35,15 +37,17 @@ class RecipientBrowserTests(ConsentHTTPTests):
             # Returning to the same scenario must still discard the old open.
             held = []
             def hold(route):
-                held.append((route, route.fetch()))
+                held.append(route)
             page.route('**/api/action', hold)
             with page.expect_request('**/api/action'):
                 card.click()
+            page.wait_for_function("document.querySelector('#opened').hidden")
+            self.assertEqual(len(held), 1)
+            route = held[0]
+            response = route.fetch()
             scenario.select_option('revoke')
             scenario.select_option('positive')
             expect(card).to_be_visible()
-            self.assertEqual(len(held), 1)
-            route, response = held[0]
             self.assertEqual(response.status, 200)
             with page.expect_event('requestfinished', predicate=lambda r: r.url.endswith('/api/action')):
                 route.fulfill(response=response)
