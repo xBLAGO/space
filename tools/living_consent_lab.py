@@ -265,17 +265,14 @@ class Lab:
                             'authorizations': ['BRIDGE', 'адресация', 'INVITE_ONCE', 'локальная очередь']}
         # Recipient actions resolve only a delivery addressed to THIS identity;
         # a guessed ID never selects another role or the server's owner token.
-        if action == 'open':
-            with self.s.tx(token) as (db, _, c):
-                _, ds = self.s.root(db, d['id'], kind='INVITATION_DELIVERY')
-                _, bs = self.s.root(db, ds['bridge_id'], kind='BRIDGE')
-                _, ps = self.s.root(db, bs['permission_id'], kind='NEED_PERMISSION')
-                if bs['recipient_id'] != uid or ps['need_id'] != need: raise ApiError(404, 'Приглашение недоступно')
-            return LocalPullAdapter(self.s).deliver(token, d['id'])
         with self.s.tx(token) as (db, _, c):
             _, delivery = self.s.root(db, d['id'], kind='INVITATION_DELIVERY')
             bridge, state = self.s.root(db, delivery['bridge_id'], kind='BRIDGE')
-            if state['recipient_id'] != uid: raise ApiError(404, 'Приглашение недоступно')
+            _, permission = self.s.root(db, state['permission_id'], kind='NEED_PERMISSION')
+            if state['recipient_id'] != uid or permission['need_id'] != need:
+                raise ApiError(404, 'Приглашение недоступно')
+            if action == 'open':
+                return LocalPullAdapter(self.s).deliver(token, d['id'])
             if delivery['status'] != 'ACKED': raise ApiError(409, 'Сначала откройте приглашение')
             if action in ('contact', 'decline'):
                 return self.command(token, 'accept_invitation' if action == 'contact' else 'decline_invitation', {'id': bridge['id']})

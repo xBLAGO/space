@@ -87,11 +87,12 @@ def prepare(sandbox_root, bundle_root):
             report+=f'| {branch} / {step} / {ACTORS.get(step) or "A,B,C"} | NOT EXECUTED | NOT EXECUTED | NOT EXECUTED: visible/full_dom/network_response каждой роли | Отсутствует; BLOCKED |\n'
     (bundle/'report.md').write_text(report)
     seedmeta=json.loads((template/'ui-seed.json').read_text())
+    head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
     manifest={'schema_version':SCHEMA,'harness_version':HARNESS,'verifier_version':VERIFIER,
-        'checked_head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+        'checked_head':head,
         'base_sha':BASE,'created_at':now(),'capture_started_at':None,
         'source_clean':not subprocess.check_output(['git','status','--porcelain'],text=True).strip(),
-        'local_ui':{'source_ref':BASE,'origin':'Codex local UI 02.1 from textual specifications',
+        'local_ui':{'source_ref':head,'origin':'Codex local UI 02.1 from textual specifications',
                     'sha256':screen_hash,'files':files},
         'gemini':'NOT_APPLICABLE: no separate source files/PR/commit',
         'browser_version':None,'target_integration':'PREPARATION_ONLY','claimed_verdict':'BLOCKED',

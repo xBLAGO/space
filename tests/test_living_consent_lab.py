@@ -127,3 +127,18 @@ class ConsentHTTPTests(unittest.TestCase):
             self.assertEqual(db.execute('SELECT count(*) FROM help_offers').fetchone()[0],0)
             c=db.execute('SELECT blago_user_id FROM web_credentials WHERE username=?',(ROLES['C'],)).fetchone()[0]
             self.assertEqual(db.execute('SELECT count(*) FROM help_audience WHERE member_id=?',(c,)).fetchone()[0],0)
+
+    def test_recipient_decisions_belong_to_the_selected_request(self):
+        preview = self.preview()
+        status, delivery, _ = self.act('B', 'send', {
+            'nonce': preview['nonce'], 'recipient': 'C', 'text': preview['task']})
+        self.assertEqual(status, 200)
+        card = {'id': delivery['id']}
+        self.assertEqual(self.act('C', 'open', card)[0], 200)
+        for decision in ('open', 'contact', 'decline', 'offer'):
+            with self.subTest(decision=decision):
+                status, result, _ = self.act('C', decision, card, 'revoke')
+                self.assertEqual(status, 404)
+                self.assertEqual(result, {'error': 'Приглашение недоступно'})
+        self.assertEqual(self.act('C', 'contact', card)[0], 200)
+        self.assertEqual(self.act('C', 'offer', card)[1]['blocker'], 'HELP_AUDIENCE_REQUIRED')
