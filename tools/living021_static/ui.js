@@ -1,6 +1,16 @@
 'use strict';
 const $ = id => document.getElementById(id);
 let csrf = '', state, plan, activeDelivery, fingerprint, searching = false, readSequence = 0;
+let recipientSelection = 0;
+
+function clearRecipientSelection() {
+  recipientSelection++;
+  activeDelivery = null;
+  $('opened').hidden = true;
+  $('offer-area').hidden = true;
+  for (const id of ['task', 'referrer', 'receipt']) $(id).textContent = '';
+}
+
 function message(text) { $('message').textContent = text; }
 async function api(path, body) {
   const response = await fetch(path, body === undefined ? {cache:'no-store'} : {
@@ -54,20 +64,31 @@ async function refresh() {
       const p = document.createElement('p'); p.textContent = card.label;
       const b = document.createElement('button'); b.textContent = 'Открыть'; b.dataset.delivery = card.id;
       b.onclick = async ()=> {
+        clearRecipientSelection();
+        const selection = recipientSelection;
+        message('');
         try {
-          const result = await action('open',{id:card.id}); activeDelivery = card.id;
+          const result = await action('open',{id:card.id});
+          if (selection !== recipientSelection) return;
+          activeDelivery = card.id;
           $('task').textContent = result.task; $('referrer').textContent = 'referrer: '+result.referrer;
           $('receipt').textContent = 'Локальная квитанция: '+result.receipt; $('opened').hidden = false;
           message('Приглашение открыто локально. Это не согласие на контакт или помощь.');
-        } catch(e) { $('opened').hidden = true; message(e.message); }
+        } catch(e) { if (selection === recipientSelection) message(e.message); }
       };
       p.append(b); inbox.append(p);
     }
   }
 }
 async function run(name, data={}) {
-  try { const result = await action(name,data); message(result.message || (result.revoked ? 'Разрешение отозвано' : 'Подтверждено локально')); await refresh(); return result; }
-  catch(e) { message(e.message); }
+  const selection = recipientSelection;
+  try {
+    const result = await action(name,data);
+    if (selection !== recipientSelection) return;
+    message(result.message || (result.revoked ? 'Разрешение отозвано' : 'Подтверждено локально'));
+    await refresh();
+    if (selection === recipientSelection) return result;
+  } catch(e) { if (selection === recipientSelection) message(e.message); }
 }
 if ($('login')) {
   $('login').onclick = async ()=> {
@@ -79,8 +100,11 @@ if ($('login')) {
 } else {
   $('refresh').onclick = ()=>refresh().catch(e=>message(e.message));
   $('scenario').onchange = ()=> {
-    invalidate(); activeDelivery = null; searching = false; fingerprint = undefined;
-    if ($('opened')) $('opened').hidden = true;
+    invalidate(); searching = false; fingerprint = undefined;
+    if ($('opened')) {
+      clearRecipientSelection();
+      $('inbox').replaceChildren();
+    }
     if ($('matches')) $('matches').textContent = 'Поиск не запускался';
     message(''); refresh().catch(e=>message(e.message));
   };
