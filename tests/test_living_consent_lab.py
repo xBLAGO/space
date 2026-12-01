@@ -142,3 +142,29 @@ class ConsentHTTPTests(unittest.TestCase):
                 self.assertEqual(result, {'error': 'Приглашение недоступно'})
         self.assertEqual(self.act('C', 'contact', card)[0], 200)
         self.assertEqual(self.act('C', 'offer', card)[1]['blocker'], 'HELP_AUDIENCE_REQUIRED')
+
+    def test_voluntary_introduction_can_expire_or_be_withdrawn_before_admission(self):
+        from unittest.mock import patch
+        p = self.preview()
+        card = {'id': self.act('B','send',{'nonce':p['nonce'],'recipient':'C','text':p['task']})[1]['id']}
+        self.assertNotEqual(self.act('C','introduce',card)[0],200)
+        self.act('C','open',card)
+        self.act('C','contact',card)
+        def author():
+            return self.request('GET','/api/state?scenario=positive',role='A')[1]['data']
+        self.assertNotIn('volunteer',author())
+        self.assertEqual(self.act('C','introduce',card)[0],200)
+        current = author()
+        approval = {'volunteer':current['volunteer'],'version':current['request']['version']}
+        self.assertNotIn(approval['volunteer'],current['request']['audience'])
+        self.assertNotEqual(self.act('A','admit',approval,'revoke')[0],200)
+        self.assertEqual(self.act('C','cancel_intro',card)[0],200)
+        self.assertEqual(self.act('A','admit',approval)[0],409)
+        self.act('C','introduce',card)
+        import time
+        with patch('tools.living_consent_lab.time.monotonic',return_value=time.monotonic()+301):
+            self.assertNotIn('volunteer',author())
+            self.assertEqual(self.act('A','admit',approval)[0],409)
+        self.act('A','revoke')
+        self.assertNotIn('volunteer',author())
+        self.assertEqual(self.act('A','admit',approval)[0],409)

@@ -35,7 +35,7 @@ jobs:
       - name: Install browser acceptance tool
         run: python -m pip install playwright==1.64.1
       - name: Check recipient invitation switching in Chromium
-        run: BLAGO_TEST_CHROME="$(command -v google-chrome)" PYTHONPATH=.:src:tests python -m unittest browser_living_recipient.RecipientBrowserTests.test_recipient_switch_discards_old_screen_and_delayed_responses
+        run: BLAGO_TEST_CHROME="$(command -v google-chrome)" PYTHONPATH=.:src:tests python -m unittest browser_living_recipient.RecipientBrowserTests.test_recipient_switch_discards_old_screen_and_delayed_responses browser_living_recipient.RecipientBrowserTests.test_volunteer_completes_bicycle_help
       - name: Run tests
         run: PYTHONPATH=.:src python -m tools.uel03_lab_check --full --repeat 2 --output "$RUNNER_TEMP/uel03-full-regression.json"
       - name: Verify immutable integration manifests

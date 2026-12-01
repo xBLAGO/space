@@ -133,6 +133,7 @@ class Lab:
             raise ValueError('Synthetic seed required')
         self.app = WebApp(preflight(self.root/'app/blago.sqlite3'))
         self.s = AgentLivingDeeds(self.app); self.h = HelpService(self.app)
+        self.introductions = {}  # One voluntary, transient introduction per synthetic request.
         self.plans = {}; self.lock = threading.Lock()
 
     def identity(self, token):
@@ -162,6 +163,22 @@ class Lab:
                 return r['id']
         raise ApiError(409, 'Сначала явно разрешите MATCH_PRIVATE')
 
+    def current_intro(self, db, need):
+        """Recheck the original referral and privacy controls before every disclosure."""
+        with self.lock:
+            intro = self.introductions.get(need)
+        if not intro or intro['expires'] <= time.monotonic():
+            return None
+        try:
+            _, bridge, _, permission, request = self.s.bridge_scope(
+                db, intro['recipient'], intro['bridge'], invited=False)
+        except ApiError:
+            return None
+        if (bridge['status'] != 'CONSENTED' or bridge['recipient_id'] != intro['recipient']
+                or permission['need_id'] != need or request['state'] != 'PUBLISHED'):
+            return None
+        return intro
+
     def state(self, token, scenario):
         role, uid, csrf = self.identity(token); need = self.seed['needs'][scenario]
         # The author projection deliberately has no invitation/custody counters,
@@ -174,6 +191,9 @@ class Lab:
                 data = {'request': request, 'permission': permission,
                         'status': 'Ожидаем добровольные предложения', 'can_revoke': permission is not None,
                         'can_allow': permission is None or json.loads(p['state'])['need_version'] != request['version']}
+                intro = self.current_intro(db, need)
+                if intro and not request['offers']:
+                    data['volunteer'] = c.journal.tag('help-member', intro['recipient'])
             elif role == 'B':
                 request = self.h._view(db, uid, self.h._row(db, uid, need))
                 try: p, ps = self.permission(db, need); permission = p['id']; task = ps['invitation_text']; expiry = ps['expires_at']
@@ -185,6 +205,7 @@ class Lab:
                         'recipients': [{'id': r, 'label': 'Синтетический участник '+r} for r in ('C', 'A')]}
             else:
                 inbox = []
+                contact = None
                 for row in db.execute("SELECT * FROM living_records WHERE kind='INVITATION_DELIVERY' ORDER BY id"):
                     s = json.loads(row['state'])
                     br = db.execute('SELECT state FROM living_records WHERE id=?', (s['bridge_id'],)).fetchone()
@@ -192,23 +213,49 @@ class Lab:
                     b = json.loads(br[0])
                     p = db.execute('SELECT state FROM living_records WHERE id=?', (b['permission_id'],)).fetchone()
                     if b.get('recipient_id') == uid and p and json.loads(p[0])['need_id'] == need:
+                        if b['status'] == 'CONSENTED' and s['status'] == 'ACKED':
+                            contact = row['id']
                         inbox.append({'id': row['id'], 'label': 'Локальное приглашение'})
                 data = {'inbox': inbox}
+                try:
+                    request = self.h._view(db, uid, self.h._row(db, uid, need))
+                except ApiError as error:
+                    if error.status != 404: raise
+                    if contact: data['contact'] = contact
+                else:
+                    data['help'] = request
         return {'role': role, 'csrf': csrf, 'scenario': scenario, 'data': data}
 
     def act(self, token, scenario, action, d):
         role, uid, _ = self.identity(token); need = self.seed['needs'][scenario]
-        allowed = {'A': {'allow', 'revoke', 'edit', 'accept', 'confirm'}, 'B': {'match', 'search', 'preview', 'send', 'invalidate'},
-                   'C': {'open', 'contact', 'decline', 'offer', 'confirm'}}
+        allowed = {'A': {'allow', 'revoke', 'edit', 'accept', 'confirm', 'admit', 'publish'}, 'B': {'match', 'search', 'preview', 'send', 'invalidate'},
+                   'C': {'open', 'contact', 'decline', 'offer', 'confirm', 'introduce', 'cancel_intro', 'help_offer'}}
         if action not in allowed[role]: raise ApiError(403, 'Действие недоступно этой роли')
         if action == 'invalidate':
             with self.lock:
                 plan = self.plans.get(d.get('nonce'))
                 if plan and plan['session'] == hashlib.sha256(token.encode()).hexdigest(): self.plans.pop(d['nonce'])
             return {'invalidated': True}
+        if action == 'admit':
+            with self.s.tx(token) as (db, _, c):
+                request = self.h.get(token, need)
+                intro = self.current_intro(db, need)
+                if not intro or request['offers']:
+                    raise ApiError(409, 'Представление больше недоступно')
+                volunteer = c.journal.tag('help-member', intro['recipient'])
+                if volunteer != d['volunteer'] or volunteer in request['audience']:
+                    raise ApiError(409, 'Состав аудитории изменился')
+                prepared = self.h.prepare(token, need, d['version'], 'revise',
+                    {'text': request['text'], 'audience': request['audience'] + [volunteer]})
+                return self.h.commit(token, prepared['challenge'], CONFIRM)
+        if action in ('publish', 'help_offer'):
+            command = 'offer' if action == 'help_offer' else 'publish'
+            args = {'note': d['note']} if command == 'offer' else {}
+            prepared = self.h.prepare(token, need, d['version'], command, args)
+            return self.h.commit(token, prepared['challenge'], CONFIRM)
         if action in ('accept', 'confirm'):
             r = self.h.get(token, need)
-            p = self.h.prepare(token, need, r['version'], action, {'offer_id': d['offer_id']} if action == 'accept' else {})
+            p = self.h.prepare(token, need, d.get('version', r['version']), action, {'offer_id': d['offer_id']} if action == 'accept' else {})
             return self.h.commit(token, p['challenge'], CONFIRM)
         if action == 'send': return self.send(token, need, d)
         if action == 'revoke':
@@ -277,6 +324,16 @@ class Lab:
             if action in ('contact', 'decline'):
                 return self.command(token, 'accept_invitation' if action == 'contact' else 'decline_invitation', {'id': bridge['id']})
             if state['status'] != 'CONSENTED': raise ApiError(409, 'Сначала согласитесь на контакт')
+            if action in ('introduce', 'cancel_intro'):
+                self.s.bridge_scope(db, uid, bridge['id'], invited=False)
+                with self.lock:
+                    if action == 'introduce':
+                        self.introductions[need] = {'recipient': uid, 'bridge': bridge['id'],
+                                                    'expires': time.monotonic() + 300}
+                    else:
+                        self.introductions.pop(need, None)
+                return {'message': 'Код доступен автору пять минут' if action == 'introduce'
+                        else 'Представление отозвано'}
             # Deliberately exercise the canonical contract, with NO audience
             # mutation. It currently rejects C at HelpService._row().
             request = db.execute('SELECT version FROM help_requests WHERE id=?', (need,)).fetchone()
