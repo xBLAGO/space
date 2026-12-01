@@ -1,0 +1,68 @@
+# Приватный staging: веб-вход и агент
+
+## Точный исходный ориентир
+
+Выбран текущий HEAD PR #41 `3596fc67da794b8f5e550bd2ef5de08e2c64538e`.
+GitHub подтвердил HEAD и успешные CI44766660033 /44766640802. Это ветка с Web auth, агентом, памятью, provenance, исправлениями C07/C12 и G09; main и экономические/федеративные ветки не выбирались вместо неё.
+
+В новой ветке добавлен изолированный entrypoint, Docker context packager и ручной uploader. `src`, основной Dockerfile, requirements, DDL и прежние migration checksums совпадают с точной базой. Image/source SHA staging-кандидата отличается от agent base; оба выводятся в `/staging/version`, source SHA виден на странице. Source bundle формируется из **git archive exact SHA**, а не незакоммиченной рабочей копии. Startup сверяет hashes runtime-файлов с STAGING_BUILD.json. Это source provenance, не внешняя аттестация всей ОС/образа.
+
+## Запуск и данные
+
+1. Новый отдельный PRIVATE Docker Space **xBLAGO/blago-staging**. Production Space, webhook, прежние данные и секреты не используются.
+2. Docker собирается в отдельном GitHub Actions workflow `staging-build.yml` без HF-секретов. Mac сейчас без Docker, его SQLite3.49.1 не используется для приложения. Image использует прежний pinned build_sqlite и проходит runtime safety check.
+3. Новый `/tmp/blago-staging-state`, пустые users/profiles/memory_facts/semantic_memory/dialogue_turns. Явная synthetic initialization применяет существующие миграции только к новой БД. Повторный запуск в той же копии проверяет существующие journal/witness/marker, не переинициализирует их. При частичной утрате данных fail-closed.
+4. Данные **эфемерны**: замена контейнера может создать новый пустой экземпляр. Это видно по instance_id. Нет импорта production, persistent mounts, восстановления старой БД или обещания долговечной памяти/независимого DR. Journal/witness в одном failure domain; реальные пользователи NO-GO.
+5. Только Web chat/profile/memory/privacy/auth. Telegram SDK убран из выдачи staging-страницы, webhook/linking отключены. Финансовые/экономические API и Help API не выставляются; их реализации не изменялись. Лишние навигационные кнопки скрыты staging-стилем. Согласия и auth/CAS/fencing остаются каноническими.
+6. Staging-entrypoint связывает только свой процесс с существующим OpenAICompatibleProvider, как PR41 live acceptance; глобальный integration launcher/его synthetic guards не ослабляются. `WebApp.chat` и context-fencing write path не копируются и не меняются.
+
+## Два раздельных токена
+
+Uploader скрыто читает repo-write token и использует его только для API **xBLAGO/blago-staging**. Он не сохраняет этот токен в Space или receipt и не читает cached HF credentials.
+
+Второй, отличающийся токен Inference Providers сохраняется в Secret **BLAGO_TEST_HF_TOKEN**. Именно это имя читает TestHF в `tools/staging_web.py`; generic HF_TOKEN/production credentials не являются fallback. Variables: BLAGO_TEST_HF_MODEL=Qwen/Qwen3-14B, BLAGO_TEST_HF_APPROVED=synthetic-only, BLAGO_STAGING_APPROVED=synthetic-only, BLAGO_STAGING_MODE=hf, BLAGO_STAGING_ORIGIN=https://xblago-blago-staging.hf.space. Отдельный случайный BLAGO_STAGING_INVITE создаётся uploader; сохраняется в Space Secret и локальном private receipt0600. Только этот receipt содержит тестовое приглашение.
+
+100 provider HTTP requests на экземпляр, включая memory extraction/repair; существующие bounded retries сохраняются. Provider failures логируются только как status/category, без текста участника, токенов или тела ответа. HTTP402/403/404/429/timeout следует фиксировать отдельно от Docker READY. При отсутствии второго токена/approval приложение fail-closed, а не выдаёт scripted ответ за Qwen.
+
+Scripted mode существует только для localhost CI: при SPACE_ID или нелокальном origin он отвергается. На странице явно написано SCRIPTED NOT LIVE. CI smoke подтверждает регистрацию, чат/историю/повторный вход, две изолированные учётные записи, CSRF/Origin и отключённые маршруты. **Не подтверждает живой Qwen, факты или качество памяти.**
+
+## Ручное создание Space
+
+Открыть [Create a new Space](https://huggingface.co/new-space):
+
+- Owner: **xBLAGO**.
+- Space name: **blago-staging**.
+- SDK: **Docker**, template **Blank**.
+- Visibility: **Private**, не Protected/Public.
+- Hardware: **CPU Basic**, только если он доступен без покупки. При требовании Team/Enterprise subscription, оплаты или paid hardware — **остановиться**, не покупать и не выбирать GPU автоматически.
+- Не подключать storage volumes, production repositories, existing database или webhook.
+
+Private access требует HF-доступа владельца/сотрудника. Сейчас подключение HF у Codex имеет read-repos, но не write-repos; отсутствие Space по read API нельзя выдавать за доказанный публичный 404. Публикацию выполняет Роман вручную отдельным scoped token.
+
+[HF private Spaces](https://huggingface.co/docs/hub/spaces-overview), [Docker SDK](https://huggingface.co/docs/hub/en/spaces-sdks-docker), [Space management](https://huggingface.co/docs/huggingface_hub/guides/manage-spaces). Protected не эквивалентен Private. Доступность CPU Basic для организации зависит от её плана; subscription/billing не проверены и не приобретаются uploader.
+
+## Пакет и команда Mac
+
+CI artifact **blago-staging-package** содержит staging-source.tar.gz, build-evidence.json и standalone staging_publish.py. Отдельный artifact содержит scripted browser screenshot, HTTP checks, image inspect/source version. Uploader требует успешный exact-SHA run именно staging-build.yml, совпадающий context manifest и image smoke PASS; кодовая публикация автоматическим workflow не выполняется.
+
+Точная команда с source SHA и Actions run ID будет записана в отдельной инструкции после успешного build. Она скачивает только готовый пакет через gh, распаковывает его в новый private каталог вне Git checkout, создаёт отдельный venv для huggingface_hub2.2.0 и запускает uploader. getpass — скрытый ввод, токены не попадают в argv, history, файлы или shell environment. Проверяются existing PRIVATE Docker Space, included CPU Basic, empty template и неизменившийся parent commit. Установка подписок, изменение hardware/visibility, создание/сброс БД в production отсутствуют.
+
+После upload receipt выдаёт ссылку **https://huggingface.co/spaces/xBLAGO/blago-staging**, source SHA и HF commit. Это ещё не READY: HF пересобирает тот же проверенный source context. Его новый OCI image не объявляется побайтно идентичным CI image; image ID CI — отдельное доказательство сборки. Дождаться RUNNING и проверить `/staging/version` через приватный app URL и плашку на экране. Затем обновить фактический runtime/acceptance report.
+
+## Живая приёмка после ручной публикации
+
+До неё статусы **NOT EXECUTED**; ссылки не объявляются работающим стендом заранее.
+
+| Проверка | Как выполнять | Доказательство |
+|---|---|---|
+| А получает живой Qwen | Новая браузерная сессия; тестовое приглашение; вымышленное имя; обычный вопрос | Экран/ответ, provider=hf/model, source/version. Scripted CI не заменяет результат |
+| Память А и источник | А сообщает вымышленный город, проверяется фактическая запись/источник; новая сессия с повторным входом А, вопрос о факте и «Откуда?» | Текст ответа и проверяемая исходная реплика; если memory setup не состоялся — FAIL/NOT EXECUTED, не подмена записью через SQL |
+| Б изолирован | Отдельный browser context и другой тестовый аккаунт; вопрос о том же предмете | Нет чужих фактов в памяти/истории/ответе. Угадывание моделью отделять от доказательства доступа |
+
+«Новая сессия» не стирает источник. Если под новым диалогом понимать `/clear-history`, происхождение удалённой реплики по C12 должно стать UNKNOWN; нельзя одновременно удалить источник и обещать его точную цитату. C02 произвольная старая тема и C14 federation остаются за границей допуска.
+
+Физические устройства, WebAuthn на реальном железе, inference-provider retention и production readiness не подтверждены этим staging. Без provider ответа Docker может быть исправен, но живая приёмка не пройдена. При частном HF iframe проверить реальный вход/сохранение cookie; не ослаблять SameSite/CSRF для обхода проблемы, а фиксировать блокер или использовать поддержанный top-level app flow.
+
+## Проверки и решение
+
+Локально6 unit tests staging guards/publisher scope PASS; без startup/DB на небезопасной Mac SQLite. Полный regression, Docker и browser smoke — по фактическому CI source SHA, результаты будут приложены. Новых миграций/changes src нет; сборка не является реальным пилотом GO. Итоговый критерий пользователя — доступная приватная ссылка, видимый SHA и три живые проверки — **пока не выполнен**, поскольку ручная публикация/тестовый токен ещё не выполнены пользователем.
