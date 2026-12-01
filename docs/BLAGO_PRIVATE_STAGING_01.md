@@ -66,3 +66,5 @@ CI artifact **blago-staging-package** содержит staging-source.tar.gz, bu
 ## Проверки и решение
 
 Локально6 unit tests staging guards/publisher scope PASS; без startup/DB на небезопасной Mac SQLite. Полный regression, Docker и browser smoke — по фактическому CI source SHA, результаты будут приложены. Новых миграций/changes src нет; сборка не является реальным пилотом GO. Итоговый критерий пользователя — доступная приватная ссылка, видимый SHA и три живые проверки — **пока не выполнен**, поскольку ручная публикация/тестовый токен ещё не выполнены пользователем.
+
+Первый staging build46620282670/source72f1f676: image build и runtime SQLite3.54.1/empty startup PASS, HTTP smoke FAIL из-за неверного контрольного запроса. «Привет» обслуживается greeting-веткой без ChatProvider, поэтому не должен выдавать SCRIPTED CI RESPONSE. Контрольный вопрос заменён на «Почему образуется радуга?», ожидание фактического provider response не ослаблено. Это не live/Qwen failure: внешние LLM в этом job не вызывались. Первоначальный run сохраняется; пакет публикуется только после нового успешного CI.

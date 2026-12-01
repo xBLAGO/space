@@ -19,7 +19,7 @@ def main():
         page.locator('#auth-toggle').click();page.locator('#username').fill('synthetic_browser_staging')
         page.locator('#password').fill('synthetic-browser-password');page.locator('#invite').fill(a.invite);page.locator('#auth-submit').click()
         expect(page.locator('#shell')).to_be_visible()
-        page.locator('#chat-input').fill('Привет')
+        page.locator('#chat-input').fill('Почему образуется радуга?')
         with page.expect_response(lambda r:r.url.endswith('/api/v1/chat/messages') and r.request.method=='POST') as response:
             page.locator('#send-btn').click()
         assert response.value.status==200

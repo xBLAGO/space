@@ -27,7 +27,7 @@ def run(origin,source,invite):
         assert status==200;csrf[who]=body['csrf']
     assert request('POST','/api/v1/chat/messages',{'text':'Привет'},headers={'Origin':'https://example.invalid'})[0]==403
     assert request('POST','/api/v1/chat/messages',{'text':'Привет'},headers={'X-CSRF-Token':'wrong'})[0]==403
-    status,body=request('POST','/api/v1/chat/messages',{'text':'Привет'})
+    status,body=request('POST','/api/v1/chat/messages',{'text':'Почему образуется радуга?'})
     assert status==200 and 'SCRIPTED CI RESPONSE' in body['reply']
     assert len(request('GET','/api/v1/chat/messages')[1]['messages'])==2
     assert request('GET','/api/v1/chat/messages',who='B')[1]['messages']==[]
