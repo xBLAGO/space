@@ -62,3 +62,61 @@ class RecipientBrowserTests(ConsentHTTPTests):
             scenario.select_option('revoke')
             assert_cleared()
             browser.close()
+
+    def test_volunteer_completes_bicycle_help(self):
+        from playwright.sync_api import expect, sync_playwright
+
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=os.environ['BLAGO_TEST_CHROME'],
+                env={k: v for k, v in os.environ.items() if k not in ('LD_PRELOAD', 'LD_LIBRARY_PATH')})
+            pages = {}
+            for role, username in ROLES.items():
+                page = browser.new_page()
+                pages[role] = page
+                page.goto(self.origin)
+                page.locator('#username').fill(username)
+                page.locator('#password').fill(PASSWORD)
+                page.locator('#login').click()
+                page.locator('#enter').click()
+                expect(page.locator('h1')).to_contain_text(role)
+
+            author, intermediary, volunteer = (pages[k] for k in 'ABC')
+            author.locator('#allow').click()
+            expect(author.locator('#revoke')).to_be_enabled()
+            intermediary.locator('#refresh').click()
+            intermediary.locator('#match').click()
+            expect(intermediary.locator('#message')).to_have_text('Подтверждено локально')
+            intermediary.locator('#search').click()
+            intermediary.locator('#preview').click()
+            intermediary.locator('#send').click()
+            expect(intermediary.locator('#message')).to_contain_text('очередь')
+            volunteer.locator('#refresh').click()
+            volunteer.locator('#inbox button').click()
+            volunteer.locator('#contact').click()
+            expect(volunteer.locator('#introduction')).to_be_visible()
+            author.locator('#refresh').click()
+            expect(author.locator('#admission')).to_be_hidden()
+            volunteer.locator('#introduce').click()
+            expect(volunteer.locator('#message')).to_contain_text('пять минут')
+            author.locator('#refresh').click()
+            author.locator('#admit').click()
+            author.locator('#publish').click()
+            expect(author.locator('#status')).to_have_text('Ожидаем предложения')
+            volunteer.reload()
+            volunteer.locator('#offer-note').fill('Отрегулирую тормоза велосипеда')
+            volunteer.locator('#help-offer').click()
+            expect(volunteer.locator('#help-status')).to_have_text('Поступило предложение')
+            author.locator('#refresh').click()
+            author.get_by_role('button', name='Принять предложение').click()
+            expect(author.locator('#status')).to_have_text('Помощь согласована')
+            volunteer.locator('#refresh').click()
+            volunteer.locator('#helper-confirm').click()
+            expect(volunteer.locator('#help-status')).to_have_text('Ожидаем второго подтверждения')
+            author.locator('#refresh').click()
+            expect(author.locator('#status')).to_have_text('Ожидаем второго подтверждения')
+            author.locator('#confirm').click()
+            done = 'Оба участника подтвердили выполнение'
+            expect(author.locator('#status')).to_have_text(done)
+            volunteer.reload()
+            expect(volunteer.locator('#help-status')).to_have_text(done)
+            browser.close()

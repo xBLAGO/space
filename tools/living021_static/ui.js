@@ -2,6 +2,9 @@
 const $ = id => document.getElementById(id);
 let csrf = '', state, plan, activeDelivery, fingerprint, searching = false, readSequence = 0;
 let recipientSelection = 0;
+const helpStates = {DRAFT:'Черновик', PUBLISHED:'Ожидаем предложения', OFFERED:'Поступило предложение',
+  ACCEPTED:'Помощь согласована', AWAITING_CONFIRMATION:'Ожидаем второго подтверждения',
+  COMPLETED:'Оба участника подтвердили выполнение', WITHDRAWN:'Просьба отозвана', DISPUTED:'Открыт спор'};
 
 function clearRecipientSelection() {
   recipientSelection++;
@@ -34,21 +37,25 @@ async function refresh() {
   const selected = $('scenario').value, sequence = ++readSequence;
   const nextState = await api('/api/state?scenario='+selected);
   if (sequence !== readSequence || selected !== $('scenario').value) return;
-  state = nextState; csrf = state.csrf;
-  if (state.role !== 'B') await api('/api/view?scenario='+selected);
+  if (nextState.role !== 'B') await api('/api/view?scenario='+selected);
   if (sequence !== readSequence || selected !== $('scenario').value) return;
+  state = nextState; csrf = state.csrf;
   const d = state.data;
   if (state.role === 'A') {
-    $('request').textContent = d.request.text; $('status').textContent = d.status;
+    $('request').textContent = d.request.text; $('status').textContent = helpStates[d.request.state];
+    $('admission').hidden = !d.volunteer;
+    $('volunteer').textContent = d.volunteer || '';
+    $('audience').textContent = d.request.state === 'DRAFT' ? 'Аудитория: '+d.request.audience.join(', ') : '';
+    $('publish').hidden = d.request.state !== 'DRAFT';
     $('allow').disabled = !d.can_allow; $('revoke').disabled = !d.can_revoke;
-    $('confirm').disabled = !['ACCEPTED','AWAITING_CONFIRMATION'].includes(d.request.state);
+    $('confirm').disabled = d.request.owner_confirmed || !['ACCEPTED','AWAITING_CONFIRMATION'].includes(d.request.state);
     const offers = $('offers'); offers.replaceChildren();
     if (!d.request.offers.length) offers.textContent = 'Предложений пока нет';
     for (const offer of d.request.offers) {
       const p = document.createElement('p'); p.textContent = offer.participant+': '+offer.note; offers.append(p);
       if (offer.status === 'OFFERED') {
         const b = document.createElement('button'); b.textContent = 'Принять предложение';
-        b.onclick = ()=>run('accept',{offer_id:offer.id}); offers.append(b);
+        b.onclick = ()=>run('accept',{offer_id:offer.id,version:d.request.version}); offers.append(b);
       }
     }
   } else if (state.role === 'B') {
@@ -58,6 +65,13 @@ async function refresh() {
     $('match').disabled = !d.permission; $('search').disabled = !d.permission;
     $('preview').disabled = !searching || !d.permission;
   } else {
+    $('introduction').hidden = !d.contact;
+    const h = d.help;
+    $('help-panel').hidden = !h;
+    $('help-text').textContent = h?.text || '';
+    $('help-status').textContent = h ? helpStates[h.state] : '';
+    $('help-offer').disabled = !h || !['PUBLISHED','OFFERED'].includes(h.state) || h.offers.some(o=>['OFFERED','ACCEPTED'].includes(o.status));
+    $('helper-confirm').disabled = !h || h.helper_confirmed || !['ACCEPTED','AWAITING_CONFIRMATION'].includes(h.state) || !h.offers.some(o=>o.status==='ACCEPTED');
     const inbox = $('inbox'); inbox.replaceChildren();
     if (!d.inbox.length) inbox.textContent = 'Входящих приглашений нет';
     for (const card of d.inbox) {
@@ -100,17 +114,22 @@ if ($('login')) {
 } else {
   $('refresh').onclick = ()=>refresh().catch(e=>message(e.message));
   $('scenario').onchange = ()=> {
+    state = null;
+    if ($('admission')) { $('audience').textContent = ''; $('admission').hidden = true; $('publish').hidden = true; $('volunteer').textContent = ''; $('offers').replaceChildren(); $('confirm').disabled = true; }
     invalidate(); searching = false; fingerprint = undefined;
     if ($('opened')) {
       clearRecipientSelection();
-      $('inbox').replaceChildren();
+      $('inbox').replaceChildren(); $('introduction').hidden = true; $('help-panel').hidden = true;
+      $('help-text').textContent = ''; $('help-status').textContent = ''; $('offer-note').value = '';
     }
     if ($('matches')) $('matches').textContent = 'Поиск не запускался';
     message(''); refresh().catch(e=>message(e.message));
   };
   if ($('allow')) {
+    $('admit').onclick = ()=>run('admit',{volunteer:state.data.volunteer,version:state.data.request.version});
+    $('publish').onclick = ()=>run('publish',{version:state.data.request.version});
     $('allow').onclick = ()=>run('allow'); $('revoke').onclick = ()=>run('revoke');
-    $('edit').onclick = ()=>run('edit',{text:$('edit-text').value}); $('confirm').onclick = ()=>run('confirm');
+    $('edit').onclick = ()=>run('edit',{text:$('edit-text').value}); $('confirm').onclick = ()=>run('confirm',{version:state.data.request.version});
   }
   if ($('match')) {
     $('match').onclick = ()=>run('match');
@@ -136,7 +155,10 @@ if ($('login')) {
   if ($('contact')) {
     $('contact').onclick = async ()=> { const result = await run('contact',{id:activeDelivery}); if (result) $('offer-area').hidden = false; };
     $('decline').onclick = async ()=> { const result = await run('decline',{id:activeDelivery}); if (result) { $('opened').hidden = true; message('Вы отказались. Автор не получает имя или статус отказа.'); } };
-    $('offer').onclick = ()=>run('offer',{id:activeDelivery});
+    $('introduce').onclick = ()=>run('introduce',{id:state.data.contact});
+    $('cancel-intro').onclick = ()=>run('cancel_intro',{id:state.data.contact});
+    $('help-offer').onclick = ()=>run('help_offer',{note:$('offer-note').value,version:state.data.help.version});
+    $('helper-confirm').onclick = ()=>run('confirm',{version:state.data.help.version});
   }
   refresh().catch(e=>message(e.message));
   // Reads only: no automatic matching, granting, publication or delivery.

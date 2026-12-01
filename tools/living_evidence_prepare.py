@@ -62,7 +62,7 @@ def prepare(sandbox_root, bundle_root):
         digest=sha((destination/'app/blago.sqlite3').read_bytes())
         if digest!=baseline: raise ValueError('Branch initial database changed')
         branches[branch]={'initial_database_sha256':digest,'status':'BLOCKED',
-                          'reason':'MASKED_CAPTURE_ADAPTER_NOT_IMPLEMENTED' if branch!='consent' else 'HELP_OFFER_AUDIENCE_REQUIRED'}
+                          'reason':'MASKED_CAPTURE_ADAPTER_NOT_IMPLEMENTED'}
     bundle.mkdir(mode=0o700,parents=False)
     matrix={'frozen_at':frozen_at,'expected':expected,'actual':[]}
     (bundle/'visibility-matrix.json').write_bytes(wire(matrix))
@@ -75,7 +75,7 @@ def prepare(sandbox_root, bundle_root):
         'Подготовлены три отдельные копии одного исходного состояния; браузерный пролог и исходы НЕ ВЫПОЛНЕНЫ.\n'
         'Отдельных экранов Gemini нет: источник — локальный UI Codex 02.1 по текстовым спецификациям.\n'
         'Новый коллектор visible/full_dom/network_response с маскированием заметки ещё не выполнен.\n'
-        'HelpService._row() требует help_audience; consent-ветка BLOCKED, завершение через Help NO-GO.\n'
+        'Этот план не выполняет представление участника и повторную публикацию автором.\n'
         'Три ветки используют case positive и один common_request_id из идентичного seed.\n'
         'REFUSAL_REASON markers не применяются; N/A — причина не собирается.\n'
         'Cookies, токены, полная личная заметка, SQLite и ключи в bundle не включаются.\n'
@@ -115,7 +115,7 @@ def main():
     args=parser.parse_args();m=prepare(args.sandbox_root,args.bundle)
     print(json.dumps({'status':'BLOCKED','prepared_branches':list(m['branches']),
         'same_initial_database':True,'expected_rows':len(expected_matrix()),
-        'observed_rows':0,'help':'BLOCKED_HELP_AUDIENCE_REQUIRED','bundle':str(args.bundle)},ensure_ascii=False))
+        'observed_rows':0,'help':'NOT_EXECUTED_IN_BUNDLE','bundle':str(args.bundle)},ensure_ascii=False))
     raise SystemExit(2)
 
 
