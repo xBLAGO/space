@@ -24,7 +24,9 @@ def main():
             page.locator('#send-btn').click()
         assert response.value.status==200
         expect(page.locator('#chat-stream')).to_contain_text('SCRIPTED CI RESPONSE')
-        expect(page.locator('#staging-version')).to_be_visible();page.screenshot(path=str(a.output/'scripted-browser.png'),full_page=True)
+        expect(page.locator('#staging-version')).to_be_visible()
+        expect(page.locator('#staging-version')).to_be_in_viewport(ratio=1)
+        page.screenshot(path=str(a.output/'scripted-browser.png'),full_page=True)
         assert not errors,errors
         (a.output/'result.json').write_text(json.dumps({'browser_smoke':'PASS','provider':'SCRIPTED NOT LIVE','source_sha':a.source,'live_qwen':'NOT EXECUTED'},indent=2))
         browser.close()

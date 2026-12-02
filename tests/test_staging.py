@@ -14,7 +14,7 @@ from tools.staging_publish import validate_bundle,REQUIRED,main as publish
 
 
 class StagingGuards(unittest.TestCase):
-    def publisher_case(self,same_token=False):
+    def publisher_case(self,same_token=False,empty_token=False):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);bundle=root/'bundle';bundle.mkdir()
             for name in REQUIRED:
@@ -29,8 +29,11 @@ class StagingGuards(unittest.TestCase):
             run={'head_sha':'a'*40,'conclusion':'success','path':'.github/workflows/staging-build.yml'}
             regression={'head_sha':'a'*40,'conclusion':'success','path':'.github/workflows/tests.yml'}
             argv=['publish','--bundle',str(bundle),'--source','a'*40,'--ci-run','123','--build-evidence',str(evidence),'--receipt',str(root/'receipt.json'),'--publish-private-staging']
-            with patch.object(sys,'argv',argv),patch.object(sys.stdin,'isatty',return_value=True),patch.dict(sys.modules,{'huggingface_hub':SimpleNamespace(HfApi=constructor)}),patch('tools.staging_publish.subprocess.check_output',side_effect=[json.dumps(run).encode(),json.dumps({'workflow_runs':[regression]}).encode()]),patch('getpass.getpass',side_effect=['upload-test','upload-test' if same_token else 'inference-test']),patch('sys.stdout',new_callable=io.StringIO):
-                if same_token:
+            with patch.object(sys,'argv',argv),patch.object(sys.stdin,'isatty',return_value=True),patch.dict(sys.modules,{'huggingface_hub':SimpleNamespace(HfApi=constructor)}),patch('tools.staging_publish.subprocess.check_output',side_effect=[json.dumps(run).encode(),json.dumps({'workflow_runs':[regression]}).encode()]),patch('getpass.getpass',side_effect=['' if empty_token else 'upload-test','upload-test' if same_token else 'inference-test']),patch('sys.stdout',new_callable=io.StringIO):
+                if empty_token:
+                    with self.assertRaises(ValueError):publish()
+                    constructor.assert_not_called();api.add_space_secret.assert_not_called()
+                elif same_token:
                     with self.assertRaises(ValueError):publish()
                     api.add_space_secret.assert_not_called();api.upload_folder.assert_not_called()
                 else:
@@ -46,6 +49,8 @@ class StagingGuards(unittest.TestCase):
     def test_manual_publish_scopes_and_secret_names(self):self.publisher_case()
 
     def test_manual_publish_requires_separate_tokens_before_writes(self):self.publisher_case(True)
+
+    def test_empty_token_cannot_fall_back_to_cached_hf_credentials(self):self.publisher_case(empty_token=True)
 
     def test_explicit_mode_and_dedicated_token_no_fallback(self):
         with patch.dict(os.environ,{},clear=True):

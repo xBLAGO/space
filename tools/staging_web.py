@@ -122,7 +122,7 @@ class Handler(web.BlagoWebHandler):
             page=page.replace('<script src="https://telegram.org/js/telegram-web-app.js"></script>','')
             version=html.escape(self.server.version['source_sha'])
             label=BANNER+(' · SCRIPTED, NOT LIVE' if self.server.version['provider']=='scripted' else ' · Qwen/Qwen3-14B')
-            banner=f'<aside id="staging-version" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff0bd;color:#222;padding:5px;font:12px monospace">{label}<br>source {version} · ephemeral instance {self.server.version["instance_id"]}</aside>'
+            banner=f'<div id="staging-version" role="note" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff0bd;color:#222;padding:5px;font:12px monospace;overflow-wrap:anywhere">{label}<br>source {version} · ephemeral instance {self.server.version["instance_id"]}</div>'
             page=page.replace('</head>','<style>#auth,#shell{padding-top:48px}[data-tab="needs"],[data-tab="resources"],[data-tab="analytics"],#get-link-code,#link-code{display:none!important}</style></head>').replace('<body>','<body>'+banner)
             body=page.encode();self.send_response(200)
             self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Cache-Control','no-store')

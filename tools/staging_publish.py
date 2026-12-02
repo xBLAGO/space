@@ -53,6 +53,7 @@ def main():
     upload_token=getpass.getpass('HF token: WRITE only xBLAGO/blago-staging (hidden): ')
     inference_token=None
     try:
+        if not upload_token.strip():raise ValueError('Dedicated upload token required; cached credentials never used')
         api=HfApi(token=upload_token)
         info=api.space_info(SPACE)
         if not info.private or info.sdk!='docker':raise ValueError('Existing PRIVATE Docker Space required; no visibility changes performed')
