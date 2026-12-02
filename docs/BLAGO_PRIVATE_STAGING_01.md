@@ -18,6 +18,8 @@ GitHub подтвердил HEAD и успешные CI44766660033 /44766640802.
 
 ## Два раздельных токена
 
+Порядок ручной публикации: только пустой Space с README/.gitattributes (существующий Dockerfile тоже причина остановиться); сверка parent/private; загрузка проверенного кода; сверка нового HF commit/private; затем variables и Secrets. До полной конфигурации launcher fail-closed. Старый/непроверенный Dockerfile не должен получить inference-secret. На время операции нужен один writer. Если ошибка произошла после code upload, не удалять Space и не повторять вслепую: сообщить этап без секретов, затем выполнить точечную проверенную донастройку. Hub implicit-token и debug отключены в uploader до импорта SDK.
+
 Uploader скрыто читает repo-write token и использует его только для API **xBLAGO/blago-staging**. Он не сохраняет этот токен в Space или receipt и не читает cached HF credentials.
 
 Второй, отличающийся токен Inference Providers сохраняется в Secret **BLAGO_TEST_HF_TOKEN**. Именно это имя читает TestHF в `tools/staging_web.py`; generic HF_TOKEN/production credentials не являются fallback. Variables: BLAGO_TEST_HF_MODEL=Qwen/Qwen3-14B, BLAGO_TEST_HF_APPROVED=synthetic-only, BLAGO_STAGING_APPROVED=synthetic-only, BLAGO_STAGING_MODE=hf, BLAGO_STAGING_ORIGIN=https://xblago-blago-staging.hf.space. Отдельный случайный BLAGO_STAGING_INVITE создаётся uploader; сохраняется в Space Secret и локальном private receipt0600. Только этот receipt содержит тестовое приглашение.

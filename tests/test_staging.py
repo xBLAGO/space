@@ -15,7 +15,7 @@ from tools.staging_publish import validate_bundle,REQUIRED,main as publish
 
 class StagingGuards(unittest.TestCase):
     def publisher_case(self,same_token=False,empty_token=False):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ):
             root=Path(tmp);bundle=root/'bundle';bundle.mkdir()
             for name in REQUIRED:
                 f=bundle/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_text('unit')
@@ -23,6 +23,7 @@ class StagingGuards(unittest.TestCase):
             manifest=bundle/'STAGING_BUILD.json';manifest.write_text(json.dumps(m))
             evidence=root/'evidence.json';evidence.write_text(json.dumps({'source_sha':'a'*40,'docker_smoke':'PASS','context_manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest()}))
             api=Mock();api.space_info.return_value=SimpleNamespace(private=True,sdk='docker',sha='initial')
+            api.space_info.side_effect=[api.space_info.return_value,api.space_info.return_value,SimpleNamespace(private=True,sha='test-hf-commit')]
             api.list_repo_files.return_value=['README.md'];api.get_space_runtime.return_value=SimpleNamespace(hardware='cpu-basic',requested_hardware='cpu-basic')
             api.upload_folder.return_value=SimpleNamespace(oid='test-hf-commit')
             constructor=Mock(return_value=api)
@@ -43,6 +44,8 @@ class StagingGuards(unittest.TestCase):
                     self.assertEqual(calls[0].kwargs['value'],'inference-test')
                     self.assertTrue(all(c.args[0]=='xBLAGO/blago-staging' for c in calls))
                     self.assertEqual(api.upload_folder.call_args.kwargs['parent_commit'],'initial')
+                    methods=[c[0] for c in api.method_calls]
+                    self.assertLess(methods.index('upload_folder'),methods.index('add_space_secret'))
                     raw=(root/'receipt.json').read_text();self.assertNotIn('upload-test',raw);self.assertNotIn('inference-test',raw)
                     self.assertEqual((root/'receipt.json').stat().st_mode&0o777,0o600)
 

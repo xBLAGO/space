@@ -48,6 +48,8 @@ def main():
         raise ValueError('Full baseline regression CI must also succeed on exact source')
     if a.receipt.exists():raise ValueError('Receipt destination must be NEW')
     if not sys.stdin.isatty():raise ValueError('Interactive operator Terminal required')
+    os.environ['HF_HUB_DISABLE_IMPLICIT_TOKEN']='1'
+    os.environ['HF_DEBUG']='0'
     # Optional tooling dependency, absent from image/application requirements.
     from huggingface_hub import HfApi
     upload_token=getpass.getpass('HF token: WRITE only xBLAGO/blago-staging (hidden): ')
@@ -58,7 +60,7 @@ def main():
         info=api.space_info(SPACE)
         if not info.private or info.sdk!='docker':raise ValueError('Existing PRIVATE Docker Space required; no visibility changes performed')
         initial_sha=info.sha;names=set(api.list_repo_files(SPACE,repo_type='space'))
-        if names-{'README.md','.gitattributes','Dockerfile'}:
+        if names-{'README.md','.gitattributes'}:
             raise ValueError('Space is not an empty template; inspect manually before any overwrite')
         runtime=api.get_space_runtime(SPACE)
         if runtime.hardware not in (None,'cpu-basic') or runtime.requested_hardware not in (None,'cpu-basic'):
@@ -67,17 +69,21 @@ def main():
         inference_token=getpass.getpass('Separate Inference Providers test token (hidden): ')
         if not inference_token or inference_token==upload_token:raise ValueError('Two distinct dedicated tokens required')
         invitation='blago-staging-'+secrets.token_urlsafe(24)
-        api.add_space_secret(SPACE,key='BLAGO_TEST_HF_TOKEN',value=inference_token)
-        api.add_space_secret(SPACE,key='BLAGO_STAGING_INVITE',value=invitation)
         variables={'BLAGO_STAGING_APPROVED':'synthetic-only','BLAGO_STAGING_MODE':'hf',
             'BLAGO_STAGING_ORIGIN':'https://xblago-blago-staging.hf.space',
             'BLAGO_TEST_HF_MODEL':'Qwen/Qwen3-14B','BLAGO_TEST_HF_APPROVED':'synthetic-only'}
-        for key,value in variables.items():api.add_space_variable(SPACE,key=key,value=value)
         # Guard visibility again immediately before code upload.
         before=api.space_info(SPACE)
         if not before.private or before.sha!=initial_sha:raise ValueError('Privacy/source changed; refusing publication')
         result=api.upload_folder(repo_id=SPACE,repo_type='space',folder_path=a.bundle,
             commit_message='Manual synthetic staging '+a.source, parent_commit=initial_sha)
+        deployed=api.space_info(SPACE)
+        if not deployed.private or deployed.sha!=result.oid:raise ValueError('Unexpected commit/privacy; do not attach test secrets')
+        # A previous/unreviewed Dockerfile must never receive the new secrets.
+        # The trusted launcher fails closed until ALL configuration is present.
+        for key,value in variables.items():api.add_space_variable(SPACE,key=key,value=value)
+        api.add_space_secret(SPACE,key='BLAGO_TEST_HF_TOKEN',value=inference_token)
+        api.add_space_secret(SPACE,key='BLAGO_STAGING_INVITE',value=invitation)
         record={'space':SPACE,'private_verified':True,'source_sha':a.source,'ci_run':a.ci_run,
                 'hf_commit':result.oid,'url':'https://huggingface.co/spaces/'+SPACE,
                 'test_invitation':invitation,'live_acceptance':'NOT EXECUTED','production':'UNCHANGED'}
