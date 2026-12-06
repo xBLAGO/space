@@ -58,4 +58,5 @@ $('help-draft').onclick=async()=>{if(helpDraftBusy)return;helpDraftBusy=true;$('
     for before,after in [(old,new),(old_confirm,new_confirm),("function showAuth(){helpPending=null;","function showAuth(){helpCityEpoch++;helpCityLine='';$('help-use-city').checked=false;helpPending=null;"),("$('help-panel').open=true;$('help-text').value=data.help_suggestion.text;","helpCityEpoch++;helpCityLine='';$('help-use-city').checked=false;invalidateHelpPreview();$('help-panel').open=true;$('help-text').value=data.help_suggestion.text;"),("<button id=\"help-draft\"",'<label><input id="help-use-city" type="checkbox" style="width:auto"> Добавить город из личной памяти (по моему выбору)</label><p class="small">Текст и аудитория будут показаны перед подтверждением. Ничего не публикуется автоматически.</p>\n<button id="help-draft"')]:
         if html.count(before)!=1:raise ValueError('Canonical Help UI changed; review staging adapter')
         html=html.replace(before,after,1)
-    return html
+    from tools.staging_help_edit import page as edit_page
+    return edit_page(html)

@@ -1,0 +1,77 @@
+{
+  "case": "lost_ack",
+  "checks": [
+    {
+      "check": "lost_ack_does_not_unlock",
+      "status": "PASS",
+      "actual": {
+        "text_editable": false,
+        "state": {
+          "id": "49c1c63f-6f03-5ac8-bb9d-d33dc2324c88",
+          "text": "Ищу человека, который покажет основы пайки",
+          "state": "DRAFT",
+          "version": 2,
+          "owner": true,
+          "offers": [],
+          "owner_confirmed": false,
+          "helper_confirmed": false,
+          "audience": [
+            "0366f8c365e0102cc2930e7bb0b4c0d9e40b1878af406593b18d14ee42c25ef4"
+          ],
+          "events": [
+            {
+              "version": 1,
+              "action": "draft",
+              "role": "owner",
+              "state": "DRAFT"
+            },
+            {
+              "version": 2,
+              "action": "begin_edit",
+              "role": "owner",
+              "state": "DRAFT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "check": "retry_same_key_one_transition",
+      "status": "PASS",
+      "actual": {
+        "id": "49c1c63f-6f03-5ac8-bb9d-d33dc2324c88",
+        "text": "Ищу человека, который покажет основы пайки",
+        "state": "DRAFT",
+        "version": 2,
+        "owner": true,
+        "offers": [],
+        "owner_confirmed": false,
+        "helper_confirmed": false,
+        "audience": [
+          "0366f8c365e0102cc2930e7bb0b4c0d9e40b1878af406593b18d14ee42c25ef4"
+        ],
+        "events": [
+          {
+            "version": 1,
+            "action": "draft",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 2,
+            "action": "begin_edit",
+            "role": "owner",
+            "state": "DRAFT"
+          }
+        ]
+      }
+    },
+    {
+      "check": "recipient_still_private",
+      "status": "PASS",
+      "actual": "GET404"
+    }
+  ],
+  "status": "PASS",
+  "mode": "controlled synthetic localhost; not HF/live model"
+}
