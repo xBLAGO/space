@@ -1,13 +1,13 @@
 """Server cancellation boundary: canonical Help, synthetic isolated storage."""
 import unittest
 from unittest.mock import patch
-from tests.test_agent_context import AgentContextTests
+from tests import test_agent_context as fixtures
 from tools.staging_help_edit import begin_edit
 from xblago.domain.help_service import HelpService
 from xblago.integrations.web import ApiError
 
 class EditConsentTests(unittest.TestCase):
-    setUp=AgentContextTests.setUp
+    setUp=fixtures.AgentContextTests.setUp
     def setup_request(self):
         self.svc=HelpService(self.app)
         self.b=self.app.register('synthetic_edit_b','synthetic-password-only','synthetic-context-only')[0]

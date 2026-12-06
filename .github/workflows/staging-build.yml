@@ -72,6 +72,9 @@ jobs:
       - name: Corrected publication consent browser regressions
         run: |
           LD_LIBRARY_PATH="$RUNNER_TEMP/cookie-sqlite" LD_PRELOAD="$RUNNER_TEMP/cookie-sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_help_consent_audit --fixed --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-help-edit"
+      - name: Lost acknowledgement and two-tab publication ordering
+        run: |
+          LD_LIBRARY_PATH="$RUNNER_TEMP/cookie-sqlite" LD_PRELOAD="$RUNNER_TEMP/cookie-sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_help_edit_tabs --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-help-tabs"
       - name: Package reviewed source and build evidence
         env:
           STAGING_ARTIFACT_ROOT: ${{ runner.temp }}
@@ -102,6 +105,7 @@ jobs:
             ${{ runner.temp }}/staging-cookie
             ${{ runner.temp }}/staging-biography
             ${{ runner.temp }}/staging-help
+            ${{ runner.temp }}/staging-help-tabs
             ${{ runner.temp }}/staging-help-edit
             ${{ runner.temp }}/staging-help-http.json
             ${{ runner.temp }}/staging-help-capabilities.json

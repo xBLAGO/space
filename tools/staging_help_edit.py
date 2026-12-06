@@ -16,6 +16,7 @@ def begin_edit(app,token,rid,version,key):
     with svc.tx(token,True) as (db,uid,control):
         r=svc._row(db,uid,rid)
         if r['author_id']!=uid:raise ApiError(403,'Редактирование доступно автору')
+        if db.execute('SELECT 1 FROM help_holds WHERE target_tag=?',(control.journal.tag('help-request',rid),)).fetchone():raise ApiError(409,'Обращение закрыто после восстановления')
         old=db.execute('SELECT * FROM help_operations WHERE actor_id=? AND operation_key=?',(uid,operation)).fetchone()
         if old:
             if old['request_id']!=rid or old['body_hash']!=digest:raise ApiError(409,'Ключ перехода уже использован')

@@ -37,7 +37,7 @@ def run_case(pw,chrome,root,kind,fixed=False):
     with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{FLAG:'synthetic-only'}),patch.object(web,'build_chat_provider',return_value=Provider()):
         server=ThreadingHTTPServer(('127.0.0.1',0),Handler);origin='http://127.0.0.1:'+str(server.server_port)
         store,instance=state(Path(tmp)/'new',origin,'synthetic-consent-audit-invite-123456789')
-        server.origin=origin;server.blago_web_app=web.WebApp(store);server.version={'provider':'scripted','source_sha':BASE,'instance_id':instance}
+        server.origin=origin;server.blago_web_app=web.WebApp(store);server.version={'provider':'scripted','source_sha':subprocess.check_output(['git','rev-parse','HEAD']).decode().strip() if fixed else BASE,'instance_id':instance}
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         browser=pw.chromium.launch(executable_path=chrome,headless=True)
         contexts=[browser.new_context() for _ in range(3)];pages=[c.new_page() for c in contexts]
