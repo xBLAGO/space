@@ -43,6 +43,21 @@ jobs:
           python -m tools.staging_smoke --origin http://127.0.0.1:17880 --source "$(cat "$RUNNER_TEMP/source-sha")" --invite ci-only-staging-invite-123456789 --output "$RUNNER_TEMP/staging-http.json"
           python -m pip install playwright==1.64.1
           python -m tools.staging_browser_check --origin http://127.0.0.1:17880 --source "$(cat "$RUNNER_TEMP/source-sha")" --invite ci-only-staging-invite-123456789 --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-browser"
+      - name: Explicit Help mode in the actual disposable Docker image
+        run: |
+          set -e
+          trap 'docker logs blago-staging-help-smoke || true; docker stop blago-staging-help-smoke >/dev/null 2>&1 || true' EXIT
+          docker run -d --name blago-staging-help-smoke -p 127.0.0.1:17881:7860 \
+            -e BLAGO_STAGING_APPROVED=synthetic-only -e BLAGO_STAGING_MODE=scripted \
+            -e BLAGO_STAGING_HELP=synthetic-only -e BLAGO_STAGING_ORIGIN=http://127.0.0.1:17881 \
+            -e BLAGO_STAGING_INVITE=ci-only-staging-invite-123456789 blago-staging-candidate
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:17881/healthz >/dev/null; then break; fi
+            sleep 1
+          done
+          python -m tools.staging_smoke --origin http://127.0.0.1:17881 --source "$(cat "$RUNNER_TEMP/source-sha")" --invite ci-only-staging-invite-123456789 --output "$RUNNER_TEMP/staging-help-http.json"
+          curl -fsS http://127.0.0.1:17881/api/v1/auth/capabilities > "$RUNNER_TEMP/staging-help-capabilities.json"
+          python -c 'import json,os; from pathlib import Path; assert json.loads((Path(os.environ["RUNNER_TEMP"])/"staging-help-capabilities.json").read_text())["help"] is True'
       - name: Isolated Chrome HTTPS iframe cookie regression (no HF, no live model)
         run: |
           python -m pip install -r requirements-integration.lock
@@ -84,3 +99,5 @@ jobs:
             ${{ runner.temp }}/staging-cookie
             ${{ runner.temp }}/staging-biography
             ${{ runner.temp }}/staging-help
+            ${{ runner.temp }}/staging-help-http.json
+            ${{ runner.temp }}/staging-help-capabilities.json

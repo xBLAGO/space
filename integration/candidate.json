@@ -76,7 +76,7 @@
   "schema_sha256": "a0673f4c3f531961139633f5ce634d111ddc6fcdd5d695775b92d16184b2cf17",
   "source_files_sha256": {
     ".github/workflows/huggingface-space.yml": "e4e3fd36d331045c93e5c1d4b462e99f41a994e2881f3600c4bd9e60876b1faa",
-    ".github/workflows/staging-build.yml": "c13a59ca256edf50bf5b6276d29ceb232be306a4c5643590729c85a3d80f50eb",
+    ".github/workflows/staging-build.yml": "49c7ad622bd37a33fad67756d36c6d65cae4301036829f6bb734eb7abdf6ca4d",
     ".github/workflows/tests.yml": "f3f618d33ea3cdc8e69cd42977789be65b73c4a76e9f79db611dace28038c1f0",
     "Dockerfile": "277ab0717a8172723e47116d79fac59023eea974aaa7b7665135717d34accc01",
     "pyproject.toml": "dd6de982922a7655e667b77558337ca0754afb71eecd16da42ad4ed71f185a79",
