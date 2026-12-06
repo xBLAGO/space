@@ -1,0 +1,1192 @@
+{
+  "case": "main",
+  "baseline_sha": "4c353b93f09901000438b39e06d97959c9e47a84",
+  "role_codes": {
+    "B": "1ea7450f68186497462815e1392db2540ec99aba297fde19dc4c263810f2c34c",
+    "C": "fb640f4072af13314645d554b634c0a7fc84c247bfe097731fddbd9cd5a00140"
+  },
+  "request_id": "9eb3ce1a-6c3f-5e1c-8b15-84751e958b51",
+  "checks": [
+    {
+      "check": "initial_preview_B_city",
+      "status": "PASS",
+      "expected": "old exact text, B code, city",
+      "actual": {
+        "действие": "publish",
+        "текст": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+        "версия": 1,
+        "аудитория": [
+          "1ea7450f68186497462815e1392db2540ec99aba297fde19dc4c263810f2c34c"
+        ],
+        "предложение": {}
+      }
+    },
+    {
+      "check": "02_before_publish_B_private",
+      "status": "PASS",
+      "expected": "empty feed + GET404",
+      "actual": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "check": "02_before_publish_C_private",
+      "status": "PASS",
+      "expected": "empty feed + GET404",
+      "actual": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "check": "old_UI_confirmation_hidden",
+      "status": "PASS",
+      "expected": "old confirmation not visible",
+      "actual": {
+        "text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "audience": "fb640f4072af13314645d554b634c0a7fc84c247bfe097731fddbd9cd5a00140",
+        "preview_visible": false,
+        "city_checkbox": false
+      }
+    },
+    {
+      "check": "revise_path_available",
+      "status": "PASS",
+      "expected": "normal revise button",
+      "actual": true
+    },
+    {
+      "check": "revise_preview_exact",
+      "status": "PASS",
+      "expected": "new exact text + C code",
+      "actual": {
+        "действие": "revise",
+        "текст": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "версия": 1,
+        "аудитория": [
+          "fb640f4072af13314645d554b634c0a7fc84c247bfe097731fddbd9cd5a00140"
+        ],
+        "предложение": {
+          "text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно."
+        }
+      }
+    },
+    {
+      "check": "revision_is_private_not_publish",
+      "status": "PASS",
+      "expected": "DRAFT, no sent notice",
+      "actual": {
+        "id": "9eb3ce1a-6c3f-5e1c-8b15-84751e958b51",
+        "version": 2,
+        "state": "DRAFT"
+      }
+    },
+    {
+      "check": "06_after_revision_B_private",
+      "status": "PASS",
+      "expected": "empty feed + GET404",
+      "actual": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "check": "06_after_revision_C_private",
+      "status": "PASS",
+      "expected": "empty feed + GET404",
+      "actual": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "check": "old_confirmation_rejected_AFTER_saved_revision",
+      "status": "PASS",
+      "expected": "HTTP409",
+      "actual": {
+        "status": 409,
+        "body": {
+          "error": "Подтверждение недоступно"
+        }
+      }
+    },
+    {
+      "check": "final_preview_full_text_and_C",
+      "status": "PASS",
+      "expected": "new full text, code exactly C, not B",
+      "actual": {
+        "действие": "publish",
+        "текст": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "версия": 2,
+        "аудитория": [
+          "fb640f4072af13314645d554b634c0a7fc84c247bfe097731fddbd9cd5a00140"
+        ],
+        "предложение": {}
+      }
+    },
+    {
+      "check": "09_before_final_confirmation_B_private",
+      "status": "PASS",
+      "expected": "empty feed + GET404",
+      "actual": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "check": "09_before_final_confirmation_C_private",
+      "status": "PASS",
+      "expected": "empty feed + GET404",
+      "actual": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "check": "exact_same_text_for_same_request",
+      "status": "PASS",
+      "expected": "all exact strings equal FINAL, same id",
+      "actual": {
+        "A_final_preview": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "C_card_textContent": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "C_card_visible_innerText": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "C_API_text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно."
+      }
+    },
+    {
+      "check": "removed_city_and_old_phrase_absent",
+      "status": "PASS",
+      "expected": "no removed text in C payload/card",
+      "actual": {
+        "text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "visible": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно."
+      }
+    },
+    {
+      "check": "B_list_and_ID_denied",
+      "status": "PASS",
+      "expected": "empty B feed + GET404",
+      "actual": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "id_status": 404,
+        "id_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "check": "service_fields_no_old_payload",
+      "status": "PASS",
+      "expected": "role-scoped fields, 3 event summaries, no old content",
+      "actual": {
+        "id": "9eb3ce1a-6c3f-5e1c-8b15-84751e958b51",
+        "state": "PUBLISHED",
+        "version": 3,
+        "owner": false,
+        "offers": [],
+        "owner_confirmed": false,
+        "helper_confirmed": false,
+        "audience": [],
+        "events": [
+          {
+            "version": 1,
+            "action": "draft",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 2,
+            "action": "revise",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 3,
+            "action": "publish",
+            "role": "owner",
+            "state": "PUBLISHED"
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": "01_initial_publish_preview",
+      "role": "A",
+      "display": {
+        "действие": "publish",
+        "текст": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+        "версия": 1,
+        "аудитория": [
+          "1ea7450f68186497462815e1392db2540ec99aba297fde19dc4c263810f2c34c"
+        ],
+        "предложение": {}
+      },
+      "state": "DRAFT",
+      "request_version": 1,
+      "response_fragment": {
+        "id": "9eb3ce1a-6c3f-5e1c-8b15-84751e958b51",
+        "state": "DRAFT",
+        "version": 1,
+        "text": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле."
+      }
+    },
+    {
+      "step": "02_before_publish",
+      "role": "B",
+      "display": "Список обращений пуст",
+      "state": "DRAFT",
+      "request_version": 1,
+      "response_fragment": {
+        "items": [],
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "step": "02_before_publish",
+      "role": "C",
+      "display": "Список обращений пуст",
+      "state": "DRAFT",
+      "request_version": 1,
+      "response_fragment": {
+        "items": [],
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "step": "03_local_edits",
+      "role": "A",
+      "display": {
+        "text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "audience": "fb640f4072af13314645d554b634c0a7fc84c247bfe097731fddbd9cd5a00140",
+        "preview_visible": false,
+        "city_checkbox": false
+      },
+      "state": "DRAFT",
+      "request_version": 1,
+      "response_fragment": {
+        "id": "9eb3ce1a-6c3f-5e1c-8b15-84751e958b51",
+        "state": "DRAFT",
+        "version": 1,
+        "text": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+        "note": "server DRAFT has not been revised yet"
+      }
+    },
+    {
+      "step": "04_revise_preview",
+      "role": "A",
+      "display": {
+        "действие": "revise",
+        "текст": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "версия": 1,
+        "аудитория": [
+          "fb640f4072af13314645d554b634c0a7fc84c247bfe097731fddbd9cd5a00140"
+        ],
+        "предложение": {
+          "text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно."
+        }
+      },
+      "state": "DRAFT",
+      "request_version": 1,
+      "response_fragment": {
+        "action": "revise",
+        "text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "audience": [
+          "fb640f4072af13314645d554b634c0a7fc84c247bfe097731fddbd9cd5a00140"
+        ]
+      }
+    },
+    {
+      "step": "05_revision_saved",
+      "role": "A",
+      "display": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.\n\nСтатус: DRAFT · Версия 2\n\nПроверить публикациюИзменить текст и аудиториюОтозвать обращение\nИстория обращения",
+      "state": "DRAFT",
+      "request_version": 2,
+      "response_fragment": {
+        "id": "9eb3ce1a-6c3f-5e1c-8b15-84751e958b51",
+        "version": 2,
+        "state": "DRAFT"
+      }
+    },
+    {
+      "step": "06_after_revision",
+      "role": "B",
+      "display": "Список обращений пуст",
+      "state": "DRAFT",
+      "request_version": 2,
+      "response_fragment": {
+        "items": [],
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "step": "06_after_revision",
+      "role": "C",
+      "display": "Список обращений пуст",
+      "state": "DRAFT",
+      "request_version": 2,
+      "response_fragment": {
+        "items": [],
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "step": "07_old_confirmation_after_revision",
+      "role": "A",
+      "display": "Отдельная отрицательная API-проверка",
+      "state": "DRAFT",
+      "request_version": 2,
+      "response_fragment": {
+        "status": 409,
+        "body": {
+          "error": "Подтверждение недоступно"
+        }
+      }
+    },
+    {
+      "step": "08_FINAL_publish_preview",
+      "role": "A",
+      "display": {
+        "действие": "publish",
+        "текст": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "версия": 2,
+        "аудитория": [
+          "fb640f4072af13314645d554b634c0a7fc84c247bfe097731fddbd9cd5a00140"
+        ],
+        "предложение": {}
+      },
+      "state": "DRAFT",
+      "request_version": 2,
+      "response_fragment": {
+        "action": "publish",
+        "text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "audience": [
+          "fb640f4072af13314645d554b634c0a7fc84c247bfe097731fddbd9cd5a00140"
+        ],
+        "version": 2
+      }
+    },
+    {
+      "step": "09_before_final_confirmation",
+      "role": "B",
+      "display": "Список обращений пуст",
+      "state": "DRAFT",
+      "request_version": 2,
+      "response_fragment": {
+        "items": [],
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "step": "09_before_final_confirmation",
+      "role": "C",
+      "display": "Список обращений пуст",
+      "state": "DRAFT",
+      "request_version": 2,
+      "response_fragment": {
+        "items": [],
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "step": "10_published_C",
+      "role": "C",
+      "display": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+      "state": "PUBLISHED",
+      "request_version": 3,
+      "response_fragment": {
+        "status": 200,
+        "id": "9eb3ce1a-6c3f-5e1c-8b15-84751e958b51",
+        "text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "state": "PUBLISHED",
+        "version": 3
+      }
+    },
+    {
+      "step": "11_B_denied",
+      "role": "B",
+      "display": "Список обращений пуст",
+      "state": "PUBLISHED",
+      "request_version": 3,
+      "response_fragment": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    }
+  ],
+  "snapshots": {
+    "initial_preview": {
+      "действие": "publish",
+      "текст": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+      "версия": 1,
+      "аудитория": [
+        "1ea7450f68186497462815e1392db2540ec99aba297fde19dc4c263810f2c34c"
+      ],
+      "предложение": {}
+    },
+    "02_before_publish": {
+      "B": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      },
+      "C": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    "06_after_revision": {
+      "B": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      },
+      "C": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    "final_preview": {
+      "действие": "publish",
+      "текст": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+      "версия": 2,
+      "аудитория": [
+        "fb640f4072af13314645d554b634c0a7fc84c247bfe097731fddbd9cd5a00140"
+      ],
+      "предложение": {}
+    },
+    "09_before_final_confirmation": {
+      "B": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      },
+      "C": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    "exact_text_comparison": {
+      "A_final_preview": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+      "C_card_textContent": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+      "C_card_visible_innerText": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+      "C_API_text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно."
+    },
+    "C_actual_response": {
+      "id": "9eb3ce1a-6c3f-5e1c-8b15-84751e958b51",
+      "text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+      "state": "PUBLISHED",
+      "version": 3,
+      "owner": false,
+      "offers": [],
+      "owner_confirmed": false,
+      "helper_confirmed": false,
+      "audience": [],
+      "events": [
+        {
+          "version": 1,
+          "action": "draft",
+          "role": "owner",
+          "state": "DRAFT"
+        },
+        {
+          "version": 2,
+          "action": "revise",
+          "role": "owner",
+          "state": "DRAFT"
+        },
+        {
+          "version": 3,
+          "action": "publish",
+          "role": "owner",
+          "state": "PUBLISHED"
+        }
+      ]
+    },
+    "service_fields_separate": {
+      "id": "9eb3ce1a-6c3f-5e1c-8b15-84751e958b51",
+      "state": "PUBLISHED",
+      "version": 3,
+      "owner": false,
+      "offers": [],
+      "owner_confirmed": false,
+      "helper_confirmed": false,
+      "audience": [],
+      "events": [
+        {
+          "version": 1,
+          "action": "draft",
+          "role": "owner",
+          "state": "DRAFT"
+        },
+        {
+          "version": 2,
+          "action": "revise",
+          "role": "owner",
+          "state": "DRAFT"
+        },
+        {
+          "version": 3,
+          "action": "publish",
+          "role": "owner",
+          "state": "PUBLISHED"
+        }
+      ]
+    }
+  },
+  "network_metadata": [
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/memory",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/help/drafts",
+      "status": 201,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    }
+  ],
+  "live_model": "NOT EXECUTED",
+  "actual_HF": "NOT EXECUTED",
+  "status": "PASS"
+}

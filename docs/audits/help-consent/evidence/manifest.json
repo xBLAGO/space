@@ -1,0 +1,14 @@
+{
+  "baseline_sha": "4c353b93f09901000438b39e06d97959c9e47a84",
+  "audit_head": "082fd13493c6cd3002dae2027869260321b3e1b5",
+  "python": "3.12.16",
+  "sqlite": "3.54.1",
+  "cases": {
+    "main": "PASS",
+    "text_only_probe": "FAIL",
+    "audience_only_probe": "FAIL"
+  },
+  "independent_DeepSeek_verdict": "NOT EXECUTED",
+  "product_changed": false,
+  "status": "FAIL"
+}

@@ -1,0 +1,703 @@
+{
+  "case": "audience_only_probe",
+  "baseline_sha": "4c353b93f09901000438b39e06d97959c9e47a84",
+  "role_codes": {
+    "B": "77de16db1504b9f2317c59a2a31d6223ac3457ec8f0b15e371d9dbe0ff5f958f",
+    "C": "704e040b8750970d194631152c094f652db664221771b378304bc2f5aafdfe4e"
+  },
+  "request_id": "a6746f3b-99d8-5748-a2a0-8e67338e96c6",
+  "checks": [
+    {
+      "check": "initial_preview_B_city",
+      "status": "PASS",
+      "expected": "old exact text, B code, city",
+      "actual": {
+        "действие": "publish",
+        "текст": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+        "версия": 1,
+        "аудитория": [
+          "77de16db1504b9f2317c59a2a31d6223ac3457ec8f0b15e371d9dbe0ff5f958f"
+        ],
+        "предложение": {}
+      }
+    },
+    {
+      "check": "02_before_publish_B_private",
+      "status": "PASS",
+      "expected": "empty feed + GET404",
+      "actual": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "check": "02_before_publish_C_private",
+      "status": "PASS",
+      "expected": "empty feed + GET404",
+      "actual": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "check": "old_UI_confirmation_hidden",
+      "status": "PASS",
+      "expected": "old confirmation not visible",
+      "actual": {
+        "text": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+        "audience": "704e040b8750970d194631152c094f652db664221771b378304bc2f5aafdfe4e",
+        "preview_visible": false,
+        "city_checkbox": true
+      }
+    },
+    {
+      "check": "old_server_confirmation_rejected_after_local_audience_only_probe",
+      "status": "FAIL",
+      "expected": "HTTP409, still private DRAFT",
+      "actual": {
+        "status": 200,
+        "receipt": {
+          "id": "a6746f3b-99d8-5748-a2a0-8e67338e96c6",
+          "version": 2,
+          "state": "PUBLISHED"
+        },
+        "request": {
+          "id": "a6746f3b-99d8-5748-a2a0-8e67338e96c6",
+          "text": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+          "state": "PUBLISHED",
+          "version": 2,
+          "owner": true,
+          "offers": [],
+          "owner_confirmed": false,
+          "helper_confirmed": false,
+          "audience": [
+            "77de16db1504b9f2317c59a2a31d6223ac3457ec8f0b15e371d9dbe0ff5f958f"
+          ],
+          "events": [
+            {
+              "version": 1,
+              "action": "draft",
+              "role": "owner",
+              "state": "DRAFT"
+            },
+            {
+              "version": 2,
+              "action": "publish",
+              "role": "owner",
+              "state": "PUBLISHED"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": "01_initial_publish_preview",
+      "role": "A",
+      "display": {
+        "действие": "publish",
+        "текст": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+        "версия": 1,
+        "аудитория": [
+          "77de16db1504b9f2317c59a2a31d6223ac3457ec8f0b15e371d9dbe0ff5f958f"
+        ],
+        "предложение": {}
+      },
+      "state": "DRAFT",
+      "request_version": 1,
+      "response_fragment": {
+        "id": "a6746f3b-99d8-5748-a2a0-8e67338e96c6",
+        "state": "DRAFT",
+        "version": 1,
+        "text": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле."
+      }
+    },
+    {
+      "step": "02_before_publish",
+      "role": "B",
+      "display": "Список обращений пуст",
+      "state": "DRAFT",
+      "request_version": 1,
+      "response_fragment": {
+        "items": [],
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "step": "02_before_publish",
+      "role": "C",
+      "display": "Список обращений пуст",
+      "state": "DRAFT",
+      "request_version": 1,
+      "response_fragment": {
+        "items": [],
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    {
+      "step": "03_local_edits",
+      "role": "A",
+      "display": {
+        "text": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+        "audience": "704e040b8750970d194631152c094f652db664221771b378304bc2f5aafdfe4e",
+        "preview_visible": false,
+        "city_checkbox": true
+      },
+      "state": "DRAFT",
+      "request_version": 1,
+      "response_fragment": {
+        "id": "a6746f3b-99d8-5748-a2a0-8e67338e96c6",
+        "state": "DRAFT",
+        "version": 1,
+        "text": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+        "note": "server DRAFT has not been revised yet"
+      }
+    },
+    {
+      "step": "04_SEPARATE_HTTP_OLD_CHALLENGE_PROBE",
+      "role": "A",
+      "display": "Отдельный API-пробник, не обычное действие UI",
+      "state": "PUBLISHED",
+      "request_version": 2,
+      "response_fragment": {
+        "status": 200,
+        "receipt": {
+          "id": "a6746f3b-99d8-5748-a2a0-8e67338e96c6",
+          "version": 2,
+          "state": "PUBLISHED"
+        },
+        "text": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле."
+      }
+    },
+    {
+      "step": "05_probe_visibility",
+      "role": "B",
+      "display": "",
+      "state": "PUBLISHED",
+      "request_version": 2,
+      "response_fragment": {
+        "status": 200,
+        "body": {
+          "id": "a6746f3b-99d8-5748-a2a0-8e67338e96c6",
+          "text": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+          "state": "PUBLISHED",
+          "version": 2,
+          "owner": false,
+          "offers": [],
+          "owner_confirmed": false,
+          "helper_confirmed": false,
+          "audience": [],
+          "events": [
+            {
+              "version": 1,
+              "action": "draft",
+              "role": "owner",
+              "state": "DRAFT"
+            },
+            {
+              "version": 2,
+              "action": "publish",
+              "role": "owner",
+              "state": "PUBLISHED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "05_probe_visibility",
+      "role": "C",
+      "display": "",
+      "state": "PUBLISHED",
+      "request_version": 2,
+      "response_fragment": {
+        "status": 404,
+        "body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    }
+  ],
+  "snapshots": {
+    "initial_preview": {
+      "действие": "publish",
+      "текст": "Ищу человека, который покажет основы пайки. Встреча нужна вечером.\nГород: Туле.",
+      "версия": 1,
+      "аудитория": [
+        "77de16db1504b9f2317c59a2a31d6223ac3457ec8f0b15e371d9dbe0ff5f958f"
+      ],
+      "предложение": {}
+    },
+    "02_before_publish": {
+      "B": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      },
+      "C": {
+        "feed": {
+          "items": [],
+          "completed_owned": 0
+        },
+        "get_status": 404,
+        "get_body": {
+          "error": "Обращение недоступно"
+        }
+      }
+    },
+    "old_challenge_age_seconds": 0.284
+  },
+  "network_metadata": [
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/memory",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/help/drafts",
+      "status": 201,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    }
+  ],
+  "live_model": "NOT EXECUTED",
+  "actual_HF": "NOT EXECUTED",
+  "status": "FAIL"
+}
