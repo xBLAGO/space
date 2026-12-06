@@ -1,0 +1,45 @@
+name: Help53 new private Space candidate (no upload)
+on:
+  push:
+    branches: ["prep/help53-private-space"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r requirements-integration.lock
+          PYTHONPATH=.:src python -m unittest tests.test_staging_help53 -v
+          PYTHONPATH=.:src python -m tools.staging_help53_bundle --source "$GITHUB_SHA" --output "$RUNNER_TEMP/context" > "$RUNNER_TEMP/manifest.json"
+      - run: |
+          docker build --iidfile "$RUNNER_TEMP/image-id" -t help53-sandbox "$RUNNER_TEMP/context"
+          docker run --rm --entrypoint python help53-sandbox -m xblago.core.sqlite_safety --require-safe
+          docker run --rm --entrypoint python help53-sandbox -c 'from tools.staging_help53 import settings; import os; os.environ["SPACE_ID"]="RomanMaloev/blago-staging-help53"; os.environ["BLAGO_STAGING_INVITE"]="synthetic-ci-invite-123456789"; assert settings()'
+          if docker run --rm help53-sandbox; then echo 'Unconfigured sandbox unexpectedly started'; exit 1; fi
+      - name: Synthetic tests on patched SQLite
+        run: |
+          python tools/build_sqlite.py --prefix "$RUNNER_TEMP/sqlite"
+          LD_LIBRARY_PATH="$RUNNER_TEMP/sqlite" LD_PRELOAD="$RUNNER_TEMP/sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m unittest discover -s tests -v
+          LD_LIBRARY_PATH="$RUNNER_TEMP/sqlite" LD_PRELOAD="$RUNNER_TEMP/sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.freeze_integration
+      - name: Record reviewed package
+        run: |
+          python - <<'PY'
+          import os,json,hashlib,shutil
+          from pathlib import Path
+          r=Path(os.environ['RUNNER_TEMP']);o=r/'package';o.mkdir()
+          m=r/'context/STAGING_BUILD.json'
+          e={'source_sha':os.environ['GITHUB_SHA'],'runtime_source_sha':'65eb1eb9a2dfd9f7f8ff1679d91ab430ea37df79','destination':'RomanMaloev/blago-staging-help53','provider':'SCRIPTED NOT LIVE','docker':'PASS','regression':'PASS','manifest_sha256':hashlib.sha256(m.read_bytes()).hexdigest(),'image_id':(r/'image-id').read_text().strip()}
+          (o/'build-evidence.json').write_text(json.dumps(e,indent=2)+'\n')
+          shutil.make_archive(str(o/'source'),'gztar',r/'context')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: help53-private-package
+          path: ${{ runner.temp }}/package
