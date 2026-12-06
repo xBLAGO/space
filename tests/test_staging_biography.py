@@ -57,7 +57,13 @@ class BiographyStateTests(unittest.TestCase):
     def test_skip_all_and_veto_leave_no_memory(self):
         p=self.draft();bio.confirm(self.app,self.uid,self.command(p,()),self.token)
         self.assertEqual(self.app.store.all_memory(self.uid),{})
-        self.assertIsNone(bio.preview(self.app,self.uid,'Не запоминай. '+TEXT,self.token))
+        self.assertEqual(bio.preview(self.app,self.uid,'Не запоминай. '+TEXT,self.token)['biography_status'],'NOT_SAVED')
+    def test_unsupported_biography_explains_extraction_failure(self):
+        result=bio.preview(self.app,self.uid,TEXT+' Наверное.',self.token)
+        self.assertIn('Не удалось однозначно разобрать',result['reply'])
+        self.assertEqual(self.app.store.all_memory(self.uid),{})
+        self.assertEqual(len(self.provider.contexts),0)
+
     def test_failure_after_first_write_rolls_back_all(self):
         p=self.draft();original=self.app.store.memory_for_user(self.uid).__class__.save_semantic;calls=[]
         def fail(memory,record):

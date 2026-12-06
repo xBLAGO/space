@@ -62,14 +62,21 @@ def authorize(app,uid,token):
 
 def preview(app,uid,text,token):
     fields=extract(text)
-    if len(fields)<3:return None
+    if len(fields)<3:
+        if not isinstance(text,str) or len(re.findall(r'меня зовут|мне\s+\d|я живу|изучаю|могу научить|хочу',text,re.I))<3:return None
+        fields=[]
     generation=Generation(app.store,uid,authorize=authorize(app,uid,token))
-    reply='Черновик биографии — ещё не сохранён:\n'+'\n'.join(f'{f["label"]}: {f["value"]}' for f in fields)
-    reply+='\nВыбери факты для памяти, исправь значения или пропусти их. Умение не публикуется как предложение помощи. Пропущенное останется только в истории этой беседы.'
+    if fields:
+        reply='Черновик биографии — ещё не сохранён:\n'+'\n'.join(f'{f["label"]}: {f["value"]}' for f in fields)
+        reply+='\nВыбери факты для памяти, исправь значения или пропусти их. Умение не публикуется как предложение помощи. Пропущенное останется только в истории этой беседы.'
+    else:
+        reply=('Из этого сообщения ничего не записано в долговременную память: ты попросил не запоминать.' if memory_veto(text)
+               else 'Не удалось однозначно разобрать биографию. Факты из этого сообщения не сохранены. Уточни их отдельными прямыми фразами о себе.')
     try:
         with app.store._locked_transaction() as db:
             generation.record((ConversationTurn('user',text),ConversationTurn('assistant',reply)))
             generation.commit()
+            if not fields:return {'reply':reply,'biography_status':'NOT_SAVED'}
             row=db.execute("SELECT id FROM dialogue_turns WHERE blago_user_id=? AND role='user' AND text=? ORDER BY id DESC LIMIT 1",(uid,text)).fetchone()
             version=tuple(db.execute('SELECT revision,epoch FROM context_versions WHERE blago_user_id=?',(uid,)).fetchone())
             draft={'turn_id':row['id'],'version':list(version),'fields':fields}
@@ -141,7 +148,7 @@ def source_reply(app,uid,text,token):
 UI=r'''<script>
 (()=>{
 const oldFetch=window.fetch.bind(window);let pending=null;
-window.fetch=async(...args)=>{const response=await oldFetch(...args);try{const u=new URL(args[0] instanceof Request?args[0].url:args[0],location.href);if(u.origin===location.origin&&u.pathname==='/api/v1/chat/messages'&&response.ok){const d=await response.clone().json();if(d.biography_draft)pending=d}}catch{}return response};
+window.fetch=async(...args)=>{const response=await oldFetch(...args);try{const u=new URL(args[0] instanceof Request?args[0].url:args[0],location.href);if(u.origin===location.origin&&u.pathname==='/api/v1/chat/messages'&&response.ok){const d=await response.clone().json();if(d.biography_draft){pending=d;document.getElementById('biography-consent')?.remove()}}}catch{}return response};
 const stream=document.getElementById('chat-stream');
 new MutationObserver(()=>{if(!pending||document.getElementById('biography-consent'))return;const p=pending;pending=null;
  const box=document.createElement('section');box.id='biography-consent';box.setAttribute('aria-label','Выбор фактов биографии');box.className='panel';
@@ -153,6 +160,6 @@ new MutationObserver(()=>{if(!pending||document.getElementById('biography-consen
  try{const me=await oldFetch('/api/v1/me',{credentials:'same-origin'});if(!me.ok)throw Error('Сессия недоступна');const m=await me.json();const r=await oldFetch('/api/v1/biography/confirm',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':m.csrf},body:JSON.stringify({draft:p.biography_draft,mac:p.draft_mac,choices:controls.map(({f,save,value})=>({key:f.key,save:save.checked,value:value.value}))})});const d=await r.json();if(!r.ok)throw Error(d.error||'Запись не удалась');const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=d.reply;stream.append(bubble);box.remove()}
  catch(e){feedback.textContent='Не удалось подтвердить сохранение. '+e.message+' При потере ответа проверь «Память»: запись могла завершиться до разрыва связи.';button.disabled=false}};
  stream.append(box);
-}).observe(stream,{childList:true});
+}).observe(stream,{childList:true,subtree:true});
 })();
 </script>'''
