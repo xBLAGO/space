@@ -76,7 +76,7 @@
   "schema_sha256": "a0673f4c3f531961139633f5ce634d111ddc6fcdd5d695775b92d16184b2cf17",
   "source_files_sha256": {
     ".github/workflows/huggingface-space.yml": "e4e3fd36d331045c93e5c1d4b462e99f41a994e2881f3600c4bd9e60876b1faa",
-    ".github/workflows/staging-build.yml": "639cd00bf9c6c9c56928e40ec080f734e5d9e1f93aca0ce6527ec59756b07178",
+    ".github/workflows/staging-build.yml": "f32b767c30be1efe17b7adfae973334d9bc220f413e03365a515c77a9064085b",
     ".github/workflows/tests.yml": "f3f618d33ea3cdc8e69cd42977789be65b73c4a76e9f79db611dace28038c1f0",
     "Dockerfile": "277ab0717a8172723e47116d79fac59023eea974aaa7b7665135717d34accc01",
     "pyproject.toml": "dd6de982922a7655e667b77558337ca0754afb71eecd16da42ad4ed71f185a79",
@@ -192,7 +192,7 @@
     "tools/staging_help.py": "327a5a7cc0de81d939ba6eb32dff5bb1469e3cbac6c06972b7d1b927a1bf29ad",
     "tools/staging_help_check.py": "858f40b29370d79c066c418b962e03bd0144677184d15db8b0bf4bee326e0b71",
     "tools/staging_help_consent_audit.py": "f8e7bb0215c3a8ae73e2324200f950c95b33583246effed457e658f342422bc6",
-    "tools/staging_help_edit.py": "ec3e202b1959c33a152d55afb5b57f894762b17b913827ccb83662d1b43c8004",
+    "tools/staging_help_edit.py": "886cf7d79dcfc765455e6373b97913133ed5120a5b983aa9c9cf294a47447d89",
     "tools/staging_help_edit_tabs.py": "04a30c8a7626a6ff0eb5107ddffca18994fe31eb4f9c1e49b515cbbb5318b623",
     "tools/staging_publish.py": "7c072ac74623de37200bcb7859c5c1bfecdd06d8f44a8cd32b31ffb384400976",
     "tools/staging_smoke.py": "00d261374f97ab5bba8fe80c1e8c1c1fd68db9727e6f0e35386508fdfb4ed847",
