@@ -1,7 +1,7 @@
 name: Private staging build only
 on:
   push:
-    branches: ["feat/private-agent-staging", "feat/staging-first-biography"]
+    branches: ["feat/private-agent-staging", "feat/staging-first-biography", "feat/staging-chat-help"]
   pull_request:
     branches: ["fix/agent-context-reliability"]
   workflow_dispatch:
@@ -51,6 +51,9 @@ jobs:
       - name: Biography consent browser check (synthetic only)
         run: |
           LD_LIBRARY_PATH="$RUNNER_TEMP/cookie-sqlite" LD_PRELOAD="$RUNNER_TEMP/cookie-sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_biography_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-biography"
+      - name: Canonical Help chat cycle (three synthetic accounts)
+        run: |
+          LD_LIBRARY_PATH="$RUNNER_TEMP/cookie-sqlite" LD_PRELOAD="$RUNNER_TEMP/cookie-sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_help_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-help"
       - name: Package reviewed source and build evidence
         env:
           STAGING_ARTIFACT_ROOT: ${{ runner.temp }}
@@ -80,3 +83,4 @@ jobs:
             ${{ runner.temp }}/staging-image-inspect.json
             ${{ runner.temp }}/staging-cookie
             ${{ runner.temp }}/staging-biography
+            ${{ runner.temp }}/staging-help

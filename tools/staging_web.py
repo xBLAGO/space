@@ -57,10 +57,11 @@ def settings():
 
 
 def state(root,origin,invite):
+    from tools import staging_help
     root=Path(root);marker=root/'staging.json'
     fresh=not root.exists()
     if fresh:
-        cfg=create(root,help_enabled=False,context_fencing=True,lifecycle=True)
+        cfg=create(root,help_enabled=staging_help.enabled(),context_fencing=True,lifecycle=True)
         with patch.dict(os.environ,cfg):agent_context_schema.migrate(root/'app/blago.sqlite3')
         cfg[agent_context_schema.FLAG]='true'
         saved={'format':'blago-empty-staging-1','config':dict(cfg),'instance_id':secrets.token_hex(12)}
@@ -68,6 +69,7 @@ def state(root,origin,invite):
     else:
         if marker.is_symlink() or marker.stat().st_mode&0o077:raise ValueError('Unknown/unsafe staging state; do not reinitialize')
         saved=json.loads(marker.read_text());cfg=saved['config']
+        if (cfg.get('XBLAGO_HELP_ENABLED')=='true')!=staging_help.enabled():raise ValueError('Help activation differs from sandbox schema; do not migrate or reinitialize this state')
         if saved['format']!='blago-empty-staging-1':raise ValueError('Unknown staging lineage')
         for key,suffix in [('XBLAGO_DATA_DIR','app'),('XBLAGO_SECURITY_JOURNAL_DIR','journal'),('XBLAGO_JOURNAL_WITNESS_DIR','witness')]:
             if Path(cfg[key]).resolve()!=root.resolve()/suffix:raise ValueError('Unrelated control store')
@@ -106,7 +108,9 @@ class TestHF(OpenAICompatibleProvider):
 class Handler(web.BlagoWebHandler):
     def _api_impl(self,method,path):
         from tools import staging_biography as bio
-        if bio.enabled() and method=='POST' and path in ('/api/v1/chat/messages','/api/v1/biography/confirm'):
+        from tools import staging_help
+        if (bio.enabled() or staging_help.enabled()) and method=='POST' and path in ('/api/v1/chat/messages','/api/v1/biography/confirm'):
+            if path=='/api/v1/biography/confirm' and not bio.enabled():raise web.ApiError(404,'Biography unavailable')
             self._check_origin()
             app=self.server.blago_web_app;token=self._token();uid,csrf=app.session(token)
             if not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),csrf):raise web.ApiError(403,'Invalid CSRF token')
@@ -123,7 +127,8 @@ class Handler(web.BlagoWebHandler):
             text=data.get('text')
             if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise web.ApiError(400,'Message must contain 1-4000 characters')
             text=text.strip()
-            payload=bio.preview(app,uid,text,token) or bio.source_reply(app,uid,text,token)
+            payload=staging_help.propose(app,uid,text,token) if staging_help.enabled() else None
+            if payload is None and bio.enabled():payload=bio.preview(app,uid,text,token) or bio.source_reply(app,uid,text,token)
             if payload is None:payload={'reply':app.chat(uid,text,token=token)}
             return self._json(payload)
         return super()._api_impl(method,path)
@@ -139,10 +144,11 @@ class Handler(web.BlagoWebHandler):
         if self.headers.get('Origin')!=self.server.origin:raise web.ApiError(403,'Staging origin required')
         if self.headers.get('Sec-Fetch-Site','same-origin') not in ('same-origin','none'):raise web.ApiError(403,'Cross-site request blocked')
     def _api(self,method,path):
+        from tools import staging_help
         allowed=(path in ('/api/v1/me','/api/v1/memory','/api/v1/chat/messages') or
                  path.startswith('/api/v1/memory/') or path.startswith('/api/v1/privacy/') or
                  path.startswith('/api/v1/auth/') and not any(s in path for s in ('telegram','link-code')) or
-                 path=='/api/v1/biography/confirm')
+                 path=='/api/v1/biography/confirm' or staging_help.enabled() and path.startswith('/api/v1/help/'))
         if not allowed:return self._json({'error':'Outside staging chat scope'},404)
         return super()._api(method,path)
     def do_GET(self):
@@ -157,6 +163,8 @@ class Handler(web.BlagoWebHandler):
             banner=f'<div id="staging-version" role="note" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff0bd;color:#222;padding:5px;font:12px monospace;overflow-wrap:anywhere">{label}<br>source {version} · ephemeral instance {self.server.version["instance_id"]}</div>'
             page=page.replace('</head>','<style>#auth,#shell{padding-top:48px}[data-tab="needs"],[data-tab="resources"],[data-tab="analytics"],#get-link-code,#link-code{display:none!important}</style></head>').replace('<body>','<body>'+banner)
             from tools import staging_biography as bio
+            from tools import staging_help
+            if staging_help.enabled():page=staging_help.page(page)
             if bio.enabled():page=page.replace('</body>',bio.UI+'</body>')
             body=page.encode();self.send_response(200)
             self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Cache-Control','no-store')
@@ -174,7 +182,8 @@ class Handler(web.BlagoWebHandler):
 def main():
     mode,origin,invite=settings()
     identity=build_identity(os.getenv('BLAGO_STAGING_BUILD','/app/STAGING_BUILD.json'))
-    store,instance=state(Path('/tmp/blago-staging-state'),origin,invite)
+    from tools import staging_help
+    store,instance=state(Path('/tmp/blago-staging-help-state' if staging_help.enabled() else '/tmp/blago-staging-state'),origin,invite)
     # Process-local binding in this explicit entrypoint only, as in PR41 live
     # acceptance. The canonical generation/auth/CAS path remains WebApp.chat.
     provider=TestHF() if mode=='hf' else Scripted()
