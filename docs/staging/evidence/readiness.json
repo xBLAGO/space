@@ -1,0 +1,14 @@
+{
+  "source_sha": "288f0c2c4ca43a20d50ab522ed06ca920c079b9f",
+  "agent_base_sha": "3596fc67da794b8f5e550bd2ef5de08e2c64538e",
+  "build_run": 46844647716,
+  "regression_run": 46844647862,
+  "tests_passed": 552,
+  "docker_build": "PASS",
+  "scripted_browser": "PASS",
+  "manual_publication": "NOT EXECUTED",
+  "live_A_answer": "NOT EXECUTED",
+  "A_memory_source": "NOT EXECUTED",
+  "B_isolation_live": "NOT EXECUTED",
+  "production": "NO-GO"
+}

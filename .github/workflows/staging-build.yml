@@ -1,0 +1,78 @@
+name: Private staging build only
+on:
+  push:
+    branches: ["feat/private-agent-staging"]
+  pull_request:
+    branches: ["fix/agent-context-reliability"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin source and prepare exact context
+        run: |
+          git rev-parse HEAD > "$RUNNER_TEMP/source-sha"
+          python -m tools.staging_bundle --source "$(cat "$RUNNER_TEMP/source-sha")" --output "$RUNNER_TEMP/staging-context" > "$RUNNER_TEMP/bundle-description.json"
+      - name: Build Docker (no credentials, no HF deployment)
+        run: |
+          docker build --iidfile "$RUNNER_TEMP/staging-image-id" -t blago-staging-candidate "$RUNNER_TEMP/staging-context"
+          docker image inspect blago-staging-candidate > "$RUNNER_TEMP/staging-image-inspect.json"
+      - name: Verify the actual container SQLite
+        run: docker run --rm --entrypoint python blago-staging-candidate -m xblago.core.sqlite_safety --require-safe
+      - name: Synthetic localhost HTTP and browser smoke
+        run: |
+          set -e
+          trap 'docker logs blago-staging-smoke || true; docker stop blago-staging-smoke >/dev/null 2>&1 || true' EXIT
+          docker run -d --name blago-staging-smoke -p 127.0.0.1:17880:7860 \
+            -e BLAGO_STAGING_APPROVED=synthetic-only -e BLAGO_STAGING_MODE=scripted \
+            -e BLAGO_STAGING_ORIGIN=http://127.0.0.1:17880 \
+            -e BLAGO_STAGING_INVITE=ci-only-staging-invite-123456789 blago-staging-candidate
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:17880/healthz > "$RUNNER_TEMP/staging-version.json"; then break; fi
+            sleep 1
+          done
+          python -m tools.staging_smoke --origin http://127.0.0.1:17880 --source "$(cat "$RUNNER_TEMP/source-sha")" --invite ci-only-staging-invite-123456789 --output "$RUNNER_TEMP/staging-http.json"
+          python -m pip install playwright==1.64.1
+          python -m tools.staging_browser_check --origin http://127.0.0.1:17880 --source "$(cat "$RUNNER_TEMP/source-sha")" --invite ci-only-staging-invite-123456789 --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-browser"
+      - name: Isolated Chrome HTTPS iframe cookie regression (no HF, no live model)
+        run: |
+          python -m pip install -r requirements-integration.lock
+          python tools/build_sqlite.py --prefix "$RUNNER_TEMP/cookie-sqlite"
+          LD_LIBRARY_PATH="$RUNNER_TEMP/cookie-sqlite" LD_PRELOAD="$RUNNER_TEMP/cookie-sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_cookie_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-cookie"
+      - name: Package reviewed source and build evidence
+        env:
+          STAGING_ARTIFACT_ROOT: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,shutil
+          from pathlib import Path
+          r=Path(os.environ['STAGING_ARTIFACT_ROOT']);out=r/'staging-package';out.mkdir()
+          smoke=json.loads((r/'staging-http.json').read_text());browser=json.loads((r/'staging-browser/result.json').read_text())
+          assert smoke['docker_smoke']=='PASS' and browser['browser_smoke']=='PASS'
+          evidence={'format':'blago-staging-docker-build-1','source_sha':(r/'source-sha').read_text().strip(),'docker_smoke':'PASS','browser_smoke':'PASS','provider':'SCRIPTED NOT LIVE','live_qwen':'NOT EXECUTED','iframe_cookie_lab':json.loads((r/'staging-cookie/cookie-result.json').read_text())['result'],'image_id':(r/'staging-image-id').read_text().strip(),'context_manifest_sha256':hashlib.sha256((r/'staging-context/STAGING_BUILD.json').read_bytes()).hexdigest()}
+          (out/'build-evidence.json').write_text(json.dumps(evidence,indent=2))
+          shutil.copyfile('tools/staging_publish.py',out/'staging_publish.py')
+          shutil.make_archive(str(out/'staging-source'),'gztar',r/'staging-context')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blago-staging-package
+          path: ${{ runner.temp }}/staging-package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blago-staging-build-evidence
+          path: |
+            ${{ runner.temp }}/staging-version.json
+            ${{ runner.temp }}/staging-http.json
+            ${{ runner.temp }}/staging-browser
+            ${{ runner.temp }}/staging-image-inspect.json
+            ${{ runner.temp }}/staging-cookie

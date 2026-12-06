@@ -1,0 +1,10 @@
+{
+  "format": "blago-staging-docker-build-1",
+  "source_sha": "570b38a0bd9dba6f789111f6612295b1583def8e",
+  "docker_smoke": "PASS",
+  "browser_smoke": "PASS",
+  "provider": "SCRIPTED NOT LIVE",
+  "live_qwen": "NOT EXECUTED",
+  "image_id": "sha256:3a7e148f3d8ad0eb661c2ac09b5f6aaef6a61d93f83025c41cba02fe0021b3ab",
+  "context_manifest_sha256": "71ef4f315092d8c9f5837ea9196f1c7fd51ee0d42a17e28065b94341dd0efe8c"
+}
