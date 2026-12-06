@@ -1,16 +1,12 @@
 # Ручная публикация на Mac — проверенный пакет
 
-Runtime source: `288f0c2c4ca43a20d50ab522ed06ca920c079b9f`.
+Runtime source: `570b38a0bd9dba6f789111f6612295b1583def8e`.
 Agent base: `3596fc67da794b8f5e550bd2ef5de08e2c64538e`.
-[Docker/build/browser CI46844647716](https://github.com/xBLAGO/space/actions/runs/46844647716) SUCCESS;
-[regression/Docker46844647862](https://github.com/xBLAGO/space/actions/runs/46844647862) SUCCESS,552 tests.
-CI image `sha256:0c7e6b28c356ee7e7bb0db27aae139789a2855d2a294d18c560e43e4463c721f`.
-Пакет15585642504, archive digest `sha256:32f3d9aab0e775a6fa194940a713059bdaf1228088921282e9b3a8b056b861df`, срок хранения до2027-03-02.
-
-Сначала [создать Space](https://huggingface.co/new-space), если его ещё нет:
-Owner **xBLAGO**, name **blago-staging**, SDK **Docker / Blank**, visibility **Private**.
-Hardware **CPU Basic** только без покупки; при требовании подписки/оплаты — остановиться и сообщить.
-Volumes/старую БД/webhook не добавлять. Репозиторий должен содержать только README/.gitattributes, без прежнего Dockerfile.
+[Docker/build/browser CI47641183541](https://github.com/xBLAGO/space/actions/runs/47641183541) SUCCESS;
+[regression/Docker47641183637](https://github.com/xBLAGO/space/actions/runs/47641183637) SUCCESS,554 tests.
+CI image `sha256:3a7e148f3d8ad0eb661c2ac09b5f6aaef6a61d93f83025c41cba02fe0021b3ab`.
+Цель: **RomanMaloev/blago-staging**, https://huggingface.co/spaces/RomanMaloev/blago-staging.
+Space уже создан пользователем; read-only проверка 2026-12-06 подтвердила owner/id, Private, Docker и пустой шаблон. Повторно создавать его не нужно. Перед каждой фазой записи uploader проверит owner/name/private/sdk с введённым вами токеном; чужой адрес или публичный Space будут отвергнуты. Hardware только CPU Basic без покупки. Volumes/старую БД/webhook не добавлять.
 
 Выполнить один блок в приложении «Терминал». На этом Mac gh и Python3.12 уже обнаружены. Docker локально не требуется. Новый venv нужен только uploader; локальная SQLite для приложения не используется.
 
@@ -18,9 +14,9 @@ Volumes/старую БД/webhook не добавлять. Репозитори�
 (
   set -eu
   umask 077
-  BLAGO_STAGING_SOURCE='288f0c2c4ca43a20d50ab522ed06ca920c079b9f'
-  BLAGO_STAGING_RUN='46844647716'
-  BLAGO_STAGING_WORKDIR='/Users/roman/Library/Application Support/BLAGO/staging-288f0c2-01'
+  BLAGO_STAGING_SOURCE='570b38a0bd9dba6f789111f6612295b1583def8e'
+  BLAGO_STAGING_RUN='47641183541'
+  BLAGO_STAGING_WORKDIR='/Users/roman/Library/Application Support/BLAGO/staging-personal-570b38a-01'
   mkdir -p '/Users/roman/Library/Application Support/BLAGO'
   mkdir "$BLAGO_STAGING_WORKDIR"
   /usr/local/bin/gh run download "$BLAGO_STAGING_RUN" --repo xBLAGO/space \
@@ -32,7 +28,7 @@ Volumes/старую БД/webhook не добавлять. Репозитори�
 import hashlib,sys,tarfile
 from pathlib import Path
 p=Path(sys.argv[1])
-expected={"staging-source.tar.gz":"28d193bd09a17cb106c96c5e92fdaffb444851396279950a9918f78949b64522","build-evidence.json":"56628bf682d09e9b9a93e42b0586e7a301a6e762ec3349a830d2aed105ad63d8","staging_publish.py":"7a68cbbc0058bbebbde29f793daa1c5ec5ace973a653856099a5a6bce87f033d"}
+expected={"staging-source.tar.gz":"36ae05a88b52f9cd07cf1371686252d045ab6fb32bb3ab6bc0579e849af0db31","build-evidence.json":"48e628af3b89901ce106641ff001d606bbe11fce2300474dc87715bd6d1c6746","staging_publish.py":"cff3b2fa5b0a6a542ef84b990cc776fbb29d5f9d6f25a1cc8b0033286c35fe1a"}
 for name,digest in expected.items():
     if hashlib.sha256((p/name).read_bytes()).hexdigest()!=digest:raise SystemExit("Artifact checksum mismatch: "+name)
 with tarfile.open(p/"staging-source.tar.gz") as archive:archive.extractall(sys.argv[2],filter="data")

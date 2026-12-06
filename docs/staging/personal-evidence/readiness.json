@@ -1,0 +1,22 @@
+{
+  "source_sha": "570b38a0bd9dba6f789111f6612295b1583def8e",
+  "space": "RomanMaloev/blago-staging",
+  "build_run": 47641183541,
+  "regression_run": 47641183637,
+  "package_sha256": {
+    "staging-source.tar.gz": "36ae05a88b52f9cd07cf1371686252d045ab6fb32bb3ab6bc0579e849af0db31",
+    "build-evidence.json": "48e628af3b89901ce106641ff001d606bbe11fce2300474dc87715bd6d1c6746",
+    "staging_publish.py": "cff3b2fa5b0a6a542ef84b990cc776fbb29d5f9d6f25a1cc8b0033286c35fe1a"
+  },
+  "manual_publication": "NOT EXECUTED",
+  "live_qwen": "NOT EXECUTED",
+  "live_memory_and_isolation": "NOT EXECUTED",
+  "production": "NO-GO",
+  "regression": "PASS",
+  "tests": 554,
+  "test_seconds": 97.314,
+  "local_staging_tests": 9,
+  "docker": "PASS",
+  "browser": "PASS",
+  "http_checks": 15
+}

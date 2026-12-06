@@ -28,9 +28,9 @@ Uploader скрыто читает repo-write token и использует ег
 
 Scripted mode существует только для localhost CI: при SPACE_ID или нелокальном origin он отвергается. На странице явно написано SCRIPTED NOT LIVE. CI smoke подтверждает регистрацию, чат/историю/повторный вход, две изолированные учётные записи, CSRF/Origin и отключённые маршруты. **Не подтверждает живой Qwen, факты или качество памяти.**
 
-## Ручное создание Space
+## Подготовленный пользователем Space
 
-Открыть [Create a new Space](https://huggingface.co/new-space):
+Пользователь создал Space. Read-only `hf spaces info RomanMaloev/blago-staging --format json` подтвердил 2026-12-06: owner RomanMaloev, private=true, sdk=docker, SHA `bf984305b11a52f6bbd00ba1753ca9f6b62a6ae5`, только README/.gitattributes, NO_APP_FILE и requested cpu-basic. Перед записью uploader повторяет проверку с введённым пользователем scoped token. Параметры:
 
 - Owner: **RomanMaloev**.
 - Space name: **blago-staging**.
@@ -72,3 +72,12 @@ CI artifact **blago-staging-package** содержит staging-source.tar.gz, bu
 Первый staging build46620282670/source72f1f676: image build и runtime SQLite3.54.1/empty startup PASS, HTTP smoke FAIL из-за неверного контрольного запроса. «Привет» обслуживается greeting-веткой без ChatProvider, поэтому не должен выдавать SCRIPTED CI RESPONSE. Контрольный вопрос заменён на «Почему образуется радуга?», ожидание фактического provider response не ослаблено. Это не live/Qwen failure: внешние LLM в этом job не вызывались. Первоначальный run сохраняется; пакет публикуется только после нового успешного CI.
 
 Source f80289145d481139e64fe9e261752d3c71bf1ea3: staging46621588934 PASS и inherited Tests46621588873 PASS (551 tests). Однако визуальная проверка screenshot выявила, что `<aside>` баннера наследовал sidebar transform и находился вне экрана. DOM to_be_visible не доказывал viewport visibility. Wrapper заменён на отдельный div, добавлено строгое to_be_in_viewport(ratio=1). Поэтому прежний artifact не является окончательным пользовательским пакетом. Отдельно uploader теперь отвергает пустой ввод до HfApi(), исключая SDK cached-token fallback;7 unit tests PASS. App src/migrations не менялись.
+
+
+## Перенос пакета на личный staging 2026-12-06
+
+Новый фиксированный адрес — `RomanMaloev/blago-staging`; прежние evidence в `staging/evidence/` относятся к source288f0c2 и прежней конфигурации. Они сохранены как история, не подтверждают новый пакет. Новый launcher проверяет точный SPACE_ID и origin `https://romanmaloev-blago-staging.hf.space`. Uploader проверяет возвращённые `id`, `author`, `private=true`, `sdk=docker` трижды: исходно, перед code upload, перед variables/Secrets. Публикация на иной owner/name невозможна через параметр командной строки. Hub endpoint закреплён в самом uploader.
+
+Локальные 9/9 staging tests PASS, включая подмену владельца на каждом из трёх этапов. Если подмена обнаружена после code upload, Secrets не отправляются; автоматического rollback нет. Документарный HEAD отличается от проверенного runtime source. Ручная загрузка, RUNNING и живые проверки по-прежнему NOT EXECUTED.
+
+Новый проверенный runtime source: **570b38a0bd9dba6f789111f6612295b1583def8e**. [Staging build47641183541](https://github.com/xBLAGO/space/actions/runs/47641183541) PASS: Docker, SQLite safety, 15 HTTP checks, реальный Chrome со scripted provider и screenshot. [Tests47641183637](https://github.com/xBLAGO/space/actions/runs/47641183637) PASS: **554 tests in97.314s**, Docker, G09, recovery и cross-channel labs. [Новые evidence](staging/personal-evidence/readiness.json), [скриншот](staging/personal-evidence/browser.png), [Mac command](staging/MAC_PUBLISH.md). GO только для ручной публикации synthetic staging; живая приёмка и реальный пилот не подтверждены. HF при выполнении команды пересобирает проверенный Docker context; побитовая идентичность HF image и CI image не заявляется.

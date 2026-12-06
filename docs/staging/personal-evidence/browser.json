@@ -1,0 +1,6 @@
+{
+  "browser_smoke": "PASS",
+  "provider": "SCRIPTED NOT LIVE",
+  "source_sha": "570b38a0bd9dba6f789111f6612295b1583def8e",
+  "live_qwen": "NOT EXECUTED"
+}
