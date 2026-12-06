@@ -1,5 +1,6 @@
 """Explicit private synthetic staging; no production launcher or Telegram I/O."""
 import hashlib
+import hmac
 import html
 from http.server import ThreadingHTTPServer
 import ipaddress
@@ -103,6 +104,29 @@ class TestHF(OpenAICompatibleProvider):
 
 
 class Handler(web.BlagoWebHandler):
+    def _api_impl(self,method,path):
+        from tools import staging_biography as bio
+        if bio.enabled() and method=='POST' and path in ('/api/v1/chat/messages','/api/v1/biography/confirm'):
+            self._check_origin()
+            app=self.server.blago_web_app;token=self._token();uid,csrf=app.session(token)
+            if not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),csrf):raise web.ApiError(403,'Invalid CSRF token')
+            data=self._body()
+            if path.endswith('/confirm'):
+                try:payload=bio.confirm(app,uid,data,token)
+                except (web.ApiError,):raise
+                except Exception as exc:
+                    from xblago.core.context_fencing import ContextConflict
+                    from xblago.core.security_journal import JournalUnavailable
+                    if isinstance(exc,(ContextConflict,JournalUnavailable)):raise
+                    return self._json({'error':'Не удалось подтвердить запись биографии. Проверь «Память» перед повтором.'},503)
+                return self._json(payload)
+            text=data.get('text')
+            if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise web.ApiError(400,'Message must contain 1-4000 characters')
+            text=text.strip()
+            payload=bio.preview(app,uid,text,token) or bio.source_reply(app,uid,text,token)
+            if payload is None:payload={'reply':app.chat(uid,text,token=token)}
+            return self._json(payload)
+        return super()._api_impl(method,path)
     def _cookie(self,value,clear=False):
         # Only the named HTTPS HF staging launcher opts into iframe CHIPS.
         # No Domain attribute: host-only; deletion uses the same partition/path.
@@ -117,7 +141,8 @@ class Handler(web.BlagoWebHandler):
     def _api(self,method,path):
         allowed=(path in ('/api/v1/me','/api/v1/memory','/api/v1/chat/messages') or
                  path.startswith('/api/v1/memory/') or path.startswith('/api/v1/privacy/') or
-                 path.startswith('/api/v1/auth/') and not any(s in path for s in ('telegram','link-code')))
+                 path.startswith('/api/v1/auth/') and not any(s in path for s in ('telegram','link-code')) or
+                 path=='/api/v1/biography/confirm')
         if not allowed:return self._json({'error':'Outside staging chat scope'},404)
         return super()._api(method,path)
     def do_GET(self):
@@ -131,6 +156,8 @@ class Handler(web.BlagoWebHandler):
             label=BANNER+(' · SCRIPTED, NOT LIVE' if self.server.version['provider']=='scripted' else ' · Qwen/Qwen3-14B')
             banner=f'<div id="staging-version" role="note" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff0bd;color:#222;padding:5px;font:12px monospace;overflow-wrap:anywhere">{label}<br>source {version} · ephemeral instance {self.server.version["instance_id"]}</div>'
             page=page.replace('</head>','<style>#auth,#shell{padding-top:48px}[data-tab="needs"],[data-tab="resources"],[data-tab="analytics"],#get-link-code,#link-code{display:none!important}</style></head>').replace('<body>','<body>'+banner)
+            from tools import staging_biography as bio
+            if bio.enabled():page=page.replace('</body>',bio.UI+'</body>')
             body=page.encode();self.send_response(200)
             self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Cache-Control','no-store')
             self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return

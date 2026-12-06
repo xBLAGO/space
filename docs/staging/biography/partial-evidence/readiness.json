@@ -1,0 +1,23 @@
+{
+  "format": "blago-partial-biography-evidence-1",
+  "source_sha": "a29186fb919376a851f8b507ba84ece8e17caa12",
+  "previous_head": "eec880e901d1eed9a4a6e419fff771405777431b",
+  "build_run": 47683894268,
+  "regression_run": 47683894289,
+  "tests": 574,
+  "test_seconds": 100.065,
+  "local_stateless_tests": 20,
+  "browser_cases": {
+    "original": "PASS",
+    "sharing": "PASS",
+    "unfamiliar": "PASS"
+  },
+  "actual_HF_new_code": "NOT EXECUTED",
+  "live_Qwen": "NOT EXECUTED",
+  "production": "NO-GO",
+  "package_sha256": {
+    "staging-source.tar.gz": "5da08d5869fad063168bd4a2e392684833ba917be02b9c5e99ba081eefe8f4dc",
+    "build-evidence.json": "986de68c01a73b51706ae55422e17536b6162362de871b0fb6566baa44fbbfc7",
+    "staging_publish.py": "4937016121f289efad92fd40d54a582a80ae2a6a71648b903a8bceebd4a7d92c"
+  }
+}

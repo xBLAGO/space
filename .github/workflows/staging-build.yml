@@ -1,7 +1,7 @@
 name: Private staging build only
 on:
   push:
-    branches: ["feat/private-agent-staging"]
+    branches: ["feat/private-agent-staging", "feat/staging-first-biography"]
   pull_request:
     branches: ["fix/agent-context-reliability"]
   workflow_dispatch:
@@ -48,6 +48,9 @@ jobs:
           python -m pip install -r requirements-integration.lock
           python tools/build_sqlite.py --prefix "$RUNNER_TEMP/cookie-sqlite"
           LD_LIBRARY_PATH="$RUNNER_TEMP/cookie-sqlite" LD_PRELOAD="$RUNNER_TEMP/cookie-sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_cookie_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-cookie"
+      - name: Biography consent browser check (synthetic only)
+        run: |
+          LD_LIBRARY_PATH="$RUNNER_TEMP/cookie-sqlite" LD_PRELOAD="$RUNNER_TEMP/cookie-sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_biography_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-biography"
       - name: Package reviewed source and build evidence
         env:
           STAGING_ARTIFACT_ROOT: ${{ runner.temp }}
@@ -76,3 +79,4 @@ jobs:
             ${{ runner.temp }}/staging-browser
             ${{ runner.temp }}/staging-image-inspect.json
             ${{ runner.temp }}/staging-cookie
+            ${{ runner.temp }}/staging-biography

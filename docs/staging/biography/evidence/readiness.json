@@ -1,0 +1,20 @@
+{
+  "format": "blago-biography-readiness-1",
+  "source_sha": "88e09a4427d3b4fac78e22d9a1e0519d48756a0c",
+  "base_sha": "7721d93a56eae445573e2a40792f61b2a5c1fac5",
+  "build_run": 47677444983,
+  "regression_run": 47677444940,
+  "tests": 570,
+  "test_seconds": 90.03,
+  "docker": "PASS",
+  "browser_controlled_provider": "PASS",
+  "actual_HF_new_biography": "NOT EXECUTED",
+  "live_Qwen": "NOT EXECUTED",
+  "physical_devices": "NOT EXECUTED",
+  "production": "NO-GO",
+  "package_sha256": {
+    "staging-source.tar.gz": "fa79c5dc51cee2310f1c294ec4f1e1e1b12a8907a7041d17eabc3a73b6e613fd",
+    "build-evidence.json": "8b22435d0f07361cb0ffd2ac9b028fc56f3eafe4a5cc8c45c9f88b4d1b95d44e",
+    "staging_publish.py": "4937016121f289efad92fd40d54a582a80ae2a6a71648b903a8bceebd4a7d92c"
+  }
+}

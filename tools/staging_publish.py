@@ -14,8 +14,8 @@ import subprocess
 import sys
 
 SPACE='RomanMaloev/blago-staging'
-PREVIOUS_HF_COMMIT='d41489ba8eaacf71f1f82594d01520a0e0f6c503'
-PREVIOUS_MANIFEST_SHA256='71ef4f315092d8c9f5837ea9196f1c7fd51ee0d42a17e28065b94341dd0efe8c'
+PREVIOUS_HF_COMMIT='66435b7baf09a0f338902dd5dceee96c42a56412'
+PREVIOUS_MANIFEST_SHA256='1bf1f204ca0002374d39709170a1e03def9629c883ad610bb161244a8fa3c3f9'
 REQUIRED={'Dockerfile','README.md','pyproject.toml','requirements-integration.lock','src/xblago/integrations/web.py','tools/staging_web.py','tools/integration_fixture.py'}
 
 
@@ -35,7 +35,7 @@ def validate_update(api,commit,names):
     raw=Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest()!=PREVIOUS_MANIFEST_SHA256:raise ValueError('Previous staging manifest mismatch')
     old=json.loads(raw)
-    if old['source_sha']!='570b38a0bd9dba6f789111f6612295b1583def8e':raise ValueError('Unexpected previous runtime')
+    if old['source_sha']!='fd82ea4806f6ae76532a4fcb0b8d4f09c3a60634':raise ValueError('Unexpected previous runtime')
     if names-{'STAGING_BUILD.json','.gitattributes'}!=set(old['files']):raise ValueError('Unexpected remote files; inspect manually')
 
 
@@ -57,8 +57,11 @@ def main():
     p.add_argument('--source',required=True);p.add_argument('--ci-run',required=True)
     p.add_argument('--build-evidence',type=Path,required=True)
     p.add_argument('--update-from-hf-commit',help='Explicit CAS update of the known published synthetic staging; preserves Secrets')
+    p.add_argument('--enable-biography-synthetic',action='store_true',help='Explicitly enable only the synthetic staging biography feature after guarded update')
     p.add_argument('--receipt',type=Path,required=True);p.add_argument('--publish-private-staging',action='store_true',required=True)
     a=p.parse_args();validate_bundle(a.bundle,a.source)
+    if a.enable_biography_synthetic and not a.update_from_hf_commit:raise ValueError('Biography activation requires the pinned update mode')
+    if a.enable_biography_synthetic and 'tools/staging_biography.py' not in validate_bundle(a.bundle,a.source)['files']:raise ValueError('Biography payload missing')
     evidence=json.loads(a.build_evidence.read_text())
     if evidence.get('source_sha')!=a.source or evidence.get('docker_smoke')!='PASS' or evidence.get('context_manifest_sha256')!=hashlib.sha256((a.bundle/'STAGING_BUILD.json').read_bytes()).hexdigest():
         raise ValueError('Successful matching Docker build evidence required')
@@ -98,9 +101,11 @@ def main():
                 commit_message='Manual synthetic staging cookie fix '+a.source,parent_commit=initial_sha)
             deployed=api.space_info(SPACE);validate_space(deployed)
             if deployed.sha!=result.oid:raise ValueError('Unexpected update commit')
+            if a.enable_biography_synthetic:api.add_space_variable(SPACE,key='BLAGO_STAGING_BIOGRAPHY',value='synthetic-only')
             record={'space':SPACE,'source_sha':a.source,'ci_run':a.ci_run,'hf_commit':result.oid,
                 'previous_hf_commit':initial_sha,'url':'https://huggingface.co/spaces/'+SPACE,
                 'secrets':'UNCHANGED','live_acceptance':'NOT EXECUTED','storage':'EPHEMERAL: old test accounts may be lost on rebuild'}
+            record['biography']='synthetic-only' if a.enable_biography_synthetic else 'NOT ENABLED BY UPDATER'
             with os.fdopen(os.open(a.receipt,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'w') as out:json.dump(record,out,indent=2)
             print('Manual update complete; Secrets unchanged. Receipt:',a.receipt)
             print(record['url']);print('Source:',a.source)

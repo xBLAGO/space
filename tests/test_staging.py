@@ -40,12 +40,13 @@ class StagingGuards(unittest.TestCase):
                 self.assertIn('SameSite=Lax',handler._cookie('synthetic'))
                 self.assertNotIn('Partitioned',handler._cookie('synthetic'))
 
-    def publisher_case(self,same_token=False,empty_token=False,bad_stage=None,update=False):
+    def publisher_case(self,same_token=False,empty_token=False,bad_stage=None,update=False,biography=False):
         with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ):
             root=Path(tmp);bundle=root/'bundle';bundle.mkdir()
-            for name in REQUIRED:
+            required=REQUIRED|({'tools/staging_biography.py'} if biography else set())
+            for name in required:
                 f=bundle/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_text('unit')
-            m={'format':'blago-private-staging-build-1','source_sha':'a'*40,'base_sha':BASE,'files':{n:hashlib.sha256((bundle/n).read_bytes()).hexdigest() for n in REQUIRED}}
+            m={'format':'blago-private-staging-build-1','source_sha':'a'*40,'base_sha':BASE,'files':{n:hashlib.sha256((bundle/n).read_bytes()).hexdigest() for n in required}}
             manifest=bundle/'STAGING_BUILD.json';manifest.write_text(json.dumps(m))
             evidence=root/'evidence.json';evidence.write_text(json.dumps({'source_sha':'a'*40,'docker_smoke':'PASS','context_manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest()}))
             api=Mock();api.space_info.return_value=SimpleNamespace(id='RomanMaloev/blago-staging',author='RomanMaloev',private=True,sdk='docker',sha=PREVIOUS_HF_COMMIT if update else 'initial')
@@ -60,6 +61,7 @@ class StagingGuards(unittest.TestCase):
             regression={'head_sha':'a'*40,'conclusion':'success','path':'.github/workflows/tests.yml'}
             argv=['publish','--bundle',str(bundle),'--source','a'*40,'--ci-run','123','--build-evidence',str(evidence),'--receipt',str(root/'receipt.json'),'--publish-private-staging']
             if update:argv+=['--update-from-hf-commit',PREVIOUS_HF_COMMIT]
+            if biography:argv+=['--enable-biography-synthetic']
             with patch('tools.staging_publish.validate_update') as verify_update,patch.object(sys,'argv',argv),patch.object(sys.stdin,'isatty',return_value=True),patch.dict(sys.modules,{'huggingface_hub':SimpleNamespace(HfApi=constructor)}),patch('tools.staging_publish.subprocess.check_output',side_effect=[json.dumps(run).encode(),json.dumps({'workflow_runs':[regression]}).encode()]),patch('getpass.getpass',side_effect=['' if empty_token else 'upload-test','upload-test' if same_token else 'inference-test']),patch('sys.stdout',new_callable=io.StringIO):
                 if bad_stage is not None:
                     with self.assertRaises(ValueError):publish()
@@ -67,7 +69,9 @@ class StagingGuards(unittest.TestCase):
                     if bad_stage<2:api.upload_folder.assert_not_called()
                 elif update:
                     publish();verify_update.assert_called_once()
-                    api.add_space_variable.assert_not_called();api.add_space_secret.assert_not_called()
+                    api.add_space_secret.assert_not_called()
+                    if biography:api.add_space_variable.assert_called_once_with('RomanMaloev/blago-staging',key='BLAGO_STAGING_BIOGRAPHY',value='synthetic-only')
+                    else:api.add_space_variable.assert_not_called()
                     self.assertEqual(api.upload_folder.call_args.kwargs['parent_commit'],PREVIOUS_HF_COMMIT)
                     record=json.loads((root/'receipt.json').read_text())
                     self.assertEqual(record['secrets'],'UNCHANGED')
@@ -92,6 +96,9 @@ class StagingGuards(unittest.TestCase):
 
     def test_published_update_preserves_all_secrets_and_uses_cas(self):
         self.publisher_case(update=True)
+
+    def test_biography_activation_is_explicit_and_preserves_secrets(self):
+        self.publisher_case(update=True,biography=True)
 
     def test_update_rejects_unexpected_commit_and_manifest(self):
         with self.assertRaises(ValueError):validate_update(Mock(),'wrong',set())
