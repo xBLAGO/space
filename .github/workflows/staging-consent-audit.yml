@@ -1,0 +1,32 @@
+name: Staging consent audit (no publication)
+on:
+  push:
+    branches: ["audit/staging-help-consent"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated test dependencies
+        run: |
+          python -m pip install -r requirements-integration.lock playwright==1.64.1
+          python tools/build_sqlite.py --prefix "$RUNNER_TEMP/audit-sqlite"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/audit-sqlite" >> "$GITHUB_ENV"
+          echo "LD_PRELOAD=$RUNNER_TEMP/audit-sqlite/libsqlite3.so.0" >> "$GITHUB_ENV"
+      - name: Check unchanged migration manifests
+        run: PYTHONPATH=.:src python -m tools.freeze_integration
+      - name: Exercise one UI revision path and two separate negative probes
+        run: PYTHONPATH=.:src python -m tools.staging_help_consent_audit --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/help-consent-audit"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: help-consent-audit-evidence
+          path: ${{ runner.temp }}/help-consent-audit
