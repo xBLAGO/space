@@ -64,6 +64,12 @@ class BiographyStateTests(unittest.TestCase):
         self.assertEqual(self.app.store.all_memory(self.uid),{})
         self.assertEqual(len(self.provider.contexts),0)
 
+    def test_rejected_sensitive_biography_keeps_history_redaction(self):
+        result=bio.preview(self.app,self.uid,TEXT+' Мой пароль synthetic-test-secret-123',self.token)
+        self.assertEqual(result['biography_status'],'NOT_SAVED')
+        self.assertNotIn('synthetic-test-secret-123',str(self.app.history(self.uid)))
+        self.assertEqual(self.app.store.all_memory(self.uid),{})
+
     def test_failure_after_first_write_rolls_back_all(self):
         p=self.draft();original=self.app.store.memory_for_user(self.uid).__class__.save_semantic;calls=[]
         def fail(memory,record):

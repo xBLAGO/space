@@ -13,6 +13,7 @@ from xblago.core.memory_policy import memory_veto
 from xblago.core.context_fencing import Generation,ContextConflict
 from xblago.core.messages import ConversationTurn
 from xblago.integrations.web import ApiError
+from xblago.agents.personal_assistant import _safe_history_text
 
 FLAG='BLAGO_STAGING_BIOGRAPHY'
 LABELS={'name':'Имя','age':'Возраст','city':'Город','interest:study':'Интерес','skill:teaching':'Умение','goal:workshop':'Цель'}
@@ -74,7 +75,7 @@ def preview(app,uid,text,token):
                else 'Не удалось однозначно разобрать биографию. Факты из этого сообщения не сохранены. Уточни их отдельными прямыми фразами о себе.')
     try:
         with app.store._locked_transaction() as db:
-            generation.record((ConversationTurn('user',text),ConversationTurn('assistant',reply)))
+            generation.record((ConversationTurn('user',_safe_history_text(text)),ConversationTurn('assistant',reply)))
             generation.commit()
             if not fields:return {'reply':reply,'biography_status':'NOT_SAVED'}
             row=db.execute("SELECT id FROM dialogue_turns WHERE blago_user_id=? AND role='user' AND text=? ORDER BY id DESC LIMIT 1",(uid,text)).fetchone()
@@ -139,7 +140,7 @@ def source_reply(app,uid,text,token):
             if not field:
                 generation.reject();return None
             reply=f'В памяти сохранён город: {field["value"]}. Источник — твоя реплика №{origin["turn_id"]}; точная исходная фраза: «{field["quote"]}».'
-            generation.record((ConversationTurn('user',text),ConversationTurn('assistant',reply)));generation.commit()
+            generation.record((ConversationTurn('user',_safe_history_text(text)),ConversationTurn('assistant',reply)));generation.commit()
         return {'reply':reply}
     except BaseException:
         generation.reject();raise
