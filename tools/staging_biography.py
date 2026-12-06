@@ -108,8 +108,8 @@ def confirm(app,uid,data,token):
                 if not choice['save']:continue
                 if re.search(r'[\n\r;!?«»"<>]|\b(?:не|если|возможно|наверное|кажется)\b',value,re.I):raise ApiError(400,'Нужно однозначное значение факта')
                 if field['key']=='age' and (not value.isdecimal() or not 1<=int(value)<=120):raise ApiError(400,'Проверь возраст')
-                source='biography_consent'
-                if value==field['value']:source+=f'|context_turn:{draft["turn_id"]}'
+                source='biography_form_consent'
+                if value==field['value']:source=f'biography_consent|context_turn:{draft["turn_id"]}'
                 record=SemanticMemoryRecord('',field['key'],value,field['category'],source,'confirmed',1.0,'','')
                 old=generation.memory.all()
                 if field['key'] in old:generation.memory.replace_semantic(record,(field['key'],),old)
@@ -139,7 +139,8 @@ def source_reply(app,uid,text,token):
             field=next((f for f in extract(row['text']) if f['key']=='city' and f['value']==generation.memory.all().get('city')),None) if row else None
             if not field:
                 generation.reject();return None
-            reply=f'В памяти сохранён город: {field["value"]}. Источник — твоя реплика №{origin["turn_id"]}; точная исходная фраза: «{field["quote"]}».'
+            kind='твоё подтверждение формы' if origin.get('source')=='biography_form_consent' else 'твоя реплика'
+            reply=f'В памяти сохранён город: {field["value"]}. Источник — {kind} №{origin["turn_id"]}; точная исходная фраза: «{field["quote"]}».'
             generation.record((ConversationTurn('user',_safe_history_text(text)),ConversationTurn('assistant',reply)));generation.commit()
         return {'reply':reply}
     except BaseException:
