@@ -1,7 +1,7 @@
 name: Private staging build only
 on:
   push:
-    branches: ["feat/private-agent-staging", "feat/staging-first-biography"]
+    branches: ["feat/private-agent-staging", "feat/staging-first-biography", "feat/staging-chat-help"]
   pull_request:
     branches: ["fix/agent-context-reliability"]
   workflow_dispatch:
@@ -43,6 +43,21 @@ jobs:
           python -m tools.staging_smoke --origin http://127.0.0.1:17880 --source "$(cat "$RUNNER_TEMP/source-sha")" --invite ci-only-staging-invite-123456789 --output "$RUNNER_TEMP/staging-http.json"
           python -m pip install playwright==1.64.1
           python -m tools.staging_browser_check --origin http://127.0.0.1:17880 --source "$(cat "$RUNNER_TEMP/source-sha")" --invite ci-only-staging-invite-123456789 --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-browser"
+      - name: Explicit Help mode in the actual disposable Docker image
+        run: |
+          set -e
+          trap 'docker logs blago-staging-help-smoke || true; docker stop blago-staging-help-smoke >/dev/null 2>&1 || true' EXIT
+          docker run -d --name blago-staging-help-smoke -p 127.0.0.1:17881:7860 \
+            -e BLAGO_STAGING_APPROVED=synthetic-only -e BLAGO_STAGING_MODE=scripted \
+            -e BLAGO_STAGING_HELP=synthetic-only -e BLAGO_STAGING_ORIGIN=http://127.0.0.1:17881 \
+            -e BLAGO_STAGING_INVITE=ci-only-staging-invite-123456789 blago-staging-candidate
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:17881/healthz >/dev/null; then break; fi
+            sleep 1
+          done
+          python -m tools.staging_smoke --origin http://127.0.0.1:17881 --source "$(cat "$RUNNER_TEMP/source-sha")" --invite ci-only-staging-invite-123456789 --output "$RUNNER_TEMP/staging-help-http.json"
+          curl -fsS http://127.0.0.1:17881/api/v1/auth/capabilities > "$RUNNER_TEMP/staging-help-capabilities.json"
+          python -c 'import json,os; from pathlib import Path; assert json.loads((Path(os.environ["RUNNER_TEMP"])/"staging-help-capabilities.json").read_text())["help"] is True'
       - name: Isolated Chrome HTTPS iframe cookie regression (no HF, no live model)
         run: |
           python -m pip install -r requirements-integration.lock
@@ -51,6 +66,9 @@ jobs:
       - name: Biography consent browser check (synthetic only)
         run: |
           LD_LIBRARY_PATH="$RUNNER_TEMP/cookie-sqlite" LD_PRELOAD="$RUNNER_TEMP/cookie-sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_biography_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-biography"
+      - name: Canonical Help chat cycle (three synthetic accounts)
+        run: |
+          LD_LIBRARY_PATH="$RUNNER_TEMP/cookie-sqlite" LD_PRELOAD="$RUNNER_TEMP/cookie-sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_help_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-help"
       - name: Package reviewed source and build evidence
         env:
           STAGING_ARTIFACT_ROOT: ${{ runner.temp }}
@@ -80,3 +98,6 @@ jobs:
             ${{ runner.temp }}/staging-image-inspect.json
             ${{ runner.temp }}/staging-cookie
             ${{ runner.temp }}/staging-biography
+            ${{ runner.temp }}/staging-help
+            ${{ runner.temp }}/staging-help-http.json
+            ${{ runner.temp }}/staging-help-capabilities.json

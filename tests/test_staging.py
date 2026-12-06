@@ -40,10 +40,10 @@ class StagingGuards(unittest.TestCase):
                 self.assertIn('SameSite=Lax',handler._cookie('synthetic'))
                 self.assertNotIn('Partitioned',handler._cookie('synthetic'))
 
-    def publisher_case(self,same_token=False,empty_token=False,bad_stage=None,update=False,biography=False):
+    def publisher_case(self,same_token=False,empty_token=False,bad_stage=None,update=False,biography=False,help_enabled=False):
         with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ):
             root=Path(tmp);bundle=root/'bundle';bundle.mkdir()
-            required=REQUIRED|({'tools/staging_biography.py'} if biography else set())
+            required=REQUIRED|({'tools/staging_biography.py'} if biography else set())|({'tools/staging_help.py'} if help_enabled else set())
             for name in required:
                 f=bundle/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_text('unit')
             m={'format':'blago-private-staging-build-1','source_sha':'a'*40,'base_sha':BASE,'files':{n:hashlib.sha256((bundle/n).read_bytes()).hexdigest() for n in required}}
@@ -62,6 +62,7 @@ class StagingGuards(unittest.TestCase):
             argv=['publish','--bundle',str(bundle),'--source','a'*40,'--ci-run','123','--build-evidence',str(evidence),'--receipt',str(root/'receipt.json'),'--publish-private-staging']
             if update:argv+=['--update-from-hf-commit',PREVIOUS_HF_COMMIT]
             if biography:argv+=['--enable-biography-synthetic']
+            if help_enabled:argv+=['--enable-help-synthetic']
             with patch('tools.staging_publish.validate_update') as verify_update,patch.object(sys,'argv',argv),patch.object(sys.stdin,'isatty',return_value=True),patch.dict(sys.modules,{'huggingface_hub':SimpleNamespace(HfApi=constructor)}),patch('tools.staging_publish.subprocess.check_output',side_effect=[json.dumps(run).encode(),json.dumps({'workflow_runs':[regression]}).encode()]),patch('getpass.getpass',side_effect=['' if empty_token else 'upload-test','upload-test' if same_token else 'inference-test']),patch('sys.stdout',new_callable=io.StringIO):
                 if bad_stage is not None:
                     with self.assertRaises(ValueError):publish()
@@ -71,6 +72,7 @@ class StagingGuards(unittest.TestCase):
                     publish();verify_update.assert_called_once()
                     api.add_space_secret.assert_not_called()
                     if biography:api.add_space_variable.assert_called_once_with('RomanMaloev/blago-staging',key='BLAGO_STAGING_BIOGRAPHY',value='synthetic-only')
+                    elif help_enabled:api.add_space_variable.assert_called_once_with('RomanMaloev/blago-staging',key='BLAGO_STAGING_HELP',value='synthetic-only')
                     else:api.add_space_variable.assert_not_called()
                     self.assertEqual(api.upload_folder.call_args.kwargs['parent_commit'],PREVIOUS_HF_COMMIT)
                     record=json.loads((root/'receipt.json').read_text())
@@ -99,6 +101,9 @@ class StagingGuards(unittest.TestCase):
 
     def test_biography_activation_is_explicit_and_preserves_secrets(self):
         self.publisher_case(update=True,biography=True)
+
+    def test_help_activation_is_explicit_and_preserves_secrets(self):
+        self.publisher_case(update=True,help_enabled=True)
 
     def test_update_rejects_unexpected_commit_and_manifest(self):
         with self.assertRaises(ValueError):validate_update(Mock(),'wrong',set())
