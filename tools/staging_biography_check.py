@@ -14,7 +14,7 @@ from tools.staging_biography import FLAG
 TEXT='Меня зовут Антон, мне 34 года, я живу в Туле. Изучаю астрономию и электронику. Могу научить паять. Хочу открыть мастерскую'
 
 
-def run(chrome,out):
+def run(chrome,out,text=TEXT,sharing=False):
     from playwright.sync_api import sync_playwright,expect
     events=[]
     class Provider(Scripted):
@@ -49,18 +49,32 @@ def run(chrome,out):
             return response.value.json()
         try:
             register(a,'synthetic_biography_A');register(b,'synthetic_biography_B')
-            draft=send(a,TEXT)
+            draft=send(a,text)
             expect(a.locator('#biography-consent')).to_be_visible()
             assert ca.request.get(origin+'/api/v1/memory').json()['facts']=={}
-            a.locator('input[data-bio-key="city"]').check();a.locator('input[data-bio-key="skill:teaching"]').check()
+            a.locator('input[data-bio-key="city"]').check()
+            expected={'city':'Туле'}
+            if sharing:
+                expect(a.locator('[data-bio-source=city]')).to_contain_text('«я живу в Туле»')
+                unknown=a.locator('[data-bio-unresolved]');expect(unknown).to_have_count(1)
+                expect(unknown).to_contain_text(draft['biography_draft']['unresolved'][0]['quote'])
+                unknown.get_by_role('button',name='Уточнить',exact=True).click()
+                unknown.get_by_role('button',name='Пропустить эту часть',exact=True).click()
+                expect(unknown).to_contain_text('Пропущено')
+                assert a.locator('input[data-bio-key="city"]').is_checked()
+                assert a.locator('input[data-bio-key="skill:teaching"]').count()==0
+                unknown.scroll_into_view_if_needed();a.screenshot(path=str(out/'unresolved.png'))
+            else:
+                a.locator('input[data-bio-key="skill:teaching"]').check();expected['skill:teaching']='научить паять'
             assert not a.locator('input[data-bio-key="age"]').is_checked()
             a.locator('#biography-consent').scroll_into_view_if_needed()
             a.screenshot(path=str(out/'draft.png'))
             with a.expect_response(lambda r:r.url.endswith('/api/v1/biography/confirm')) as response:a.locator('[data-testid="biography-confirm"]').click()
             assert response.value.status==200
             expect(a.locator('#biography-consent')).to_have_count(0)
-            assert ca.request.get(origin+'/api/v1/memory').json()['facts']=={'city':'Туле','skill:teaching':'научить паять'}
-            tab(a,'profile');expect(a.locator('#memory-list')).to_contain_text('Туле');expect(a.locator('#memory-list')).to_contain_text('научить паять')
+            assert ca.request.get(origin+'/api/v1/memory').json()['facts']==expected
+            tab(a,'profile');expect(a.locator('#memory-list')).to_contain_text('Туле');
+            if not sharing:expect(a.locator('#memory-list')).to_contain_text('научить паять')
             assert '34' not in a.locator('#memory-list').inner_text()
             a.locator('#logout').click();expect(a.locator('#auth')).to_be_visible()
             a.locator('#auth-toggle').click() # registration mode from first login, switch to ordinary login
@@ -75,9 +89,9 @@ def run(chrome,out):
             tab(b,'chat');before=len(events);reply=send(b,'Где я живу и чему могу научить?')['reply']
             assert 'Туле' not in reply and 'паять' not in reply
             assert events[before:] and all(not e['memory_keys'] for e in events[before:])
-            veto=send(b,'Не запоминай. '+TEXT)
+            veto=send(b,'Не запоминай. '+text)
             assert 'biography_draft' not in veto and cb.request.get(origin+'/api/v1/memory').json()['facts']=={}
-            result={'format':'blago-biography-browser-1','result':'PASS','provider':'CONTROLLED SYNTHETIC, NOT LIVE QWEN','scenarios':{'draft_no_write':'PASS','city_skill_selected_age_skipped':'PASS','logout_login_memory':'PASS','original_city_phrase':'PASS','B_memory_profile_reply_isolation':'PASS','do_not_remember':'PASS'},'saved':{'city':'Туле','skill:teaching':'научить паять'},'source_answer':answer,'source_turn_id':draft['biography_draft']['turn_id'],'http':metadata,'live_qwen':'NOT EXECUTED','actual_HF_current_Chrome':'NOT EXECUTED'}
+            result={'format':'blago-biography-browser-1','result':'PASS','provider':'CONTROLLED SYNTHETIC, NOT LIVE QWEN','scenarios':{'draft_no_write':'PASS','per_field_selection_age_skipped':'PASS','unknown_not_saved_or_published':'PASS' if sharing else 'N/A','logout_login_memory':'PASS','original_city_phrase':'PASS','B_memory_profile_reply_isolation':'PASS','do_not_remember':'PASS'},'saved':expected,'source_answer':answer,'source_turn_id':draft['biography_draft']['turn_id'],'http':metadata,'live_qwen':'NOT EXECUTED','actual_HF_current_Chrome':'NOT EXECUTED'}
             (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
         finally:
             browser.close();server.shutdown();server.server_close();worker.join()
@@ -85,6 +99,8 @@ def run(chrome,out):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--chrome',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir();run(a.chrome,a.output)
+    for name,wording in [('sharing','Могу поделиться этими знаниями с кем угодно'),('unfamiliar','Иногда мастерю необычные штуки по выходным')]:
+        case=a.output/name;case.mkdir();run(a.chrome,case,TEXT.replace('Могу научить паять',wording),sharing=True)
 
 
 if __name__=='__main__':main()

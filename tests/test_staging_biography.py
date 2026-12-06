@@ -26,6 +26,27 @@ class BiographyParserTests(unittest.TestCase):
     def test_veto_third_party_guess_and_unsupported_fail_closed(self):
         for text in ('Не запоминай. '+TEXT,TEXT+' Не сохраняй это',TEXT+' Наверное.',TEXT.replace('Меня зовут','Его зовут'),TEXT+' Мой пароль synthetic123'):
             with self.subTest(text=text):self.assertEqual(bio.extract(text),[])
+    def test_unknown_clauses_do_not_discard_grounded_fields(self):
+        for wording in ('Могу поделиться этими знаниями с кем угодно','Иногда мастерю необычные штуки по выходным'):
+            text=TEXT.replace('Могу научить паять',wording)
+            with self.subTest(wording=wording):
+                fields,unknown=bio.analyze(text)
+                self.assertEqual({f['key'] for f in fields},{'name','age','city','interest:study','goal:workshop'})
+                self.assertEqual([u['quote'] for u in unknown],[wording])
+                for item in fields+unknown:self.assertEqual(text[slice(*item['span'])],item['quote'])
+                self.assertEqual(bio.extract('Не запоминай. '+text),[])
+    def test_partial_extraction_does_not_match_inside_unknown_clause(self):
+        text=TEXT.replace('Могу научить паять','Представь: я живу в Москве')
+        fields,unknown=bio.analyze(text)
+        self.assertEqual([f['value'] for f in fields if f['key']=='city'],['Туле'])
+        self.assertIn('Представь: я живу в Москве',[u['quote'] for u in unknown])
+
+    def test_conflicting_known_clauses_become_questions_not_last_value_wins(self):
+        fields,unknown=bio.analyze(TEXT+'. Я живу в Москве')
+        self.assertNotIn('city',{f['key'] for f in fields})
+        self.assertIn('name',{f['key'] for f in fields})
+        self.assertTrue({'я живу в Туле','Я живу в Москве'}<={u['quote'] for u in unknown})
+
     def test_default_off(self):
         with patch.dict(os.environ,{},clear=True):self.assertFalse(bio.enabled())
 
@@ -69,6 +90,27 @@ class BiographyStateTests(unittest.TestCase):
         self.assertEqual(result['biography_status'],'NOT_SAVED')
         self.assertNotIn('synthetic-test-secret-123',str(self.app.history(self.uid)))
         self.assertEqual(self.app.store.all_memory(self.uid),{})
+
+    def test_partial_biographies_city_only_restart_and_owner_isolation(self):
+        for index,wording in enumerate(('Могу поделиться этими знаниями с кем угодно','Иногда мастерю необычные штуки по выходным')):
+            with self.subTest(wording=wording):
+                token=self.app.register('synthetic_partial_'+str(index),'synthetic-password-only','synthetic-context-only')[0]
+                uid=self.app.session(token)[0]
+                text=TEXT.replace('Могу научить паять',wording)
+                p=bio.preview(self.app,uid,text,token)
+                self.assertIn('Требует уточнения',p['reply'])
+                self.assertIn('«я живу в Туле»',p['reply'])
+                self.assertEqual(self.app.store.all_memory(uid),{})
+                bio.confirm(self.app,uid,self.command(p,('city',)),token)
+                self.assertEqual(self.app.store.all_memory(uid),{'city':'Туле'})
+                self.app.logout(token)
+                app=WebApp(preflight(self.path));token=app.login('synthetic_partial_'+str(index),'synthetic-password-only')[0]
+                self.assertEqual(app.store.all_memory(uid),{'city':'Туле'})
+                self.assertIn('«я живу в Туле»',bio.source_reply(app,uid,'Откуда ты знаешь, где я живу?',token)['reply'])
+                self.assertEqual(app.store.all_memory(self.uid),{})
+                blocked=bio.preview(app,uid,'Не запоминай. '+text,token)
+                self.assertEqual(blocked['biography_status'],'NOT_SAVED')
+                self.assertEqual(app.store.all_memory(uid),{'city':'Туле'})
 
     def test_failure_after_first_write_rolls_back_all(self):
         p=self.draft();original=self.app.store.memory_for_user(self.uid).__class__.save_semantic;calls=[]
