@@ -1,0 +1,156 @@
+{
+  "format": "blago-staging-cookie-lab-1",
+  "result": "PASS",
+  "transport": "HTTPS browser origins routed exclusively to temporary loopback HTTP; NOT actual HF",
+  "browser": "158.0.8127.88",
+  "legacy_register_200_me_401": "PASS",
+  "partitioned_register_reload_logout_login": "PASS",
+  "current_user_chrome": "NOT EXECUTED",
+  "live_qwen": "NOT EXECUTED",
+  "requests": [
+    {
+      "mode": "legacy-lax",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "legacy-lax",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "legacy-lax",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "legacy-lax",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 403,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "mode": "partitioned",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    }
+  ]
+}

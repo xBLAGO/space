@@ -81,3 +81,8 @@ Source f80289145d481139e64fe9e261752d3c71bf1ea3: staging46621588934 PASS и inhe
 Локальные 9/9 staging tests PASS, включая подмену владельца на каждом из трёх этапов. Если подмена обнаружена после code upload, Secrets не отправляются; автоматического rollback нет. Документарный HEAD отличается от проверенного runtime source. Ручная загрузка, RUNNING и живые проверки по-прежнему NOT EXECUTED.
 
 Новый проверенный runtime source: **570b38a0bd9dba6f789111f6612295b1583def8e**. [Staging build47641183541](https://github.com/xBLAGO/space/actions/runs/47641183541) PASS: Docker, SQLite safety, 15 HTTP checks, реальный Chrome со scripted provider и screenshot. [Tests47641183637](https://github.com/xBLAGO/space/actions/runs/47641183637) PASS: **554 tests in97.314s**, Docker, G09, recovery и cross-channel labs. [Новые evidence](staging/personal-evidence/readiness.json), [скриншот](staging/personal-evidence/browser.png), [Mac command](staging/MAC_PUBLISH.md). GO только для ручной публикации synthetic staging; живая приёмка и реальный пилот не подтверждены. HF при выполнении команды пересобирает проверенный Docker context; побитовая идентичность HF image и CI image не заявляется.
+
+
+## Исправление HF iframe session
+
+После ручной публикации пользователь подтвердил register200 JSON → заблокированная SameSite=Lax cookie → me401 JSON внутри Chrome/HF iframe. [Отчёт и границы](staging/IFRAME_SESSION_FIX.md), [ручное обновление опубликованного Space](staging/MAC_UPDATE.md). Основной auth-код не меняется. Фактический HF runtime остаётся прежним до отдельного ручного upload; Secrets не менялись Codex.

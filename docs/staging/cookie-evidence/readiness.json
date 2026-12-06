@@ -1,0 +1,22 @@
+{
+  "source_sha": "fd82ea4806f6ae76532a4fcb0b8d4f09c3a60634",
+  "build_run": 47651645418,
+  "regression_run": 47651645403,
+  "local_guard_tests": 13,
+  "manual_update": "NOT EXECUTED",
+  "current_profile_hf_iframe": "NOT EXECUTED",
+  "live_qwen": "NOT EXECUTED",
+  "live_memory_source_A": "NOT EXECUTED",
+  "live_isolation_B": "NOT EXECUTED",
+  "package_sha256": {
+    "staging-source.tar.gz": "68d181ea993e40a4bebcb8f9332efcfdaea86053815c1f3a9861a739fc28ed79",
+    "build-evidence.json": "33824dea97645de605004297c0ba1ba8e306e7e125ee845556569a49022bff5d",
+    "staging_publish.py": "a7f02e44ba0cd7100b52fab5480f9027856fce3206c73702458d5092cbb76be9"
+  },
+  "build": "PASS",
+  "regression": "PASS",
+  "tests": 558,
+  "docker": "PASS",
+  "iframe_lab": "PASS",
+  "schema_and_old_migrations": "UNCHANGED"
+}
