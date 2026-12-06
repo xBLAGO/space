@@ -1,0 +1,863 @@
+{
+  "format": "blago-staging-help-chat-1",
+  "result": "PASS",
+  "provider": "CONTROLLED SYNTHETIC, NOT LIVE QWEN",
+  "scenarios": {
+    "advice_not_request": "PASS",
+    "direct_request_suggestion": "PASS",
+    "exact_editable_draft": "PASS",
+    "city_opt_in_only": "PASS",
+    "late_city_response_after_uncheck": "PASS",
+    "owner_only_before_confirm": "PASS",
+    "duplicate_click_one_request": "PASS",
+    "no_success_on_503": "PASS",
+    "selected_B_only": "PASS",
+    "outside_C_404": "PASS",
+    "offer_accept_mutual_confirm": "PASS",
+    "restart_retains_completed": "PASS"
+  },
+  "request_text": "Ищу человека, который покажет основы пайки",
+  "final_state": "COMPLETED",
+  "events": [
+    {
+      "version": 1,
+      "action": "draft",
+      "role": "owner",
+      "state": "DRAFT"
+    },
+    {
+      "version": 2,
+      "action": "publish",
+      "role": "owner",
+      "state": "PUBLISHED"
+    },
+    {
+      "version": 3,
+      "action": "offer",
+      "role": "helper",
+      "state": "OFFERED"
+    },
+    {
+      "version": 4,
+      "action": "accept",
+      "role": "owner",
+      "state": "ACCEPTED"
+    },
+    {
+      "version": 5,
+      "action": "confirm",
+      "role": "owner",
+      "state": "AWAITING_CONFIRMATION"
+    },
+    {
+      "version": 6,
+      "action": "confirm",
+      "role": "helper",
+      "state": "COMPLETED"
+    }
+  ],
+  "actual_HF_new_code": "NOT EXECUTED",
+  "live_Qwen": "NOT EXECUTED",
+  "http": [
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/register",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/register",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/register",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/memory",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/memory",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/drafts",
+      "method": "POST",
+      "status": 201,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/drafts",
+      "method": "POST",
+      "status": 201,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 503,
+      "type": "application/json",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/drafts",
+      "method": "POST",
+      "status": 201,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    }
+  ]
+}

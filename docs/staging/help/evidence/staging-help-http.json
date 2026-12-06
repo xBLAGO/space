@@ -1,0 +1,7 @@
+{
+  "docker_smoke": "PASS",
+  "provider": "SCRIPTED NOT LIVE",
+  "source_sha": "ce3b997fe6cf62dc4d346379f8583088a2491336",
+  "checks": 15,
+  "live_qwen": "NOT EXECUTED"
+}

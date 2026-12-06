@@ -1,0 +1,21 @@
+{
+  "format": "blago-staging-help-readiness-1",
+  "source_sha": "ce3b997fe6cf62dc4d346379f8583088a2491336",
+  "base_sha": "a6cd070f26ec5ec613b9b42277e39c41aa30d737",
+  "build_run": 47695862251,
+  "regression_run": 47695862123,
+  "tests": 580,
+  "test_seconds": 99.783,
+  "local_stateless_tests": 18,
+  "docker_help_on": "PASS",
+  "three_context_browser": "PASS",
+  "G09_regression": "PASS",
+  "actual_HF_new_code": "NOT EXECUTED",
+  "live_Qwen": "NOT EXECUTED",
+  "production": "NO-GO",
+  "package_sha256": {
+    "staging-source.tar.gz": "6ab5ac90d80439aa20eab0bbdfd2673c6c4ebbd6ce5c0dd0e5dbc2438c2709f2",
+    "build-evidence.json": "30abb3536b191bce45847a71e448a2748dc9b769bd0f1de265b0e683e7ff8429",
+    "staging_publish.py": "7c072ac74623de37200bcb7859c5c1bfecdd06d8f44a8cd32b31ffb384400976"
+  }
+}
