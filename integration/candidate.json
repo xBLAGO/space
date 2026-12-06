@@ -189,7 +189,7 @@
     "tools/staging_bundle.py": "e19a06ea51a49f7c1f8930fb5de790a89f5b642ec1371f1f84f928baabf27060",
     "tools/staging_cookie_check.py": "4b49c549d55d86dcc2ba7999752038269c8d564a9e5e98ef12cf6fa241bdc93a",
     "tools/staging_help.py": "1ced0d3104e68c0ce9b3229f1b6441bf93c6474aee26a812f78ec64be0c467b9",
-    "tools/staging_help_check.py": "c614bf41940c9d7ff65a82a3f74190e0fd4f47e18f37f8610c1feea3e56acb0e",
+    "tools/staging_help_check.py": "f45ed246e1a87c6bd3552fccfaafcf2d2a525b0e777fae7b9f52a36682d37d90",
     "tools/staging_publish.py": "1ac8b4d9087e0ebff6c85abf9260b0ae5c3be6118a09d920405b77214239158a",
     "tools/staging_smoke.py": "00d261374f97ab5bba8fe80c1e8c1c1fd68db9727e6f0e35386508fdfb4ed847",
     "tools/staging_web.py": "8a10d1dcbb2cd29027f5f80e7c1866408833b4b38eb2110b9a0c2674e9577892",

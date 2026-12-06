@@ -44,7 +44,7 @@ def run(chrome,out):
             for page,role in zip(pages,('A','B','C')):
                 page.goto(origin+'/app');page.locator('#auth-toggle').click();page.locator('#username').fill('synthetic_help_chat_'+role)
                 page.locator('#password').fill('synthetic-help-chat-password');page.locator('#invite').fill('synthetic-help-chat-invite-123456789');page.locator('#auth-submit').click();expect(page.locator('#shell')).to_be_visible()
-                page.locator('#help-panel summary').click();page.locator('#help-refresh').click();expect(page.locator('#help-code')).not_to_be_empty()
+                page.locator('#help-panel > summary').click();page.locator('#help-refresh').click();expect(page.locator('#help-code')).not_to_be_empty()
             a,b,c=pages;ca,cb,cc=contexts;code=b.locator('#help-code').inner_text()
             send(a,'Я живу в Туле');assert ca.request.get(origin+'/api/v1/memory').json()['facts']['city']=='Туле'
             advice=send(a,'Как научиться паять?');assert 'help_suggestion' not in advice and 'безопасности' in advice['reply']
@@ -96,7 +96,7 @@ def run(chrome,out):
             a.locator('#help-items').scroll_into_view_if_needed();a.screenshot(path=str(out/'completed-A.png'),full_page=True)
             b.screenshot(path=str(out/'completed-B.png'),full_page=True);c.screenshot(path=str(out/'outside-C.png'),full_page=True)
             server.blago_web_app=web.WebApp(__import__('xblago.core.integration',fromlist=['preflight']).preflight(store.path))
-            a.reload();expect(a.locator('#shell')).to_be_visible();a.locator('#help-panel summary').click();a.locator('#help-refresh').click();expect(a.locator('#help-items')).to_contain_text('COMPLETED')
+            a.reload();expect(a.locator('#shell')).to_be_visible();a.locator('#help-panel > summary').click();a.locator('#help-refresh').click();expect(a.locator('#help-items')).to_contain_text('COMPLETED')
             report={'format':'blago-staging-help-chat-1','result':'PASS','provider':'CONTROLLED SYNTHETIC, NOT LIVE QWEN','scenarios':{'advice_not_request':'PASS','direct_request_suggestion':'PASS','exact_editable_draft':'PASS','city_opt_in_only':'PASS','owner_only_before_confirm':'PASS','duplicate_click_one_request':'PASS','no_success_on_503':'PASS','selected_B_only':'PASS','outside_C_404':'PASS','offer_accept_mutual_confirm':'PASS','restart_retains_completed':'PASS'},'request_text':REQUEST,'final_state':completed['state'],'events':completed['events'],'actual_HF_new_code':'NOT EXECUTED','live_Qwen':'NOT EXECUTED','http':metadata}
             (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
         finally:browser.close();server.shutdown();server.server_close();worker.join()
