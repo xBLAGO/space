@@ -51,10 +51,11 @@ def run(chrome,out):
             register(a,'synthetic_biography_A');register(b,'synthetic_biography_B')
             draft=send(a,TEXT)
             expect(a.locator('#biography-consent')).to_be_visible()
-            a.screenshot(path=str(out/'draft.png'))
             assert ca.request.get(origin+'/api/v1/memory').json()['facts']=={}
             a.locator('input[data-bio-key="city"]').check();a.locator('input[data-bio-key="skill:teaching"]').check()
             assert not a.locator('input[data-bio-key="age"]').is_checked()
+            a.locator('#biography-consent').scroll_into_view_if_needed()
+            a.screenshot(path=str(out/'draft.png'))
             with a.expect_response(lambda r:r.url.endswith('/api/v1/biography/confirm')) as response:a.locator('[data-testid="biography-confirm"]').click()
             assert response.value.status==200
             expect(a.locator('#biography-consent')).to_have_count(0)
@@ -68,7 +69,7 @@ def run(chrome,out):
             expect(a.locator('#memory-list')).to_contain_text('Туле');a.screenshot(path=str(out/'memory-after-login.png'))
             tab(a,'chat');answer=send(a,'Откуда ты знаешь, где я живу?')['reply']
             assert '«я живу в Туле»' in answer,answer
-            expect(a.locator('#chat-stream')).to_contain_text('«я живу в Туле»');a.screenshot(path=str(out/'source.png'))
+            expect(a.locator('#chat-stream')).to_contain_text('«я живу в Туле»');a.locator('#chat-stream .bubble').last.scroll_into_view_if_needed();a.screenshot(path=str(out/'source.png'))
             tab(b,'profile');assert not any(v in b.locator('#memory-list').inner_text() for v in ('Туле','паять'))
             assert cb.request.get(origin+'/api/v1/memory').json()['facts']=={}
             tab(b,'chat');before=len(events);reply=send(b,'Где я живу и чему могу научить?')['reply']
