@@ -82,7 +82,6 @@ def run(chrome,output):
                         assert not any(c['name']=='blago_session' for c in context.cookies())
                         # Re-login existing synthetic account using normal UI.
                         frame.locator('#username').fill('synthetic_cookie_user');frame.locator('#password').fill('synthetic-cookie-password')
-                        frame.locator('#auth-toggle').click()
                         frame.locator('#auth-submit').click();expect(frame.locator('#shell')).to_be_visible()
                         assert app.evaluate("async()=>(await fetch('/api/v1/me')).status")==200
                         page.screenshot(path=str(output/'iframe-cookie.png'))

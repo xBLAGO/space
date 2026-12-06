@@ -14,6 +14,17 @@ from tools.staging_publish import validate_bundle,REQUIRED,validate_space,valida
 
 
 class StagingGuards(unittest.TestCase):
+    def test_partitioned_mode_keeps_exact_origin_and_fetch_site_guard(self):
+        handler=object.__new__(Handler)
+        handler.server=SimpleNamespace(origin='https://'+HOST,version={'provider':'hf'})
+        handler.headers={'Origin':'https://'+HOST,'Sec-Fetch-Site':'same-origin'}
+        handler._check_origin()
+        for headers in ({'Origin':'https://huggingface.co','Sec-Fetch-Site':'cross-site'},
+                        {'Origin':'https://'+HOST,'Sec-Fetch-Site':'cross-site'},{}):
+            handler.headers=headers
+            with self.assertRaises(Exception) as caught:handler._check_origin()
+            self.assertEqual(caught.exception.status,403)
+
     def test_partitioned_cookie_scope_and_logout(self):
         handler=object.__new__(Handler)
         handler.server=SimpleNamespace(origin='https://'+HOST,version={'provider':'hf'})
