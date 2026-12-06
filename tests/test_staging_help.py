@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import unittest
+import tempfile
 from unittest.mock import patch
 from tests import test_agent_context as fixtures
 from tools import staging_help as bridge
@@ -12,6 +13,13 @@ TEXT='Хочу научиться паять, ищу человека, кото�
 
 
 class HelpIntentTests(unittest.TestCase):
+    def test_mode_change_cannot_silently_restore_old_identity_memory(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{bridge.FLAG:''}):
+            self.assertEqual(bridge.state_root(Path(tmp)).name,'blago-staging-state')
+            (Path(tmp)/'blago-staging-help-state').mkdir()
+            with self.assertRaises(ValueError):bridge.state_root(Path(tmp))
+            os.environ[bridge.FLAG]='synthetic-only'
+            self.assertEqual(bridge.state_root(Path(tmp)).name,'blago-staging-help-state')
     def test_request_vs_advice(self):
         for text in (TEXT,'Ищу человека, который научит паять'):
             self.assertEqual(bridge.suggestion(text)['text'],'Ищу человека, который покажет основы пайки')

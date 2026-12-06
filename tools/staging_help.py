@@ -1,6 +1,7 @@
 """Opt-in staging chat affordance for canonical Help01, no parallel lifecycle."""
 import os
 import re
+from pathlib import Path
 from xblago.core.memory import is_sensitive_memory
 from xblago.core.context_fencing import Generation,ContextConflict
 from xblago.core.messages import ConversationTurn
@@ -11,6 +12,13 @@ REQUEST='Ищу человека, который покажет основы п�
 
 
 def enabled():return os.getenv(FLAG)=='synthetic-only'
+
+
+def state_root(parent=Path('/tmp')):
+    help_root=Path(parent)/'blago-staging-help-state'
+    if enabled():return help_root
+    if help_root.exists():raise ValueError('Help sandbox exists: refusing silent switch to an older identity/memory lineage')
+    return Path(parent)/'blago-staging-state'
 
 
 def suggestion(text):

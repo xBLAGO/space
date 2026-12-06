@@ -183,7 +183,7 @@ def main():
     mode,origin,invite=settings()
     identity=build_identity(os.getenv('BLAGO_STAGING_BUILD','/app/STAGING_BUILD.json'))
     from tools import staging_help
-    store,instance=state(Path('/tmp/blago-staging-help-state' if staging_help.enabled() else '/tmp/blago-staging-state'),origin,invite)
+    store,instance=state(staging_help.state_root(),origin,invite)
     # Process-local binding in this explicit entrypoint only, as in PR41 live
     # acceptance. The canonical generation/auth/CAS path remains WebApp.chat.
     provider=TestHF() if mode=='hf' else Scripted()
