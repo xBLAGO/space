@@ -54,6 +54,15 @@ def run(chrome,out):
             assert ca.request.get(origin+'/api/v1/help/requests').json()['items']==[]
             a.get_by_role('button',name='Подготовить черновик',exact=True).last.click()
             expect(a.locator('#help-text')).to_have_value(REQUEST);assert not a.locator('#help-use-city').is_checked()
+            held=[]
+            a.route('**/api/v1/memory',lambda r:held.append(r))
+            with a.expect_request('**/api/v1/memory'):a.locator('#help-use-city').check()
+            a.locator('#help-use-city').uncheck()
+            assert held
+            held[0].fulfill(status=200,content_type='application/json',body='{"facts":{"city":"Туле"}}')
+            a.unroute('**/api/v1/memory')
+            a.evaluate('()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+            expect(a.locator('#help-text')).to_have_value(REQUEST)
             a.locator('#help-use-city').check();expect(a.locator('#help-text')).to_have_value(REQUEST+'\nГород: Туле.')
             a.locator('#help-use-city').uncheck();expect(a.locator('#help-text')).to_have_value(REQUEST)
             a.locator('#help-audience').fill(code)
@@ -97,7 +106,7 @@ def run(chrome,out):
             b.screenshot(path=str(out/'completed-B.png'),full_page=True);c.screenshot(path=str(out/'outside-C.png'),full_page=True)
             server.blago_web_app=web.WebApp(__import__('xblago.core.integration',fromlist=['preflight']).preflight(store.path))
             a.reload();expect(a.locator('#shell')).to_be_visible();a.locator('#help-panel > summary').click();a.locator('#help-refresh').click();expect(a.locator('#help-items')).to_contain_text('COMPLETED')
-            report={'format':'blago-staging-help-chat-1','result':'PASS','provider':'CONTROLLED SYNTHETIC, NOT LIVE QWEN','scenarios':{'advice_not_request':'PASS','direct_request_suggestion':'PASS','exact_editable_draft':'PASS','city_opt_in_only':'PASS','owner_only_before_confirm':'PASS','duplicate_click_one_request':'PASS','no_success_on_503':'PASS','selected_B_only':'PASS','outside_C_404':'PASS','offer_accept_mutual_confirm':'PASS','restart_retains_completed':'PASS'},'request_text':REQUEST,'final_state':completed['state'],'events':completed['events'],'actual_HF_new_code':'NOT EXECUTED','live_Qwen':'NOT EXECUTED','http':metadata}
+            report={'format':'blago-staging-help-chat-1','result':'PASS','provider':'CONTROLLED SYNTHETIC, NOT LIVE QWEN','scenarios':{'advice_not_request':'PASS','direct_request_suggestion':'PASS','exact_editable_draft':'PASS','city_opt_in_only':'PASS','late_city_response_after_uncheck':'PASS','owner_only_before_confirm':'PASS','duplicate_click_one_request':'PASS','no_success_on_503':'PASS','selected_B_only':'PASS','outside_C_404':'PASS','offer_accept_mutual_confirm':'PASS','restart_retains_completed':'PASS'},'request_text':REQUEST,'final_state':completed['state'],'events':completed['events'],'actual_HF_new_code':'NOT EXECUTED','live_Qwen':'NOT EXECUTED','http':metadata}
             (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
         finally:browser.close();server.shutdown();server.server_close();worker.join()
 
