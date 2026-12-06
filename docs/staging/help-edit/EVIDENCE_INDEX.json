@@ -1,0 +1,37 @@
+{
+  "source_sha": "65eb1eb9a2dfd9f7f8ff1679d91ab430ea37df79",
+  "base_sha": "65aedbf1e7abc79d73ae3c05263419bbd9503f25",
+  "tests_ci": "https://github.com/xBLAGO/space/actions/runs/47700658863",
+  "staging_build_ci": "https://github.com/xBLAGO/space/actions/runs/47700658877",
+  "unit_tests": {
+    "passed": 586,
+    "seconds": 120.727
+  },
+  "browser_assertions": 69,
+  "result": "PASS synthetic localhost only",
+  "HF": "NOT EXECUTED",
+  "DeepSeek": "NOT EXECUTED",
+  "artifacts": {
+    "evidence/staging-help-edit/DEEPSEEK_SLICE.md": "9ac7b121afbf48a04a5b281dadf6007e7f2d4c6747d8e62a9aabe38dea0d607b",
+    "evidence/staging-help-edit/FULL_STEPS.md": "0b7f80861a35d89d3cc44da9de29a2e71b2b3e022a4e77db980a2380c91347ce",
+    "evidence/staging-help-edit/audience_only_probe/final-preview-A.png": "7a3945fd555b9c745ea928e5989d7f2e84182617b36ca15dbc61c51de2e98cc0",
+    "evidence/staging-help-edit/audience_only_probe/probe-A.png": "09064e092265dc83a5632eb2f26dbca115debe426ab089a4909cfd5ec18d79c1",
+    "evidence/staging-help-edit/audience_only_probe/published-C.png": "9e98bbadbd9fa10e98c81c2fb8fb45827040667ad3165923160503be9dc547ed",
+    "evidence/staging-help-edit/audience_only_probe/report.json": "26c42cce45d3a194bde6c821816cd134341b958a84336db4135fca08ff19789d",
+    "evidence/staging-help-edit/main/final-preview-A.png": "8d4df0a2e2f5244b255f180c1e42b4969baca4b22bf66ee4e74646beb03d4250",
+    "evidence/staging-help-edit/main/published-C.png": "87292baf384c3e240ae4986b2fea8615e619ac01cf02948624b40b78862611ea",
+    "evidence/staging-help-edit/main/report.json": "200def19c50d915695c3b82528118b7fef500e83ba85f05cdb2724f2f5a96fda",
+    "evidence/staging-help-edit/main/stale-second-tab.png": "f17082b70f935d7876a530590490d6f467f91cd094afb716ea97bfeadecbf703",
+    "evidence/staging-help-edit/manifest.json": "0b2b2bce997cc7337b98b5ea849e96e67fa170d2ba89ced6a07053740d305c09",
+    "evidence/staging-help-edit/text_only_probe/final-preview-A.png": "af1af73e7842f29cc4dd97876639951c91739b432b332d4366453fd32533f195",
+    "evidence/staging-help-edit/text_only_probe/probe-A.png": "5e4fef1d7cc3a1d789486d4fc5e56f914d86e4a63a10644474cd793f27886923",
+    "evidence/staging-help-edit/text_only_probe/published-C.png": "a96dc3d8b17a0c58ae2187dc23d4201a23f5618ecce7487d3146457385bd3ec3",
+    "evidence/staging-help-edit/text_only_probe/report.json": "644329dd6287e8338b6f551451f0c7c03633a927fb0f18407ae50b5bb8381b0f",
+    "evidence/staging-help-tabs/lost_ack/author.png": "b8666a98d4723b1a85165e22fdc2b149ac8008e6ef2fbcfdff84fe6eb6439880",
+    "evidence/staging-help-tabs/lost_ack/report.json": "773602e024fec26e2ff613c572374eab7a46c965ac5bb70f201289dc27b6c929",
+    "evidence/staging-help-tabs/publish_wins/author.png": "e63cfa3afd8117ef0e309bc50c5ca48af2882741857625f4301666710b41e7b3",
+    "evidence/staging-help-tabs/publish_wins/report.json": "183537f15474eb66b3bf068ec09a0e7ed2519ed9aca5b2d90a8639f09b5819e1",
+    "evidence/staging-help-tabs/publish_wins/second-tab.png": "45b28b7d7a05e90899f81c392d083d8eb2168876b0349d74348d47de67c18134",
+    "evidence/staging-help-tabs/report.json": "f83218582f1ece920e1ad3402b2bab2a191a6de6361a31c80f300e8eb5d5cb54"
+  }
+}
