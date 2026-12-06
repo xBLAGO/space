@@ -26,7 +26,7 @@ OLD_LAST='Встреча нужна вечером.'
 FINAL=REQUEST+'. Время занятия согласуем отдельно.'
 
 
-def run_case(pw,chrome,root,kind):
+def run_case(pw,chrome,root,kind,fixed=False):
     root.mkdir();rows=[];checks=[];metadata=[];snapshots={};rid=None
     def check(name,condition,expected,actual):
         checks.append({'check':name,'status':'PASS' if condition else 'FAIL','expected':expected,'actual':actual})
@@ -94,6 +94,36 @@ def run_case(pw,chrome,root,kind):
             check('initial_preview_B_city',preview['текст']==REQUEST+'. '+OLD_LAST+'\nГород: Туле.' and preview['аудитория']==[code_b],'old exact text, B code, city',preview)
             step('01_initial_publish_preview','A',preview,item(),{'id':rid,'state':'DRAFT','version':1,'text':preview['текст']})
             private_snapshot('02_before_publish')
+            second=None
+            if fixed and kind=='main':
+                second=ca.new_page();second.goto(origin+'/app');expect(second.locator('#shell')).to_be_visible()
+                second.locator('#help-panel > summary').click();second.locator('#help-refresh').click()
+                second.get_by_role('button',name='Проверить публикацию',exact=True).click()
+                expect(second.locator('#help-approval')).to_be_visible()
+                # Freeze background polling in this tab only, so the stale
+                # confirmation reaches the server instead of being hidden first.
+                second.evaluate('for(let i=1;i<10000;i++)clearInterval(i)')
+            if fixed:
+                expect(a.locator('#help-text')).to_have_attribute('readonly','')
+                if kind=='main':
+                    # Server failure must never unlock fields. This is controlled
+                    # localhost transport injection, not a provider/live test.
+                    ca.route('**/api/v1/help/begin-edit',lambda route:route.fulfill(status=503,content_type='application/json',body='{"error":"synthetic transition unavailable"}'))
+                    a.locator('#help-edit-back').click()
+                    expect(a.locator('#help-edit-status')).to_contain_text('сервер не подтвердил')
+                    check('unconfirmed_transition_fields_locked',not a.locator('#help-text').is_editable() and item()['version']==1,'readonly and unchanged v1',a.locator('#help-edit-status').inner_text())
+                    ca.unroute('**/api/v1/help/begin-edit')
+                with a.expect_response(lambda r:r.url.endswith('/api/v1/help/begin-edit')) as transition:a.locator('#help-edit-back').click()
+                assert transition.value.status==200
+                expect(a.locator('#help-text')).to_be_editable()
+                check('server_cancel_before_fields_editable',item()['state']=='DRAFT' and item()['version']==2,'DRAFT v2 before fields editable',item())
+                step('02_server_edit_ack','A',a.locator('#help-edit-status').inner_text(),item(),transition.value.json())
+                if second:
+                    with second.expect_response(lambda r:r.url.endswith('/api/v1/help/commit')) as stale:second.locator('#help-confirm').click()
+                    expect(second.locator('#help-edit-status')).to_contain_text('DRAFT')
+                    check('two_tabs_edit_wins_stale_click_409',stale.value.status==409 and item()['state']=='DRAFT','HTTP409, both tabs DRAFT',{'status':stale.value.status,'tab1':a.locator('#help-edit-status').inner_text(),'tab2':second.locator('#help-edit-status').inner_text()})
+                    second.screenshot(path=str(root/'stale-second-tab.png'),full_page=True)
+                    second.close()
             if kind!='audience_only_probe':
                 a.locator('#help-use-city').uncheck();expect(a.locator('#help-approval')).to_be_hidden()
                 a.locator('#help-text').fill(FINAL);expect(a.locator('#help-approval')).to_be_hidden()
@@ -115,7 +145,11 @@ def run_case(pw,chrome,root,kind):
                     s,body=get(ctx,'/api/v1/help/requests/'+rid)
                     step('05_probe_visibility',role,page.locator('#help-items').inner_text(),now,{'status':s,'body':body})
                 a.screenshot(path=str(root/'probe-A.png'),full_page=True)
-            else:
+            if kind=='main' or fixed:
+                if fixed and kind!='main':
+                    private_snapshot('05_old_permission_denied')
+                    a.locator('#help-use-city').uncheck()
+                    a.locator('#help-text').fill(FINAL);a.locator('#help-audience').fill(code_c)
                 # Save the change using the existing canonical revise ceremony.
                 check('revise_path_available',a.get_by_role('button',name='Изменить текст и аудиторию',exact=True).count()==1,'normal revise button',True)
                 revised,rev_preview=prepare('Изменить текст и аудиторию')
@@ -148,7 +182,7 @@ def run_case(pw,chrome,root,kind):
                 check('B_list_and_ID_denied',bfeed['items']==[] and denied==404,'empty B feed + GET404',{'feed':bfeed,'id_status':denied,'id_body':bbody})
                 step('11_B_denied','B','Список обращений пуст',item(),{'feed':bfeed,'get_status':denied,'get_body':bbody})
                 metadata_fields={k:v for k,v in c_body.items() if k!='text'};snapshots['service_fields_separate']=metadata_fields
-                check('service_fields_no_old_payload',metadata_fields['audience']==[] and metadata_fields['owner'] is False and [e['action'] for e in metadata_fields['events']]==['draft','revise','publish'] and 'Туле' not in json.dumps(metadata_fields,ensure_ascii=False) and OLD_LAST not in json.dumps(metadata_fields,ensure_ascii=False),'role-scoped fields, 3 event summaries, no old content',metadata_fields)
+                check('service_fields_no_old_payload',metadata_fields['audience']==[] and metadata_fields['owner'] is False and [e['action'] for e in metadata_fields['events']]==(['draft','begin_edit','revise','publish'] if fixed else ['draft','revise','publish']) and 'Туле' not in json.dumps(metadata_fields,ensure_ascii=False) and OLD_LAST not in json.dumps(metadata_fields,ensure_ascii=False),'role-scoped fields, 3 event summaries, no old content',metadata_fields)
             report={'case':kind,'baseline_sha':BASE,'role_codes':{'B':code_b,'C':code_c},'request_id':rid,'checks':checks,'steps':rows,'snapshots':snapshots,'network_metadata':metadata,'live_model':'NOT EXECUTED','actual_HF':'NOT EXECUTED'}
         except Exception as exc:
             checks.append({'check':'complete_case','status':'BLOCKED','expected':'complete UI path','actual':type(exc).__name__+' at '+__import__('traceback').extract_tb(exc.__traceback__)[-1].name+'; last checkpoint '+(rows[-1]['step'] if rows else 'registration')})
@@ -160,17 +194,17 @@ def run_case(pw,chrome,root,kind):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--chrome',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir()
-    subprocess.run(['git','diff','--exit-code',BASE,'HEAD','--','src','tools/staging_web.py','tools/staging_help.py','tools/staging_biography.py'],check=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--fixed',action='store_true');p.add_argument('--chrome',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir()
+    if not a.fixed:subprocess.run(['git','diff','--exit-code',BASE,'HEAD','--','src','tools/staging_web.py','tools/staging_help.py','tools/staging_biography.py'],check=True)
     from xblago.core.sqlite_safety import require_safe_sqlite
     require_safe_sqlite()
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        reports=[run_case(pw,a.chrome,a.output/name,name) for name in ('main','text_only_probe','audience_only_probe')]
-    result={'baseline_sha':BASE,'audit_head':subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),'python':platform.python_version(),'sqlite':sqlite3.sqlite_version,'cases':{r['case']:r['status'] for r in reports},'independent_DeepSeek_verdict':'NOT EXECUTED','product_changed':False}
+        reports=[run_case(pw,a.chrome,a.output/name,name,a.fixed) for name in ('main','text_only_probe','audience_only_probe')]
+    result={'baseline_sha':BASE,'audit_head':subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),'python':platform.python_version(),'sqlite':sqlite3.sqlite_version,'cases':{r['case']:r['status'] for r in reports},'independent_DeepSeek_verdict':'NOT EXECUTED','product_changed':a.fixed}
     result['status']='FAIL' if any(r['status']=='FAIL' for r in reports) else 'BLOCKED' if any(r['status']=='BLOCKED' for r in reports) else 'PASS'
     (a.output/'manifest.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    lines=['# Короткий срез для DeepSeek','',f'Baseline {BASE}; audit HEAD {result["audit_head"]}. Только localhost/synthetic; продукт не исправлялся.','']
+    lines=['# Короткий срез для DeepSeek','',f'Baseline {BASE}; audit HEAD {result["audit_head"]}. Только localhost/synthetic; исправление: {a.fixed}.','']
     for r in reports:
         lines+=['## '+r['case']+' — '+r['status'],'','| Шаг | Роль | Что отображалось | Состояние | Фактический ответ (фрагмент) |','|---|---|---|---|---|']
         for s in r['steps']:
@@ -179,7 +213,7 @@ def main():
         lines+=['','Проверки:']+[f'- {c["status"]}: {c["check"]}; ожидалось '+str(c['expected'])+'; фактически '+json.dumps(c['actual'],ensure_ascii=False) for c in r['checks']]+['']
     lines+=['Независимый вердикт DeepSeek: NOT EXECUTED. Этот срез подготовлен для передачи; отдельного канала DeepSeek нет.','']
     (a.output/'FULL_STEPS.md').write_text('\n'.join(lines))
-    short=['# Срез для DeepSeek','',f'Baseline {BASE}; audit HEAD {result["audit_head"]}. Продукт не изменён. Только synthetic/localhost.','', 'Обычный UI-путь — case main. Пробы старого challenge выполнены отдельно на двух новых копиях базы; это не действия человека через UI.','', '| Копия / шаг | Роль | Отображение / состояние | Фактический фрагмент |','|---|---|---|---|']
+    short=['# Срез для DeepSeek','',f'Baseline {BASE}; audit HEAD {result["audit_head"]}. Исправление: {a.fixed}. Только synthetic/localhost.','', 'Обычный UI-путь — case main. Пробы старого challenge выполнены отдельно на двух новых копиях базы; это не действия человека через UI.','', '| Копия / шаг | Роль | Отображение / состояние | Фактический фрагмент |','|---|---|---|---|']
     wanted={'01_initial_publish_preview','03_local_edits','05_revision_saved','07_old_confirmation_after_revision','08_FINAL_publish_preview','10_published_C','11_B_denied','04_SEPARATE_HTTP_OLD_CHALLENGE_PROBE'}
     for r in reports:
         for row in r['steps']:

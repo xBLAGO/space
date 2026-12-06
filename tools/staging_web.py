@@ -109,6 +109,14 @@ class Handler(web.BlagoWebHandler):
     def _api_impl(self,method,path):
         from tools import staging_biography as bio
         from tools import staging_help
+        if staging_help.enabled() and method=='POST' and path=='/api/v1/help/begin-edit':
+            self._check_origin()
+            app=self.server.blago_web_app;token=self._token();uid,csrf=app.session(token)
+            if not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),csrf):raise web.ApiError(403,'Invalid CSRF token')
+            data=self._body()
+            if set(data)!={'rid','version','key'}:raise web.ApiError(400,'Неверные поля перехода')
+            from tools.staging_help_edit import begin_edit
+            return self._json(begin_edit(app,token,**data))
         if (bio.enabled() or staging_help.enabled()) and method=='POST' and path in ('/api/v1/chat/messages','/api/v1/biography/confirm'):
             if path=='/api/v1/biography/confirm' and not bio.enabled():raise web.ApiError(404,'Biography unavailable')
             self._check_origin()

@@ -10,7 +10,7 @@ import tarfile
 
 BASE='3596fc67da794b8f5e550bd2ef5de08e2c64538e'
 ROOT=Path(__file__).resolve().parents[1]
-TOOLS={'tools/build_sqlite.py','tools/integration_fixture.py','tools/staging_web.py','tools/staging_biography.py','tools/staging_help.py'}
+TOOLS={'tools/build_sqlite.py','tools/integration_fixture.py','tools/staging_web.py','tools/staging_biography.py','tools/staging_help.py','tools/staging_help_edit.py'}
 
 
 def build(output,source):
