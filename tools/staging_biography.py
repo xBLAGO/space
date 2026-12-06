@@ -132,15 +132,17 @@ def source_reply(app,uid,text,token):
     generation=Generation(app.store,uid,authorize=authorize(app,uid,token))
     try:
         origin=(generation.participant.origins if generation.participant else {}).get('city')
-        if not origin:
-            generation.reject();return None
         with app.store._locked_transaction() as db:
-            row=db.execute("SELECT text FROM dialogue_turns WHERE id=? AND blago_user_id=? AND role='user'",(origin['turn_id'],uid)).fetchone()
+            row=db.execute("SELECT text FROM dialogue_turns WHERE id=? AND blago_user_id=? AND role='user'",(origin['turn_id'],uid)).fetchone() if origin else None
             field=next((f for f in extract(row['text']) if f['key']=='city' and f['value']==generation.memory.all().get('city')),None) if row else None
-            if not field:
-                generation.reject();return None
-            kind='твоё подтверждение формы' if origin.get('source')=='biography_form_consent' else 'твоя реплика'
-            reply=f'В памяти сохранён город: {field["value"]}. Источник — {kind} №{origin["turn_id"]}; точная исходная фраза: «{field["quote"]}».'
+            value=generation.memory.all().get('city')
+            if field:
+                kind='твоё подтверждение формы' if origin.get('source')=='biography_form_consent' else 'твоя реплика'
+                reply=f'В памяти сохранён город: {field["value"]}. Источник — {kind} №{origin["turn_id"]}; точная исходная фраза: «{field["quote"]}».'
+            elif isinstance(value,str) and not is_sensitive_memory('city',value):
+                reply=f'В памяти сохранился город: {value}. Исходная реплика сейчас недоступна; происхождение записи неизвестно.'
+            else:
+                reply='Сейчас в доступной памяти нет сведений о твоём городе.'
             generation.record((ConversationTurn('user',_safe_history_text(text)),ConversationTurn('assistant',reply)));generation.commit()
         return {'reply':reply}
     except BaseException:

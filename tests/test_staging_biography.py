@@ -91,5 +91,5 @@ class BiographyStateTests(unittest.TestCase):
         self.assertIn('Я живу в Калуге',answer['reply'])
         self.assertIn('подтверждение формы',answer['reply'])
         self.app.store.clear_history(self.uid)
-        self.assertIsNone(bio.source_reply(self.app,self.uid,'Откуда ты знаешь, где я живу?',self.token))
+        self.assertIn('Исходная реплика сейчас недоступна',bio.source_reply(self.app,self.uid,'Откуда ты знаешь, где я живу?',self.token)['reply'])
         self.assertEqual(self.app.store.all_memory(self.uid)['city'],'Калуге')
