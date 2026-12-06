@@ -1,5 +1,7 @@
 # Первая биография: staging-only consent
 
+**Актуальная доработка:** [PARTIAL_EXTRACTION.md](PARTIAL_EXTRACTION.md), tested source `a29186fb919376a851f8b507ba84ece8e17caa12`, 574 tests/3 browser cases PASS. Ниже сохранён отчёт первой итерации (570 tests) для истории. Ручная команда обновлена на новый пакет.
+
 База: `7721d93a56eae445573e2a40792f61b2a5c1fac5` (#49), прежний проверенный runtime `fd82ea4806f6ae76532a4fcb0b8d4f09c3a60634`, agent base #41 `3596fc67da794b8f5e550bd2ef5de08e2c64538e`.
 Ветка `feat/staging-first-biography`; отдельный Draft PR #50. Production/HF/Secrets не изменяются.
 

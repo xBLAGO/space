@@ -1,0 +1,216 @@
+{
+  "format": "blago-biography-browser-1",
+  "result": "PASS",
+  "provider": "CONTROLLED SYNTHETIC, NOT LIVE QWEN",
+  "scenarios": {
+    "draft_no_write": "PASS",
+    "per_field_selection_age_skipped": "PASS",
+    "unknown_not_saved_or_published": "N/A",
+    "logout_login_memory": "PASS",
+    "original_city_phrase": "PASS",
+    "B_memory_profile_reply_isolation": "PASS",
+    "do_not_remember": "PASS"
+  },
+  "saved": {
+    "city": "Туле",
+    "skill:teaching": "научить паять"
+  },
+  "source_answer": "В памяти сохранён город: Туле. Источник — твоя реплика №1; точная исходная фраза: «я живу в Туле».",
+  "source_turn_id": 1,
+  "http": [
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/biography/confirm",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/memory",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/memory",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/memory",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "redirect": false
+    }
+  ],
+  "live_qwen": "NOT EXECUTED",
+  "actual_HF_current_Chrome": "NOT EXECUTED"
+}
