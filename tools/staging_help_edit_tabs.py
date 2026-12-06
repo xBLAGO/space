@@ -39,6 +39,7 @@ def run(pw,chrome,root,kind):
                 ca.route('**/api/v1/help/begin-edit',lose_ack)
                 a.locator('#help-edit-back').click();expect(a.locator('#help-edit-status')).to_contain_text('сервер не подтвердил')
                 check('lost_ack_does_not_unlock',not a.locator('#help-text').is_editable() and actual()['version']==2,{'text_editable':a.locator('#help-text').is_editable(),'state':actual()})
+                a.wait_for_timeout(1200) # More than two polling periods: pending retry must keep its original key/version.
                 ca.unroute('**/api/v1/help/begin-edit')
                 a.locator('#help-edit-back').click();expect(a.locator('#help-text')).to_be_editable()
                 item=actual();check('retry_same_key_one_transition',item['version']==2 and [e['action'] for e in item['events']]==['draft','begin_edit'],item)
