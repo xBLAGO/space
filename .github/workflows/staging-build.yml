@@ -43,6 +43,11 @@ jobs:
           python -m tools.staging_smoke --origin http://127.0.0.1:17880 --source "$(cat "$RUNNER_TEMP/source-sha")" --invite ci-only-staging-invite-123456789 --output "$RUNNER_TEMP/staging-http.json"
           python -m pip install playwright==1.64.1
           python -m tools.staging_browser_check --origin http://127.0.0.1:17880 --source "$(cat "$RUNNER_TEMP/source-sha")" --invite ci-only-staging-invite-123456789 --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-browser"
+      - name: Isolated Chrome HTTPS iframe cookie regression (no HF, no live model)
+        run: |
+          python -m pip install -r requirements-integration.lock
+          python tools/build_sqlite.py --prefix "$RUNNER_TEMP/cookie-sqlite"
+          LD_LIBRARY_PATH="$RUNNER_TEMP/cookie-sqlite" LD_PRELOAD="$RUNNER_TEMP/cookie-sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_cookie_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/staging-cookie"
       - name: Package reviewed source and build evidence
         env:
           STAGING_ARTIFACT_ROOT: ${{ runner.temp }}
@@ -53,7 +58,7 @@ jobs:
           r=Path(os.environ['STAGING_ARTIFACT_ROOT']);out=r/'staging-package';out.mkdir()
           smoke=json.loads((r/'staging-http.json').read_text());browser=json.loads((r/'staging-browser/result.json').read_text())
           assert smoke['docker_smoke']=='PASS' and browser['browser_smoke']=='PASS'
-          evidence={'format':'blago-staging-docker-build-1','source_sha':(r/'source-sha').read_text().strip(),'docker_smoke':'PASS','browser_smoke':'PASS','provider':'SCRIPTED NOT LIVE','live_qwen':'NOT EXECUTED','image_id':(r/'staging-image-id').read_text().strip(),'context_manifest_sha256':hashlib.sha256((r/'staging-context/STAGING_BUILD.json').read_bytes()).hexdigest()}
+          evidence={'format':'blago-staging-docker-build-1','source_sha':(r/'source-sha').read_text().strip(),'docker_smoke':'PASS','browser_smoke':'PASS','provider':'SCRIPTED NOT LIVE','live_qwen':'NOT EXECUTED','iframe_cookie_lab':json.loads((r/'staging-cookie/cookie-result.json').read_text())['result'],'image_id':(r/'staging-image-id').read_text().strip(),'context_manifest_sha256':hashlib.sha256((r/'staging-context/STAGING_BUILD.json').read_bytes()).hexdigest()}
           (out/'build-evidence.json').write_text(json.dumps(evidence,indent=2))
           shutil.copyfile('tools/staging_publish.py',out/'staging_publish.py')
           shutil.make_archive(str(out/'staging-source'),'gztar',r/'staging-context')
@@ -70,3 +75,4 @@ jobs:
             ${{ runner.temp }}/staging-http.json
             ${{ runner.temp }}/staging-browser
             ${{ runner.temp }}/staging-image-inspect.json
+            ${{ runner.temp }}/staging-cookie

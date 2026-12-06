@@ -14,6 +14,8 @@ import subprocess
 import sys
 
 SPACE='RomanMaloev/blago-staging'
+PREVIOUS_HF_COMMIT='d41489ba8eaacf71f1f82594d01520a0e0f6c503'
+PREVIOUS_MANIFEST_SHA256='71ef4f315092d8c9f5837ea9196f1c7fd51ee0d42a17e28065b94341dd0efe8c'
 REQUIRED={'Dockerfile','README.md','pyproject.toml','requirements-integration.lock','src/xblago/integrations/web.py','tools/staging_web.py','tools/integration_fixture.py'}
 
 
@@ -23,6 +25,18 @@ def validate_space(info):
         raise ValueError('Exact Space owner/name required: '+SPACE)
     if getattr(info,'private',None) is not True or getattr(info,'sdk',None)!='docker':
         raise ValueError('Existing PRIVATE Docker Space required; no visibility changes performed')
+
+
+def validate_update(api,commit,names):
+    if commit!=PREVIOUS_HF_COMMIT:raise ValueError('Only the observed previous staging HF commit may be updated')
+    from huggingface_hub import hf_hub_download
+    path=hf_hub_download(SPACE,'STAGING_BUILD.json',repo_type='space',revision=commit,
+        token=api.token,endpoint='https://huggingface.co')
+    raw=Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=PREVIOUS_MANIFEST_SHA256:raise ValueError('Previous staging manifest mismatch')
+    old=json.loads(raw)
+    if old['source_sha']!='570b38a0bd9dba6f789111f6612295b1583def8e':raise ValueError('Unexpected previous runtime')
+    if names-{'STAGING_BUILD.json','.gitattributes'}!=set(old['files']):raise ValueError('Unexpected remote files; inspect manually')
 
 
 def validate_bundle(root,source):
@@ -42,6 +56,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--bundle',type=Path,required=True)
     p.add_argument('--source',required=True);p.add_argument('--ci-run',required=True)
     p.add_argument('--build-evidence',type=Path,required=True)
+    p.add_argument('--update-from-hf-commit',help='Explicit CAS update of the known published synthetic staging; preserves Secrets')
     p.add_argument('--receipt',type=Path,required=True);p.add_argument('--publish-private-staging',action='store_true',required=True)
     a=p.parse_args();validate_bundle(a.bundle,a.source)
     evidence=json.loads(a.build_evidence.read_text())
@@ -68,11 +83,28 @@ def main():
         info=api.space_info(SPACE)
         validate_space(info)
         initial_sha=info.sha;names=set(api.list_repo_files(SPACE,repo_type='space'))
-        if names-{'README.md','.gitattributes'}:
+        if a.update_from_hf_commit:
+            if initial_sha!=a.update_from_hf_commit:raise ValueError('HF commit changed; refusing update')
+            validate_update(api,initial_sha,names)
+        elif names-{'README.md','.gitattributes'}:
             raise ValueError('Space is not an empty template; inspect manually before any overwrite')
         runtime=api.get_space_runtime(SPACE)
         if runtime.hardware not in (None,'cpu-basic') or runtime.requested_hardware not in (None,'cpu-basic'):
             raise ValueError('Only included CPU Basic allowed; paid resource requires separate decision')
+        if a.update_from_hf_commit:
+            before=api.space_info(SPACE);validate_space(before)
+            if before.sha!=initial_sha:raise ValueError('HF commit changed before update')
+            result=api.upload_folder(repo_id=SPACE,repo_type='space',folder_path=a.bundle,
+                commit_message='Manual synthetic staging cookie fix '+a.source,parent_commit=initial_sha)
+            deployed=api.space_info(SPACE);validate_space(deployed)
+            if deployed.sha!=result.oid:raise ValueError('Unexpected update commit')
+            record={'space':SPACE,'source_sha':a.source,'ci_run':a.ci_run,'hf_commit':result.oid,
+                'previous_hf_commit':initial_sha,'url':'https://huggingface.co/spaces/'+SPACE,
+                'secrets':'UNCHANGED','live_acceptance':'NOT EXECUTED','storage':'EPHEMERAL: old test accounts may be lost on rebuild'}
+            with os.fdopen(os.open(a.receipt,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'w') as out:json.dump(record,out,indent=2)
+            print('Manual update complete; Secrets unchanged. Receipt:',a.receipt)
+            print(record['url']);print('Source:',a.source)
+            return
         # No subscriptions/hardware/persistent volumes are created or purchased.
         inference_token=getpass.getpass('Separate Inference Providers test token (hidden): ')
         if not inference_token or inference_token==upload_token:raise ValueError('Two distinct dedicated tokens required')

@@ -103,6 +103,13 @@ class TestHF(OpenAICompatibleProvider):
 
 
 class Handler(web.BlagoWebHandler):
+    def _cookie(self,value,clear=False):
+        # Only the named HTTPS HF staging launcher opts into iframe CHIPS.
+        # No Domain attribute: host-only; deletion uses the same partition/path.
+        if self.server.origin=='https://'+HOST and self.server.version.get('provider')=='hf':
+            return (f'blago_session={value}; Path=/; HttpOnly; Secure; SameSite=None; '
+                    f'Partitioned; {"Max-Age=0" if clear else "Max-Age=604800"}')
+        return super()._cookie(value,clear)
     def log_message(self,*args):pass  # No participant text, cookies or tokens.
     def _check_origin(self):
         if self.headers.get('Origin')!=self.server.origin:raise web.ApiError(403,'Staging origin required')
