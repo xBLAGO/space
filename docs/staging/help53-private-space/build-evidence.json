@@ -1,0 +1,10 @@
+{
+  "source_sha": "0066c929bbb2c76ac271a4fe56684b3c7a5ccaa4",
+  "runtime_source_sha": "65eb1eb9a2dfd9f7f8ff1679d91ab430ea37df79",
+  "destination": "RomanMaloev/blago-staging-help53",
+  "provider": "SCRIPTED NOT LIVE",
+  "docker": "PASS",
+  "regression": "PASS",
+  "manifest_sha256": "8452625ba5fda1df0aa4e642e021c6883aa3ba104cd5c03e5964a329a9d9ea2f",
+  "image_id": "sha256:b28be70647707048d402e882c1a43027b3f456e91f976bddcfa8852764fd2ef4"
+}

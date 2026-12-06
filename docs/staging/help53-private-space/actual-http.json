@@ -1,0 +1,551 @@
+{
+  "status": "PASS",
+  "space": "RomanMaloev/blago-staging-help53",
+  "hf_commit": "04e70ef78f6d66e6e63bad00ab2445c2ef17dda1",
+  "source_sha": "0066c929bbb2c76ac271a4fe56684b3c7a5ccaa4",
+  "runtime_source_sha": "65eb1eb9a2dfd9f7f8ff1679d91ab430ea37df79",
+  "checks": [
+    {
+      "check": "exact_runtime",
+      "status": "PASS",
+      "actual": {
+        "source_sha": "0066c929bbb2c76ac271a4fe56684b3c7a5ccaa4",
+        "agent_base_sha": "3596fc67da794b8f5e550bd2ef5de08e2c64538e",
+        "build_manifest_sha256": "8452625ba5fda1df0aa4e642e021c6883aa3ba104cd5c03e5964a329a9d9ea2f",
+        "runtime_source_sha": "65eb1eb9a2dfd9f7f8ff1679d91ab430ea37df79",
+        "space": "RomanMaloev/blago-staging-help53",
+        "stage": "SYNTHETIC ONLY",
+        "provider": "scripted",
+        "model": null,
+        "instance_id": "399608c2170b1e8221c38517",
+        "empty_at_initialization": true,
+        "storage": "SEPARATE EPHEMERAL SYNTHETIC STATE; NOT IMPORTED; LOST ON CONTAINER REPLACEMENT",
+        "production": "NO-GO"
+      }
+    },
+    {
+      "check": "new_empty_memory_A",
+      "status": "PASS",
+      "actual": "empty facts, /me 200"
+    },
+    {
+      "check": "secure_cookie_A",
+      "status": "PASS",
+      "actual": {
+        "Secure": true,
+        "SameSite": "None",
+        "Partitioned": true,
+        "Path": "/"
+      }
+    },
+    {
+      "check": "new_empty_memory_Б",
+      "status": "PASS",
+      "actual": "empty facts, /me 200"
+    },
+    {
+      "check": "secure_cookie_Б",
+      "status": "PASS",
+      "actual": {
+        "Secure": true,
+        "SameSite": "None",
+        "Partitioned": true,
+        "Path": "/"
+      }
+    },
+    {
+      "check": "new_empty_memory_В",
+      "status": "PASS",
+      "actual": "empty facts, /me 200"
+    },
+    {
+      "check": "secure_cookie_В",
+      "status": "PASS",
+      "actual": {
+        "Secure": true,
+        "SameSite": "None",
+        "Partitioned": true,
+        "Path": "/"
+      }
+    },
+    {
+      "check": "chat_is_explicitly_scripted",
+      "status": "PASS",
+      "actual": {
+        "reply": "Предлагаю черновик: «Ищу человека, который покажет основы пайки». Ничего не отправлено.",
+        "help_suggestion": {
+          "text": "Ищу человека, который покажет основы пайки",
+          "message": "Можно оформить просьбу о помощи. Проверь текст, выбери аудиторию и отдельно подтверди отправку. Пока ничего не отправлено."
+        }
+      }
+    },
+    {
+      "check": "edit_ack_private_v2",
+      "status": "PASS",
+      "actual": {
+        "id": "0623014b-f860-5c75-8cd7-dab583f57b69",
+        "state": "DRAFT",
+        "version": 2,
+        "editing_allowed": true,
+        "replayed": false
+      }
+    },
+    {
+      "check": "exact_preview_and_recipient_text",
+      "status": "PASS",
+      "actual": {
+        "id": "0623014b-f860-5c75-8cd7-dab583f57b69",
+        "text": "Ищу человека, который покажет основы пайки. Время занятия согласуем отдельно.",
+        "state": "PUBLISHED",
+        "version": 4,
+        "repeat_same_receipt": true
+      }
+    },
+    {
+      "check": "previous_recipient_has_empty_feed",
+      "status": "PASS",
+      "actual": "Б GET404 and empty feed"
+    },
+    {
+      "check": "two_party_completed",
+      "status": "PASS",
+      "actual": {
+        "first": "AWAITING_CONFIRMATION",
+        "last": "COMPLETED",
+        "completed_owned": 1
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/healthz",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/memory",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/memory",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/memory",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/drafts",
+      "status": 201,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/begin-edit",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/commit",
+      "status": 409,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests/0623014b-f860-5c75-8cd7-dab583f57b69",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "redirect": false
+    }
+  ],
+  "accounts": [
+    "A",
+    "Б",
+    "В"
+  ],
+  "credentials": "private local operator file; not in report",
+  "provider": "SCRIPTED NOT LIVE",
+  "physical_devices": "NOT EXECUTED",
+  "normal_HF_iframe_browser": "NOT EXECUTED; authenticated independent HTTP cookie jars",
+  "Help_request_id": "0623014b-f860-5c75-8cd7-dab583f57b69"
+}
