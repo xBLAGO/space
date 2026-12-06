@@ -1,0 +1,16 @@
+{
+  "space": "RomanMaloev/blago-staging-help53",
+  "private_verified": true,
+  "source_sha": "0066c929bbb2c76ac271a4fe56684b3c7a5ccaa4",
+  "runtime_source_sha": "65eb1eb9a2dfd9f7f8ff1679d91ab430ea37df79",
+  "hf_commit": "04e70ef78f6d66e6e63bad00ab2445c2ef17dda1",
+  "ci_run": "47704357562",
+  "manifest_sha256": "8452625ba5fda1df0aa4e642e021c6883aa3ba104cd5c03e5964a329a9d9ea2f",
+  "old_space_commit_before": "47184eeebcac0dd7b7203303c3e089a64a741303",
+  "old_space_commit_after": "47184eeebcac0dd7b7203303c3e089a64a741303",
+  "provider": "SCRIPTED NOT LIVE",
+  "empty_separate_state": true,
+  "previous_accounts": "NOT IMPORTED; original Space not changed",
+  "credentials_file": "/Users/roman/Library/Application Support/BLAGO/help53-new-private-space/operator-private.json",
+  "runtime_acceptance": "PENDING"
+}
