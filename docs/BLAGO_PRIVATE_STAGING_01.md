@@ -9,7 +9,7 @@ GitHub подтвердил HEAD и успешные CI44766660033 /44766640802.
 
 ## Запуск и данные
 
-1. Новый отдельный PRIVATE Docker Space **xBLAGO/blago-staging**. Production Space, webhook, прежние данные и секреты не используются.
+1. Новый отдельный PRIVATE Docker Space **RomanMaloev/blago-staging**. Production Space, webhook, прежние данные и секреты не используются.
 2. Docker собирается в отдельном GitHub Actions workflow `staging-build.yml` без HF-секретов. Mac сейчас без Docker, его SQLite3.49.1 не используется для приложения. Image использует прежний pinned build_sqlite и проходит runtime safety check.
 3. Новый `/tmp/blago-staging-state`, пустые users/profiles/memory_facts/semantic_memory/dialogue_turns. Явная synthetic initialization применяет существующие миграции только к новой БД. Повторный запуск в той же копии проверяет существующие journal/witness/marker, не переинициализирует их. При частичной утрате данных fail-closed.
 4. Данные **эфемерны**: замена контейнера может создать новый пустой экземпляр. Это видно по instance_id. Нет импорта production, persistent mounts, восстановления старой БД или обещания долговечной памяти/независимого DR. Journal/witness в одном failure domain; реальные пользователи NO-GO.
@@ -20,9 +20,9 @@ GitHub подтвердил HEAD и успешные CI44766660033 /44766640802.
 
 Порядок ручной публикации: только пустой Space с README/.gitattributes (существующий Dockerfile тоже причина остановиться); сверка parent/private; загрузка проверенного кода; сверка нового HF commit/private; затем variables и Secrets. До полной конфигурации launcher fail-closed. Старый/непроверенный Dockerfile не должен получить inference-secret. На время операции нужен один writer. Если ошибка произошла после code upload, не удалять Space и не повторять вслепую: сообщить этап без секретов, затем выполнить точечную проверенную донастройку. Hub implicit-token и debug отключены в uploader до импорта SDK.
 
-Uploader скрыто читает repo-write token и использует его только для API **xBLAGO/blago-staging**. Он не сохраняет этот токен в Space или receipt и не читает cached HF credentials.
+Uploader скрыто читает repo-write token и использует его только для API **RomanMaloev/blago-staging**. Он не сохраняет этот токен в Space или receipt и не читает cached HF credentials.
 
-Второй, отличающийся токен Inference Providers сохраняется в Secret **BLAGO_TEST_HF_TOKEN**. Именно это имя читает TestHF в `tools/staging_web.py`; generic HF_TOKEN/production credentials не являются fallback. Variables: BLAGO_TEST_HF_MODEL=Qwen/Qwen3-14B, BLAGO_TEST_HF_APPROVED=synthetic-only, BLAGO_STAGING_APPROVED=synthetic-only, BLAGO_STAGING_MODE=hf, BLAGO_STAGING_ORIGIN=https://xblago-blago-staging.hf.space. Отдельный случайный BLAGO_STAGING_INVITE создаётся uploader; сохраняется в Space Secret и локальном private receipt0600. Только этот receipt содержит тестовое приглашение.
+Второй, отличающийся токен Inference Providers сохраняется в Secret **BLAGO_TEST_HF_TOKEN**. Именно это имя читает TestHF в `tools/staging_web.py`; generic HF_TOKEN/production credentials не являются fallback. Variables: BLAGO_TEST_HF_MODEL=Qwen/Qwen3-14B, BLAGO_TEST_HF_APPROVED=synthetic-only, BLAGO_STAGING_APPROVED=synthetic-only, BLAGO_STAGING_MODE=hf, BLAGO_STAGING_ORIGIN=https://romanmaloev-blago-staging.hf.space. Отдельный случайный BLAGO_STAGING_INVITE создаётся uploader; сохраняется в Space Secret и локальном private receipt0600. Только этот receipt содержит тестовое приглашение.
 
 100 provider HTTP requests на экземпляр, включая memory extraction/repair; существующие bounded retries сохраняются. Provider failures логируются только как status/category, без текста участника, токенов или тела ответа. HTTP402/403/404/429/timeout следует фиксировать отдельно от Docker READY. При отсутствии второго токена/approval приложение fail-closed, а не выдаёт scripted ответ за Qwen.
 
@@ -32,7 +32,7 @@ Scripted mode существует только для localhost CI: при SPAC
 
 Открыть [Create a new Space](https://huggingface.co/new-space):
 
-- Owner: **xBLAGO**.
+- Owner: **RomanMaloev**.
 - Space name: **blago-staging**.
 - SDK: **Docker**, template **Blank**.
 - Visibility: **Private**, не Protected/Public.
@@ -49,7 +49,7 @@ CI artifact **blago-staging-package** содержит staging-source.tar.gz, bu
 
 Точная команда с source SHA и Actions run ID будет записана в отдельной инструкции после успешного build. Она скачивает только готовый пакет через gh, распаковывает его в новый private каталог вне Git checkout, создаёт отдельный venv для huggingface_hub2.2.0 и запускает uploader. getpass — скрытый ввод, токены не попадают в argv, history, файлы или shell environment. Проверяются existing PRIVATE Docker Space, included CPU Basic, empty template и неизменившийся parent commit. Установка подписок, изменение hardware/visibility, создание/сброс БД в production отсутствуют.
 
-После upload receipt выдаёт ссылку **https://huggingface.co/spaces/xBLAGO/blago-staging**, source SHA и HF commit. Это ещё не READY: HF пересобирает тот же проверенный source context. Его новый OCI image не объявляется побайтно идентичным CI image; image ID CI — отдельное доказательство сборки. Дождаться RUNNING и проверить `/staging/version` через приватный app URL и плашку на экране. Затем обновить фактический runtime/acceptance report.
+После upload receipt выдаёт ссылку **https://huggingface.co/spaces/RomanMaloev/blago-staging**, source SHA и HF commit. Это ещё не READY: HF пересобирает тот же проверенный source context. Его новый OCI image не объявляется побайтно идентичным CI image; image ID CI — отдельное доказательство сборки. Дождаться RUNNING и проверить `/staging/version` через приватный app URL и плашку на экране. Затем обновить фактический runtime/acceptance report.
 
 ## Живая приёмка после ручной публикации
 

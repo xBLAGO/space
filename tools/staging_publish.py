@@ -13,8 +13,16 @@ import secrets
 import subprocess
 import sys
 
-SPACE='xBLAGO/blago-staging'
+SPACE='RomanMaloev/blago-staging'
 REQUIRED={'Dockerfile','README.md','pyproject.toml','requirements-integration.lock','src/xblago/integrations/web.py','tools/staging_web.py','tools/integration_fixture.py'}
+
+
+def validate_space(info):
+    # Validate the returned identity as well as the fixed API destination.
+    if getattr(info,'id',None)!=SPACE or getattr(info,'author',None)!='RomanMaloev':
+        raise ValueError('Exact Space owner/name required: '+SPACE)
+    if getattr(info,'private',None) is not True or getattr(info,'sdk',None)!='docker':
+        raise ValueError('Existing PRIVATE Docker Space required; no visibility changes performed')
 
 
 def validate_bundle(root,source):
@@ -52,13 +60,13 @@ def main():
     os.environ['HF_DEBUG']='0'
     # Optional tooling dependency, absent from image/application requirements.
     from huggingface_hub import HfApi
-    upload_token=getpass.getpass('HF token: WRITE only xBLAGO/blago-staging (hidden): ')
+    upload_token=getpass.getpass('HF token: WRITE only RomanMaloev/blago-staging (hidden): ')
     inference_token=None
     try:
         if not upload_token.strip():raise ValueError('Dedicated upload token required; cached credentials never used')
-        api=HfApi(token=upload_token)
+        api=HfApi(endpoint='https://huggingface.co',token=upload_token)
         info=api.space_info(SPACE)
-        if not info.private or info.sdk!='docker':raise ValueError('Existing PRIVATE Docker Space required; no visibility changes performed')
+        validate_space(info)
         initial_sha=info.sha;names=set(api.list_repo_files(SPACE,repo_type='space'))
         if names-{'README.md','.gitattributes'}:
             raise ValueError('Space is not an empty template; inspect manually before any overwrite')
@@ -70,14 +78,16 @@ def main():
         if not inference_token or inference_token==upload_token:raise ValueError('Two distinct dedicated tokens required')
         invitation='blago-staging-'+secrets.token_urlsafe(24)
         variables={'BLAGO_STAGING_APPROVED':'synthetic-only','BLAGO_STAGING_MODE':'hf',
-            'BLAGO_STAGING_ORIGIN':'https://xblago-blago-staging.hf.space',
+            'BLAGO_STAGING_ORIGIN':'https://romanmaloev-blago-staging.hf.space',
             'BLAGO_TEST_HF_MODEL':'Qwen/Qwen3-14B','BLAGO_TEST_HF_APPROVED':'synthetic-only'}
         # Guard visibility again immediately before code upload.
         before=api.space_info(SPACE)
+        validate_space(before)
         if not before.private or before.sha!=initial_sha:raise ValueError('Privacy/source changed; refusing publication')
         result=api.upload_folder(repo_id=SPACE,repo_type='space',folder_path=a.bundle,
             commit_message='Manual synthetic staging '+a.source, parent_commit=initial_sha)
         deployed=api.space_info(SPACE)
+        validate_space(deployed)
         if not deployed.private or deployed.sha!=result.oid:raise ValueError('Unexpected commit/privacy; do not attach test secrets')
         # A previous/unreviewed Dockerfile must never receive the new secrets.
         # The trusted launcher fails closed until ALL configuration is present.

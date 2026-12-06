@@ -10,11 +10,11 @@ from types import SimpleNamespace
 from unittest.mock import patch,Mock
 
 from tools.staging_web import settings,build_identity,BASE
-from tools.staging_publish import validate_bundle,REQUIRED,main as publish
+from tools.staging_publish import validate_bundle,REQUIRED,validate_space,main as publish
 
 
 class StagingGuards(unittest.TestCase):
-    def publisher_case(self,same_token=False,empty_token=False):
+    def publisher_case(self,same_token=False,empty_token=False,bad_stage=None):
         with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ):
             root=Path(tmp);bundle=root/'bundle';bundle.mkdir()
             for name in REQUIRED:
@@ -22,8 +22,11 @@ class StagingGuards(unittest.TestCase):
             m={'format':'blago-private-staging-build-1','source_sha':'a'*40,'base_sha':BASE,'files':{n:hashlib.sha256((bundle/n).read_bytes()).hexdigest() for n in REQUIRED}}
             manifest=bundle/'STAGING_BUILD.json';manifest.write_text(json.dumps(m))
             evidence=root/'evidence.json';evidence.write_text(json.dumps({'source_sha':'a'*40,'docker_smoke':'PASS','context_manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest()}))
-            api=Mock();api.space_info.return_value=SimpleNamespace(private=True,sdk='docker',sha='initial')
-            api.space_info.side_effect=[api.space_info.return_value,api.space_info.return_value,SimpleNamespace(private=True,sha='test-hf-commit')]
+            api=Mock();api.space_info.return_value=SimpleNamespace(id='RomanMaloev/blago-staging',author='RomanMaloev',private=True,sdk='docker',sha='initial')
+            responses=[api.space_info.return_value,api.space_info.return_value,SimpleNamespace(id='RomanMaloev/blago-staging',author='RomanMaloev',private=True,sdk='docker',sha='test-hf-commit')]
+            if bad_stage is not None:
+                responses[bad_stage]=SimpleNamespace(id='xBLAGO/blago-staging',author='xBLAGO',private=True,sdk='docker',sha='initial')
+            api.space_info.side_effect=responses
             api.list_repo_files.return_value=['README.md'];api.get_space_runtime.return_value=SimpleNamespace(hardware='cpu-basic',requested_hardware='cpu-basic')
             api.upload_folder.return_value=SimpleNamespace(oid='test-hf-commit')
             constructor=Mock(return_value=api)
@@ -31,23 +34,39 @@ class StagingGuards(unittest.TestCase):
             regression={'head_sha':'a'*40,'conclusion':'success','path':'.github/workflows/tests.yml'}
             argv=['publish','--bundle',str(bundle),'--source','a'*40,'--ci-run','123','--build-evidence',str(evidence),'--receipt',str(root/'receipt.json'),'--publish-private-staging']
             with patch.object(sys,'argv',argv),patch.object(sys.stdin,'isatty',return_value=True),patch.dict(sys.modules,{'huggingface_hub':SimpleNamespace(HfApi=constructor)}),patch('tools.staging_publish.subprocess.check_output',side_effect=[json.dumps(run).encode(),json.dumps({'workflow_runs':[regression]}).encode()]),patch('getpass.getpass',side_effect=['' if empty_token else 'upload-test','upload-test' if same_token else 'inference-test']),patch('sys.stdout',new_callable=io.StringIO):
-                if empty_token:
+                if bad_stage is not None:
+                    with self.assertRaises(ValueError):publish()
+                    api.add_space_variable.assert_not_called();api.add_space_secret.assert_not_called()
+                    if bad_stage<2:api.upload_folder.assert_not_called()
+                elif empty_token:
                     with self.assertRaises(ValueError):publish()
                     constructor.assert_not_called();api.add_space_secret.assert_not_called()
                 elif same_token:
                     with self.assertRaises(ValueError):publish()
                     api.add_space_secret.assert_not_called();api.upload_folder.assert_not_called()
                 else:
-                    publish();constructor.assert_called_once_with(token='upload-test')
+                    publish();constructor.assert_called_once_with(endpoint='https://huggingface.co',token='upload-test')
                     calls=api.add_space_secret.call_args_list
                     self.assertEqual([c.kwargs['key'] for c in calls],['BLAGO_TEST_HF_TOKEN','BLAGO_STAGING_INVITE'])
                     self.assertEqual(calls[0].kwargs['value'],'inference-test')
-                    self.assertTrue(all(c.args[0]=='xBLAGO/blago-staging' for c in calls))
+                    self.assertTrue(all(c.args[0]=='RomanMaloev/blago-staging' for c in calls))
                     self.assertEqual(api.upload_folder.call_args.kwargs['parent_commit'],'initial')
                     methods=[c[0] for c in api.method_calls]
                     self.assertLess(methods.index('upload_folder'),methods.index('add_space_secret'))
                     raw=(root/'receipt.json').read_text();self.assertNotIn('upload-test',raw);self.assertNotIn('inference-test',raw)
                     self.assertEqual((root/'receipt.json').stat().st_mode&0o777,0o600)
+
+    def test_returned_space_identity_and_privacy_fail_closed(self):
+        valid=dict(id='RomanMaloev/blago-staging',author='RomanMaloev',private=True,sdk='docker')
+        validate_space(SimpleNamespace(**valid))
+        for change in ({'id':'xBLAGO/blago-staging'},{'id':'RomanMaloev/space'},
+                       {'author':'someone-else'},{'private':False},{'sdk':'gradio'},{'id':None}):
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                validate_space(SimpleNamespace(**(valid|change)))
+
+    def test_identity_rechecked_before_upload_and_secrets(self):
+        for stage in range(3):
+            with self.subTest(stage=stage):self.publisher_case(bad_stage=stage)
 
     def test_manual_publish_scopes_and_secret_names(self):self.publisher_case()
 
@@ -58,7 +77,7 @@ class StagingGuards(unittest.TestCase):
     def test_explicit_mode_and_dedicated_token_no_fallback(self):
         with patch.dict(os.environ,{},clear=True):
             with self.assertRaises(ValueError):settings()
-        cfg={'BLAGO_STAGING_APPROVED':'synthetic-only','SPACE_ID':'xBLAGO/blago-staging',
+        cfg={'BLAGO_STAGING_APPROVED':'synthetic-only','SPACE_ID':'RomanMaloev/blago-staging',
              'BLAGO_TEST_HF_APPROVED':'synthetic-only','BLAGO_TEST_HF_MODEL':'Qwen/Qwen3-14B',
              'HF_TOKEN':'must-not-be-used','BLAGO_STAGING_INVITE':'synthetic-staging-invite'}
         with patch.dict(os.environ,cfg,clear=True):
@@ -71,7 +90,7 @@ class StagingGuards(unittest.TestCase):
         cfg={'BLAGO_STAGING_APPROVED':'synthetic-only','BLAGO_STAGING_MODE':'scripted',
              'BLAGO_STAGING_ORIGIN':'http://127.0.0.1:17880','BLAGO_STAGING_INVITE':'synthetic-staging-invite'}
         with patch.dict(os.environ,cfg,clear=True):
-            self.assertEqual(settings()[0],'scripted');os.environ['SPACE_ID']='xBLAGO/blago-staging'
+            self.assertEqual(settings()[0],'scripted');os.environ['SPACE_ID']='RomanMaloev/blago-staging'
             with self.assertRaises(ValueError):settings()
             del os.environ['SPACE_ID'];os.environ['BLAGO_STAGING_ORIGIN']='https://example.com'
             with self.assertRaises(ValueError):settings()

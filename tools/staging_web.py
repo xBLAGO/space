@@ -20,8 +20,8 @@ from xblago.core.llm import ChatProvider, OpenAICompatibleProvider, LlmProviderE
 from xblago.integrations import web
 
 BASE='3596fc67da794b8f5e550bd2ef5de08e2c64538e'
-SPACE='xBLAGO/blago-staging'
-HOST='xblago-blago-staging.hf.space'
+SPACE='RomanMaloev/blago-staging'
+HOST='romanmaloev-blago-staging.hf.space'
 BANNER='PRIVATE STAGING · SYNTHETIC DATA ONLY · NO TELEGRAM'
 
 
