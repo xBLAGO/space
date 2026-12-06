@@ -14,8 +14,8 @@ import subprocess
 import sys
 
 SPACE='RomanMaloev/blago-staging'
-PREVIOUS_HF_COMMIT='66435b7baf09a0f338902dd5dceee96c42a56412'
-PREVIOUS_MANIFEST_SHA256='1bf1f204ca0002374d39709170a1e03def9629c883ad610bb161244a8fa3c3f9'
+PREVIOUS_HF_COMMIT='47184eeebcac0dd7b7203303c3e089a64a741303'
+PREVIOUS_MANIFEST_SHA256='0ded29e2090f3a2f19e9c156d72738a027ddd7a641eeab324e61cf4c2cf9fb92'
 REQUIRED={'Dockerfile','README.md','pyproject.toml','requirements-integration.lock','src/xblago/integrations/web.py','tools/staging_web.py','tools/integration_fixture.py'}
 
 
@@ -35,7 +35,7 @@ def validate_update(api,commit,names):
     raw=Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest()!=PREVIOUS_MANIFEST_SHA256:raise ValueError('Previous staging manifest mismatch')
     old=json.loads(raw)
-    if old['source_sha']!='fd82ea4806f6ae76532a4fcb0b8d4f09c3a60634':raise ValueError('Unexpected previous runtime')
+    if old['source_sha']!='a29186fb919376a851f8b507ba84ece8e17caa12':raise ValueError('Unexpected previous runtime')
     if names-{'STAGING_BUILD.json','.gitattributes'}!=set(old['files']):raise ValueError('Unexpected remote files; inspect manually')
 
 
