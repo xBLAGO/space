@@ -194,6 +194,7 @@
     "tools/staging_help_consent_audit.py": "f8e7bb0215c3a8ae73e2324200f950c95b33583246effed457e658f342422bc6",
     "tools/staging_help_edit.py": "530c0919c229f707c77d71025c9c2667e6f59f951e83de9268f8207602363e2f",
     "tools/staging_help_edit_tabs.py": "33dc007ea47db5c86d90f19019c9214a02cad2533623623360db12a01141a952",
+    "tools/staging_help_polling_check.py": "0340102de4a094b9d16e17a48b7fecd76870bfc9e71cb9098446d6a1eda6bbc7",
     "tools/staging_publish.py": "7c072ac74623de37200bcb7859c5c1bfecdd06d8f44a8cd32b31ffb384400976",
     "tools/staging_smoke.py": "00d261374f97ab5bba8fe80c1e8c1c1fd68db9727e6f0e35386508fdfb4ed847",
     "tools/staging_web.py": "a73949b5e8a3866f5c958f52099c4ea0cc17e0bafc3ed59ce030c49483b9dd73",
