@@ -46,7 +46,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "version": {
+            "draft_version": {
               "type": "integer",
               "minimum": 1
             },
@@ -56,7 +56,7 @@
           },
           "required": [
             "id",
-            "version",
+            "draft_version",
             "state"
           ]
         },
@@ -125,6 +125,50 @@
         },
         "visibility": {
           "const": "owner_only"
+        },
+        "freshness": {
+          "enum": [
+            "current",
+            "stale",
+            "unknown"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "publish",
+            "revise"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "enum": [
+                  "help.confirm_publication",
+                  "help.confirm_revision",
+                  "help.return_to_edit"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "requires_user_action": {
+                "const": true
+              }
+            },
+            "required": [
+              "name",
+              "label",
+              "requires_user_action"
+            ]
+          }
         }
       },
       "required": [
@@ -139,7 +183,34 @@
         "audience_confirmation_required",
         "confirmation",
         "fallback",
-        "visibility"
+        "visibility",
+        "freshness",
+        "operation",
+        "actions"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "freshness": {
+                "enum": [
+                  "stale",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "freshness"
+            ]
+          },
+          "then": {
+            "properties": {
+              "actions": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
       ]
     },
     "event": {
@@ -172,7 +243,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "expected_request_version": {
+            "expected_draft_version": {
               "type": "integer",
               "minimum": 1
             },
@@ -207,7 +278,7 @@
             "block_id",
             "block_revision",
             "request_id",
-            "expected_request_version",
+            "expected_draft_version",
             "idempotency_key",
             "input_channel",
             "type",
@@ -242,7 +313,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "expected_request_version": {
+            "expected_draft_version": {
               "type": "integer",
               "minimum": 1
             },
@@ -277,7 +348,7 @@
             "block_id",
             "block_revision",
             "request_id",
-            "expected_request_version",
+            "expected_draft_version",
             "idempotency_key",
             "input_channel",
             "type",
@@ -312,7 +383,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "expected_request_version": {
+            "expected_draft_version": {
               "type": "integer",
               "minimum": 1
             },
@@ -389,7 +460,7 @@
             "block_id",
             "block_revision",
             "request_id",
-            "expected_request_version",
+            "expected_draft_version",
             "idempotency_key",
             "input_channel",
             "type",
@@ -424,7 +495,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "expected_request_version": {
+            "expected_draft_version": {
               "type": "integer",
               "minimum": 1
             },
@@ -471,7 +542,7 @@
             "block_id",
             "block_revision",
             "request_id",
-            "expected_request_version",
+            "expected_draft_version",
             "idempotency_key",
             "input_channel",
             "type",
@@ -506,7 +577,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "expected_request_version": {
+            "expected_draft_version": {
               "type": "integer",
               "minimum": 1
             },
@@ -558,7 +629,7 @@
             "block_id",
             "block_revision",
             "request_id",
-            "expected_request_version",
+            "expected_draft_version",
             "idempotency_key",
             "input_channel",
             "type",
@@ -593,7 +664,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "expected_request_version": {
+            "expected_draft_version": {
               "type": "integer",
               "minimum": 1
             },
@@ -638,7 +709,380 @@
             "block_id",
             "block_revision",
             "request_id",
-            "expected_request_version",
+            "expected_draft_version",
+            "idempotency_key",
+            "input_channel",
+            "type",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "event"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "block_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_draft_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "input_channel": {
+              "enum": [
+                "button",
+                "text",
+                "widget",
+                "a2ui"
+              ]
+            },
+            "type": {
+              "const": "help.create_draft"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "audience_codes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "audience_codes"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "block_id",
+            "block_revision",
+            "request_id",
+            "expected_draft_version",
+            "idempotency_key",
+            "input_channel",
+            "type",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "event"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "block_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_draft_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "input_channel": {
+              "enum": [
+                "button",
+                "text",
+                "widget",
+                "a2ui"
+              ]
+            },
+            "type": {
+              "const": "help.prepare_revision"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "audience_codes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "audience_codes"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "block_id",
+            "block_revision",
+            "request_id",
+            "expected_draft_version",
+            "idempotency_key",
+            "input_channel",
+            "type",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "event"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "block_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_draft_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "input_channel": {
+              "enum": [
+                "button",
+                "text",
+                "widget",
+                "a2ui"
+              ]
+            },
+            "type": {
+              "const": "presentation.view"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "text",
+                    "compact"
+                  ]
+                },
+                "persist": {
+                  "const": false
+                }
+              },
+              "required": [
+                "mode",
+                "persist"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "block_id",
+            "block_revision",
+            "request_id",
+            "expected_draft_version",
+            "idempotency_key",
+            "input_channel",
+            "type",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "event"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "block_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_draft_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "input_channel": {
+              "enum": [
+                "button",
+                "text",
+                "widget",
+                "a2ui"
+              ]
+            },
+            "type": {
+              "const": "help.confirm_revision"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "confirmation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "preview_ref": {
+                      "type": "string",
+                      "minLength": 16,
+                      "maxLength": 256,
+                      "pattern": "^[A-Za-z0-9_-]+$"
+                    },
+                    "text_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "audience_codes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "uniqueItems": true
+                    },
+                    "explicit": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "preview_ref",
+                    "text_sha256",
+                    "audience_codes",
+                    "explicit"
+                  ]
+                },
+                "confirmation_text": {
+                  "const": "ПОДТВЕРЖДАЮ"
+                }
+              },
+              "required": [
+                "confirmation",
+                "confirmation_text"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "block_id",
+            "block_revision",
+            "request_id",
+            "expected_draft_version",
             "idempotency_key",
             "input_channel",
             "type",
@@ -680,7 +1124,7 @@
                   "type": "string",
                   "format": "uuid"
                 },
-                "version": {
+                "draft_version": {
                   "type": "integer",
                   "minimum": 1
                 },
@@ -699,7 +1143,7 @@
               },
               "required": [
                 "id",
-                "version",
+                "draft_version",
                 "state"
               ]
             },
@@ -778,7 +1222,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
-                  "const": "VERSION_CONFLICT"
+                  "const": "stale_version"
                 },
                 "message": {
                   "type": "string",
@@ -788,11 +1232,11 @@
                 "next_step": {
                   "const": "refresh_and_reconfirm"
                 },
-                "expected_version": {
+                "expected_draft_version": {
                   "type": "integer",
                   "minimum": 1
                 },
-                "actual_version": {
+                "actual_draft_version": {
                   "type": "integer",
                   "minimum": 1
                 }
@@ -801,8 +1245,8 @@
                 "code",
                 "message",
                 "next_step",
-                "expected_version",
-                "actual_version"
+                "expected_draft_version",
+                "actual_draft_version"
               ]
             }
           },
@@ -840,7 +1284,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
-                  "const": "ACTION_NOT_ALLOWED"
+                  "const": "action_not_allowed"
                 },
                 "message": {
                   "type": "string",
@@ -892,7 +1336,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
-                  "const": "RECOVERY_HOLD"
+                  "const": "recovery_hold"
                 },
                 "message": {
                   "type": "string",
@@ -944,7 +1388,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
-                  "const": "CONFIRMATION_EXPIRED"
+                  "const": "confirmation_expired"
                 },
                 "message": {
                   "type": "string",
@@ -996,7 +1440,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
-                  "const": "UNCLASSIFIED_CONFLICT"
+                  "const": "unclassified_conflict"
                 },
                 "message": {
                   "type": "string",
@@ -1048,7 +1492,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
-                  "const": "VALIDATION_ERROR"
+                  "const": "validation_error"
                 },
                 "message": {
                   "type": "string",
@@ -1100,7 +1544,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
-                  "const": "AUTH_REQUIRED"
+                  "const": "auth_required"
                 },
                 "message": {
                   "type": "string",
@@ -1152,7 +1596,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
-                  "const": "FORBIDDEN"
+                  "const": "forbidden"
                 },
                 "message": {
                   "type": "string",
@@ -1204,7 +1648,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
-                  "const": "NOT_FOUND"
+                  "const": "not_found"
                 },
                 "message": {
                   "type": "string",
@@ -1256,7 +1700,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
-                  "const": "UNAVAILABLE"
+                  "const": "unavailable"
                 },
                 "message": {
                   "type": "string",

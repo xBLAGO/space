@@ -7,9 +7,11 @@
 HelpService, IdentityRuntime, Privacy, memory/context fencing остаются
 источниками полномочий и состояния. Протокол не добавляет Help lifecycle или UEL.
 
-В момент аудита PR #55 ещё не существовал. Эта отдельная ветка предоставляет
-следующий документационный результат; номер назначает GitHub. Никакой будущий
-номер не принимается за исходную runtime-базу.
+Требования: [issue #55](https://github.com/xBLAGO/space/issues/55)
+«Контекстный интерфейс диалога, проект стандарта v0.1». Это issue, не PR;
+документационный результат представлен в Draft PR #56. Предыдущий lookup только
+PR endpoint дал404; исходные требования issue55 отдельно сверены перед финальной
+редакцией. Номер issue не используется как runtime-база.
 
 ## Статус границ
 
@@ -33,7 +35,7 @@ block.schema.json, event.schema.json, response.schema.json. Идентифика
 Версия "0.1" обязательна; неизвестная major/minor не принимается молча.
 
 - **Block**: owner-only preview; block_id/revision (версия представления) отдельно
-  от request.id/version/state (CAS Help). Полный точный текст, явные recipient codes,
+  от request.id/draft_version/state (CAS Help). freshness=current/stale/unknown, список разрешённых actions. Полный точный текст, явные recipient codes,
   обязательное подтверждение аудитории, срок и preview_ref, plain-text fallback.
 - **Event**: event_id, idempotency_key, ожидаемые block/request versions, тип действия,
   канал ввода и строго типизированный payload. Полей actor/user/session ID нет.
@@ -83,7 +85,7 @@ may_mutate_domain=false: предложение/уточнение, **не пу�
 После полного owner-preview пользователь может нажать кнопку либо отправить
 показанную в fallback команду подтверждения с точной версией/адресатами/preview ref.
 Будущий детерминированный parser преобразует её в тот же help.confirm_publication
-event; разница только в input_channel. При неоднозначности — уточнить, не исполнять.
+event; разница только в input_channel. При неоднозначности — уточнить, не исполнять. Фраза «Отправь» без однозначной связи с единственным актуальным превью не подтверждает никакую публикацию.
 examples/event-button.json и event-text-confirm.json имеют одинаковую семантику;
 validator сверяет это. **Это равенство fixtures, не доказательство работы parser.**
 
@@ -91,7 +93,10 @@ validator сверяет это. **Это равенство fixtures, не до
 
 | Event | Единственная каноническая операция |
 |---|---|
-| help.text_input | Частное предложение/черновик, не Help commit |
+| help.text_input | Частное предложение/уточнение, не Help commit |
+| help.create_draft | HelpService.draft, частный DRAFT |
+| help.prepare_revision / help.confirm_revision | prepare(action=revise), затем commit привязанного к revise preview |
+| presentation.view | Только текущий вид, persist=false; не личная память |
 | help.prepare_publication | HelpService.prepare(action=publish) |
 | help.return_to_edit | staging_help_edit.begin_edit |
 | help.confirm_publication | HelpService.commit того же challenge |
@@ -99,25 +104,51 @@ validator сверяет это. **Это равенство fixtures, не до
 
 ## Версионный конфликт отдельно от остальных409
 
-- VERSION_CONFLICT: expected/actual версии известны по авторизованной серверной
+- stale_version: expected/actual версии известны по авторизованной серверной
   проверке; UI сохраняет локальные правки, читает свежую проекцию и просит новое
   подтверждение. Нельзя выдавать старую отправку за успешную.
-- ACTION_NOT_ALLOWED: состояние больше не разрешает действие, **stop**.
-- RECOVERY_HOLD: нет достаточной recovery/privacy целостности, **stop**, не обходить.
-- CONFIRMATION_EXPIRED: требуется новое preview, не автоматический повтор commit.
-- UNCLASSIFIED_CONFLICT: raw409 не классифицирован; **inspect_and_stop**. Текст
-  локализованного error нельзя надёжно парсить и называть VERSION_CONFLICT.
+- action_not_allowed: состояние больше не разрешает действие, **stop**.
+- recovery_hold: нет достаточной recovery/privacy целостности, **stop**, не обходить.
+- confirmation_expired: требуется новое preview, не автоматический повтор commit.
+- unclassified_conflict: raw409 не классифицирован; **inspect_and_stop**. Текст
+  локализованного error нельзя надёжно парсить и называть stale_version.
 
 Для401 — аутентификация; для403/404 — отказ без раскрытия чужого состояния;
 для503 — сообщение о недоступности и допустимое read-only обновление. Сетевая
 ошибка без ответа — outcome UNKNOWN, не выдуманный409/успешная запись.
+draft_version в блоке/ответе и expected_draft_version в событии отражают именно
+существующий Help version, а не новый счётчик. block.revision — версия представления.
+legacy-help-mapping.json отдельно показывает фактические ответы #53:
+prepare при несовпадении версии даёт409/error «Версия изменилась»; удалённый после
+begin_edit challenge при commit —409/error «Подтверждение недоступно». Последнее
+сообщение само по себе **не** доказывает stale_version: нужны проверенный контекст
+ожидаемой версии и авторизованная текущая версия. Без них unclassified_conflict.
+Смысл recovery_hold и action_not_allowed сохраняется по серверным predicates.
+
 Новые коды требуют будущего versioned adapter: этот PR не меняет текущий HTTP API.
+
+## Обычный, устаревший и неизвестный блок
+
+- block-preview.json: current, полный текст/аудитория, явно доступные confirm и
+  return-to-edit. Подтверждение revision отдельно: block-revision-preview.json.
+- block-stale.json: старая draft_version2 при доступном текущем3; actions пуст,
+  текст сохранён для сверки, автоматической отправки нет; событие старой версии
+  получает stale_version/409. Валидный формат устаревшего блока не даёт полномочие.
+- block-unknown.json: неизвестный component, тот же plaintext и допустимые
+  text-команды. Неподдерживаемое действие выключено; unknown-action negative
+  отвергается. Никаких вызовов нового кода/автоматической загрузки компонентов.
+- «Пока только соседям»: сначала begin-edit; затем пользователь уточняет конкретные
+  разрешённые коды. #53 не содержит доказанной модели «всех соседей», её нельзя
+  выводить из города/частной памяти. После выбора — revise preview/confirmation,
+  затем отдельные publication preview/confirmation.
 
 ## Явное предпочтение
 
 Единственное предложение v0.1: presentation.mode = text/compact, только после
 действия участника «Сохранить этот способ отображения» с user_confirmed=true.
 Смена модели не меняет настройку. Она личная, не переносится к другому участнику.
+«Показывай подробно» меняет текущий вид через presentation.view, persist=false.
+Отдельное «Запомнить» создаёт preference.set. Пропущенное поле/обычный клик ничего не сохраняют.
 «Сбросить предпочтение» удаляет сохранённый override: default text, persisted=false.
 Set/reset имеют разные event_id/idempotency_key; повтор того же set — replay, reset — отдельное явное действие.
 Нельзя хранить в preference audience.auto_publish, согласие на включение памяти,
@@ -148,7 +179,7 @@ python -m venv /tmp/blago-contract01-venv
 /tmp/blago-contract01-venv/bin/python docs/interaction01/validate.py --output /tmp/contract01-result.json
 ~~~
 
-Проверены15 positive JSON,9 ожидаемых rejection, block/event binding, неизвестный
+Проверены21 positive JSON,12 ожидаемых rejection, block/event binding, неизвестный
 component с fallback, эквивалентность text/button fixtures и A2UI mapping shape.
 Fixtures не содержат действительных tokens/подписей/реальных персональных данных.
 JSON Schema + semantic checks не доказывают распределённый consensus, privacy в
@@ -165,3 +196,5 @@ Help; измерить размеры сообщений/виджетов и dis
 не считать HTTP или synthetic Mini App подтверждением Telegram/устройства.
 Пока Telegram/widget/физические устройства — NOT EXECUTED. Изменения работающих
 HF/бота, публикация третьим лицам и real pilot не входят в этот PR.
+
+Протокол будущих Web/Telegram замеров: [MEASUREMENT_PLAN.md](interaction01/MEASUREMENT_PLAN.md). В этой задаче показаны только offline fixtures; измерений реального клиента/виджета нет.

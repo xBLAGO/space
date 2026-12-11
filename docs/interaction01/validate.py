@@ -24,8 +24,11 @@ def semantic_block(block):
 
 
 def semantic_event(event,block):
-    if event['type']!='help.confirm_publication':return
-    keys=[('block_id',block['block_id']),('block_revision',block['revision']),('request_id',block['request']['id']),('expected_request_version',block['request']['version'])]
+    if event['type'] not in ('help.confirm_publication','help.confirm_revision'):return
+    if block['freshness']!='current':raise ValueError('stale/unknown block is not authority')
+    operation='publish' if event['type']=='help.confirm_publication' else 'revise'
+    if block['operation']!=operation:raise ValueError('preview operation mismatch')
+    keys=[('block_id',block['block_id']),('block_revision',block['revision']),('request_id',block['request']['id']),('expected_draft_version',block['request']['draft_version'])]
     if any(event[k]!=value for k,value in keys):raise ValueError('event/block/version mismatch')
     consent=event['payload']['confirmation']
     if consent['audience_codes']!=block['audience_codes'] or consent['preview_ref']!=block['confirmation']['preview_ref'] or consent['text_sha256']!=block['confirmation']['text_sha256']:raise ValueError('consent binding mismatch')
@@ -37,7 +40,7 @@ def validate_all():
         d=json.loads(path.read_text());vs[d['kind']].validate(d)
         if d['kind']=='block':semantic_block(d)
         if d['kind']=='response' and 'block' in d:semantic_block(d['block'])
-        if d['kind']=='event':semantic_event(d,block)
+        if d['kind']=='event':semantic_event(d,json.loads((ROOT/'examples/block-revision-preview.json').read_text()) if d['type']=='help.confirm_revision' else block)
         positive.append({'file':str(path.relative_to(ROOT)),'status':'PASS'})
     for path in sorted((ROOT/'negative').glob('*.json')):
         case=json.loads(path.read_text());d=case['document'];rejected=False
@@ -52,6 +55,10 @@ def validate_all():
             rejected=True
         if not rejected:raise ValueError('negative fixture accepted: '+path.name)
         negative.append({'file':str(path.relative_to(ROOT)),'status':'PASS rejected'})
+    # Explicit preference set/reset are different operations; changing current
+    # presentation has no persistence or Help side effect in the contract.
+    prefset=json.loads((ROOT/'examples/event-preference-set.json').read_text());prefreset=json.loads((ROOT/'examples/event-preference-reset.json').read_text())
+    if prefset['event_id']==prefreset['event_id'] or prefset['idempotency_key']==prefreset['idempotency_key']:raise ValueError('preference operations share replay identity')
     mapping=json.loads((ROOT/'a2ui-mapping.json').read_text());action=mapping['userAction'];event=action['context']
     if set(action)!={'name','surfaceId','sourceComponentId','timestamp','context'} or action['surfaceId']!=event['block_id'] or action['name']!='blago.help.confirm_publication':raise ValueError('mapping fields')
     if event!=mapping['mapped_blago_event']:raise ValueError('mapping changes event')

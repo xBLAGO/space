@@ -1,0 +1,46 @@
+{
+  "source_sha": "006c655d2f5e25c5a254b756c00feb50e5b78bb3",
+  "mapping_status": "DOCUMENTATION EXAMPLE; server adapter NOT IMPLEMENTED",
+  "cases": [
+    {
+      "method": "HelpService.prepare",
+      "condition": "expected version != authorized current version",
+      "http_status": 409,
+      "body": {
+        "error": "Версия изменилась"
+      },
+      "proposed_error_code": "stale_version",
+      "mapping_basis": "server version predicate, not localized message matching"
+    },
+    {
+      "method": "HelpService.commit after begin_edit",
+      "condition": "old challenge removed; event/context carried expected version1, authorized current version2",
+      "http_status": 409,
+      "body": {
+        "error": "Подтверждение недоступно"
+      },
+      "proposed_error_code": "stale_version only if independently proven version mismatch; otherwise unclassified_conflict",
+      "mapping_basis": "raw body alone does not classify"
+    },
+    {
+      "method": "HelpService.prepare recovery hold",
+      "condition": "help_holds present",
+      "http_status": 409,
+      "body": {
+        "error": "Обращение закрыто после восстановления"
+      },
+      "proposed_error_code": "recovery_hold",
+      "mapping_basis": "server recovery predicate"
+    },
+    {
+      "method": "HelpService._check",
+      "condition": "action not allowed in current state",
+      "http_status": 409,
+      "body": {
+        "error": "Действие не разрешено в текущем состоянии"
+      },
+      "proposed_error_code": "action_not_allowed",
+      "mapping_basis": "server action predicate"
+    }
+  ]
+}

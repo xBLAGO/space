@@ -6,7 +6,7 @@
   "http_status": 200,
   "request": {
     "id": "00000000-0000-4000-8000-000000000001",
-    "version": 4,
+    "draft_version": 4,
     "state": "PUBLISHED"
   },
   "receipt_ref": "SYNTHETIC_RECEIPT_00000000001"

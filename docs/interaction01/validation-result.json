@@ -7,6 +7,14 @@
       "status": "PASS"
     },
     {
+      "file": "examples/block-revision-preview.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/block-stale.json",
+      "status": "PASS"
+    },
+    {
       "file": "examples/block-unknown.json",
       "status": "PASS"
     },
@@ -15,11 +23,27 @@
       "status": "PASS"
     },
     {
+      "file": "examples/event-confirm-revision.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-help-create_draft.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-help-prepare_revision.json",
+      "status": "PASS"
+    },
+    {
       "file": "examples/event-preference-reset.json",
       "status": "PASS"
     },
     {
       "file": "examples/event-preference-set.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-presentation-view.json",
       "status": "PASS"
     },
     {
@@ -55,11 +79,11 @@
       "status": "PASS"
     },
     {
-      "file": "examples/response-unclassified_conflict.json",
+      "file": "examples/response-stale_version.json",
       "status": "PASS"
     },
     {
-      "file": "examples/response-version_conflict.json",
+      "file": "examples/response-unclassified_conflict.json",
       "status": "PASS"
     }
   ],
@@ -89,7 +113,19 @@
       "status": "PASS rejected"
     },
     {
+      "file": "negative/stale-block-enabled-actions.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/stale-block-not-authority.json",
+      "status": "PASS rejected"
+    },
+    {
       "file": "negative/text-mismatch.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/unknown-action.json",
       "status": "PASS rejected"
     },
     {

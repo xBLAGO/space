@@ -12,7 +12,7 @@
     "component": "help.request.preview",
     "request": {
       "id": "00000000-0000-4000-8000-000000000001",
-      "version": 3,
+      "draft_version": 3,
       "state": "DRAFT"
     },
     "text": "Ищу человека, который поможет отремонтировать велосипед.",
@@ -29,6 +29,20 @@
       "text": "Ищу человека, который поможет отремонтировать велосипед. Получатель: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb. Просьба пока частная.",
       "confirm_command": "ПОДТВЕРЖДАЮ ПУБЛИКАЦИЮ 00000000-0000-4000-8000-000000000001 ВЕРСИИ 3 ДЛЯ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb ПРЕВЬЮ SYNTHETIC_PREVIEW_REFERENCE_00000001"
     },
-    "visibility": "owner_only"
+    "visibility": "owner_only",
+    "freshness": "current",
+    "operation": "publish",
+    "actions": [
+      {
+        "name": "help.confirm_publication",
+        "label": "Подтвердить текст и аудиторию",
+        "requires_user_action": true
+      },
+      {
+        "name": "help.return_to_edit",
+        "label": "Вернуться к редактированию",
+        "requires_user_action": true
+      }
+    ]
   }
 }

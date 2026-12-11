@@ -5,7 +5,7 @@
   "status": "rejected",
   "http_status": 409,
   "error": {
-    "code": "RECOVERY_HOLD",
+    "code": "recovery_hold",
     "message": "Состояние требует отдельной проверки.",
     "next_step": "stop"
   }

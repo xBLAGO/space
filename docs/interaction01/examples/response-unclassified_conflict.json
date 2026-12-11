@@ -5,7 +5,7 @@
   "status": "rejected",
   "http_status": 409,
   "error": {
-    "code": "UNCLASSIFIED_CONFLICT",
+    "code": "unclassified_conflict",
     "message": "Состояние требует отдельной проверки.",
     "next_step": "inspect_and_stop"
   }

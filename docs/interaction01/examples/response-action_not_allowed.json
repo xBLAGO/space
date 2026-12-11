@@ -5,7 +5,7 @@
   "status": "rejected",
   "http_status": 409,
   "error": {
-    "code": "ACTION_NOT_ALLOWED",
+    "code": "action_not_allowed",
     "message": "Состояние требует отдельной проверки.",
     "next_step": "stop"
   }
