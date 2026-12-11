@@ -1,7 +1,7 @@
 name: Private staging build only
 on:
   push:
-    branches: ["feat/private-agent-staging", "feat/staging-first-biography", "feat/staging-chat-help", "fix/staging-help-edit-consent"]
+    branches: ["feat/private-agent-staging", "feat/staging-first-biography", "feat/staging-chat-help", "fix/staging-help-edit-consent", "fix/staging-help-poll-recovery"]
   pull_request:
     branches: ["fix/agent-context-reliability"]
   workflow_dispatch:
