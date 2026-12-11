@@ -86,3 +86,5 @@ graph TD
 
 Полный список branch name/commit и ancestry — branch-graph.json. New audit branch
 сама не включена в source candidate; JSON — snapshot, не заявление о последующих ref moves.
+
+Audit PR #58 и его собственный ref не включены в source graph, чтобы избежать самоссылочного HEAD. Текущий #57 HEAD293fec22b75d804a31b035b59559afee931bb797 — documentation-only после проверенного runtime3bc4a8c2a2e40a43f98344cc34d300107d20c527. Поле head_ancestor_of_proposed_57 для docs HEAD намеренно false: runtime не подменяется поздним HEAD.
