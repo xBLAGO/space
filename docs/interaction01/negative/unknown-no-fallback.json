@@ -1,0 +1,26 @@
+{
+  "schema": "block",
+  "document": {
+    "protocol_version": "0.1",
+    "kind": "block",
+    "block_id": "help_preview_00000001",
+    "revision": 1,
+    "component": "help.request.preview",
+    "request": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "version": 3,
+      "state": "DRAFT"
+    },
+    "text": "Ищу человека, который поможет отремонтировать велосипед.",
+    "audience_codes": [
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ],
+    "audience_confirmation_required": true,
+    "confirmation": {
+      "preview_ref": "SYNTHETIC_PREVIEW_REFERENCE_00000001",
+      "text_sha256": "d5700d856fe1d6c98a2ca6ce6cdd313668ea5b657c37134ba638e742b0243f04",
+      "expires_at": "2026-12-11T12:02:00Z"
+    },
+    "visibility": "owner_only"
+  }
+}

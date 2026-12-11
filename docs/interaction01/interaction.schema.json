@@ -1,0 +1,1400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blago.example.invalid/contracts/interaction/0.1/interaction.schema.json",
+  "title": "BLAGO interaction contract 0.1 — documentation proposal, NOT runtime",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/block"
+    },
+    {
+      "$ref": "#/$defs/event"
+    },
+    {
+      "$ref": "#/$defs/response"
+    }
+  ],
+  "$defs": {
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protocol_version": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "block"
+        },
+        "block_id": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 256,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "component": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+        },
+        "request": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "state": {
+              "const": "DRAFT"
+            }
+          },
+          "required": [
+            "id",
+            "version",
+            "state"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "audience_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "audience_confirmation_required": {
+          "const": true
+        },
+        "confirmation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "preview_ref": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "text_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "expires_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "preview_ref",
+            "text_sha256",
+            "expires_at"
+          ]
+        },
+        "fallback": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            },
+            "confirm_command": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            }
+          },
+          "required": [
+            "text",
+            "confirm_command"
+          ]
+        },
+        "visibility": {
+          "const": "owner_only"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "kind",
+        "block_id",
+        "revision",
+        "component",
+        "request",
+        "text",
+        "audience_codes",
+        "audience_confirmation_required",
+        "confirmation",
+        "fallback",
+        "visibility"
+      ]
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "event"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "block_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_request_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "input_channel": {
+              "enum": [
+                "button",
+                "text",
+                "widget",
+                "a2ui"
+              ]
+            },
+            "type": {
+              "const": "help.prepare_publication"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {},
+              "required": []
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "block_id",
+            "block_revision",
+            "request_id",
+            "expected_request_version",
+            "idempotency_key",
+            "input_channel",
+            "type",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "event"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "block_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_request_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "input_channel": {
+              "enum": [
+                "button",
+                "text",
+                "widget",
+                "a2ui"
+              ]
+            },
+            "type": {
+              "const": "help.return_to_edit"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {},
+              "required": []
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "block_id",
+            "block_revision",
+            "request_id",
+            "expected_request_version",
+            "idempotency_key",
+            "input_channel",
+            "type",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "event"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "block_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_request_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "input_channel": {
+              "enum": [
+                "button",
+                "text",
+                "widget",
+                "a2ui"
+              ]
+            },
+            "type": {
+              "const": "help.confirm_publication"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "confirmation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "preview_ref": {
+                      "type": "string",
+                      "minLength": 16,
+                      "maxLength": 256,
+                      "pattern": "^[A-Za-z0-9_-]+$"
+                    },
+                    "text_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "audience_codes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "uniqueItems": true
+                    },
+                    "explicit": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "preview_ref",
+                    "text_sha256",
+                    "audience_codes",
+                    "explicit"
+                  ]
+                },
+                "confirmation_text": {
+                  "const": "ПОДТВЕРЖДАЮ"
+                }
+              },
+              "required": [
+                "confirmation",
+                "confirmation_text"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "block_id",
+            "block_revision",
+            "request_id",
+            "expected_request_version",
+            "idempotency_key",
+            "input_channel",
+            "type",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "event"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "block_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_request_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "input_channel": {
+              "enum": [
+                "button",
+                "text",
+                "widget",
+                "a2ui"
+              ]
+            },
+            "type": {
+              "const": "help.text_input"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "may_mutate_domain": {
+                  "const": false
+                }
+              },
+              "required": [
+                "text",
+                "may_mutate_domain"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "block_id",
+            "block_revision",
+            "request_id",
+            "expected_request_version",
+            "idempotency_key",
+            "input_channel",
+            "type",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "event"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "block_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_request_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "input_channel": {
+              "enum": [
+                "button",
+                "text",
+                "widget",
+                "a2ui"
+              ]
+            },
+            "type": {
+              "const": "preference.set"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "const": "presentation.mode"
+                },
+                "value": {
+                  "enum": [
+                    "text",
+                    "compact"
+                  ]
+                },
+                "user_confirmed": {
+                  "const": true
+                }
+              },
+              "required": [
+                "key",
+                "value",
+                "user_confirmed"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "block_id",
+            "block_revision",
+            "request_id",
+            "expected_request_version",
+            "idempotency_key",
+            "input_channel",
+            "type",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "event"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "block_id": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "block_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_request_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "input_channel": {
+              "enum": [
+                "button",
+                "text",
+                "widget",
+                "a2ui"
+              ]
+            },
+            "type": {
+              "const": "preference.reset"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "const": "presentation.mode"
+                },
+                "user_confirmed": {
+                  "const": true
+                }
+              },
+              "required": [
+                "key",
+                "user_confirmed"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "block_id",
+            "block_revision",
+            "request_id",
+            "expected_request_version",
+            "idempotency_key",
+            "input_channel",
+            "type",
+            "payload"
+          ]
+        }
+      ]
+    },
+    "response": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "applied"
+            },
+            "http_status": {
+              "enum": [
+                200,
+                201
+              ]
+            },
+            "request": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "state": {
+                  "enum": [
+                    "DRAFT",
+                    "PUBLISHED",
+                    "OFFERED",
+                    "ACCEPTED",
+                    "AWAITING_CONFIRMATION",
+                    "COMPLETED",
+                    "WITHDRAWN",
+                    "DISPUTED"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "state"
+              ]
+            },
+            "receipt_ref": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "request",
+            "receipt_ref"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "preview"
+            },
+            "http_status": {
+              "const": 200
+            },
+            "block": {
+              "$ref": "#/$defs/block"
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "block"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "rejected"
+            },
+            "http_status": {
+              "const": 409
+            },
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "VERSION_CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "next_step": {
+                  "const": "refresh_and_reconfirm"
+                },
+                "expected_version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "actual_version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "next_step",
+                "expected_version",
+                "actual_version"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "rejected"
+            },
+            "http_status": {
+              "const": 409
+            },
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "ACTION_NOT_ALLOWED"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "next_step": {
+                  "const": "stop"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "next_step"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "rejected"
+            },
+            "http_status": {
+              "const": 409
+            },
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "RECOVERY_HOLD"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "next_step": {
+                  "const": "stop"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "next_step"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "rejected"
+            },
+            "http_status": {
+              "const": 409
+            },
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "CONFIRMATION_EXPIRED"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "next_step": {
+                  "const": "refresh_and_reconfirm"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "next_step"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "rejected"
+            },
+            "http_status": {
+              "const": 409
+            },
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "UNCLASSIFIED_CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "next_step": {
+                  "const": "inspect_and_stop"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "next_step"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "rejected"
+            },
+            "http_status": {
+              "const": 400
+            },
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "VALIDATION_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "next_step": {
+                  "const": "correct_input"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "next_step"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "rejected"
+            },
+            "http_status": {
+              "const": 401
+            },
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "AUTH_REQUIRED"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "next_step": {
+                  "const": "authenticate"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "next_step"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "rejected"
+            },
+            "http_status": {
+              "const": 403
+            },
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "next_step": {
+                  "const": "stop"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "next_step"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "rejected"
+            },
+            "http_status": {
+              "const": 404
+            },
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "NOT_FOUND"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "next_step": {
+                  "const": "stop"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "next_step"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "rejected"
+            },
+            "http_status": {
+              "const": 503
+            },
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "UNAVAILABLE"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "next_step": {
+                  "const": "refresh_only"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "next_step"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "preference_saved"
+            },
+            "http_status": {
+              "const": 200
+            },
+            "preference": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "const": "presentation.mode"
+                },
+                "value": {
+                  "enum": [
+                    "text",
+                    "compact"
+                  ]
+                },
+                "source": {
+                  "const": "explicit_preference"
+                },
+                "persisted": {
+                  "const": true
+                }
+              },
+              "required": [
+                "key",
+                "value",
+                "source",
+                "persisted"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "preference"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {
+              "const": "0.1"
+            },
+            "kind": {
+              "const": "response"
+            },
+            "event_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "preference_reset"
+            },
+            "http_status": {
+              "const": 200
+            },
+            "preference": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "const": "presentation.mode"
+                },
+                "value": {
+                  "const": "text"
+                },
+                "source": {
+                  "const": "default"
+                },
+                "persisted": {
+                  "const": false
+                }
+              },
+              "required": [
+                "key",
+                "value",
+                "source",
+                "persisted"
+              ]
+            }
+          },
+          "required": [
+            "protocol_version",
+            "kind",
+            "event_id",
+            "status",
+            "http_status",
+            "preference"
+          ]
+        }
+      ]
+    }
+  }
+}

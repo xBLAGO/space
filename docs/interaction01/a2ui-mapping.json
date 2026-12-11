@@ -1,0 +1,58 @@
+{
+  "reference_version": "A2UI v0.8 (selected example; no claim of latest version)",
+  "reference_commit": "0cad6bca02b2adf1a9a9b87c664caff4fd0bb357",
+  "reference_url": "https://github.com/a2ui-project/a2ui/blob/0cad6bca02b2adf1a9a9b87c664caff4fd0bb357/specification/v0_8/json/client_to_server.json",
+  "userAction": {
+    "name": "blago.help.confirm_publication",
+    "surfaceId": "help_preview_00000001",
+    "sourceComponentId": "confirm_publication",
+    "timestamp": "2026-12-11T12:00:00Z",
+    "context": {
+      "protocol_version": "0.1",
+      "kind": "event",
+      "event_id": "00000000-0000-4000-8000-000000000002",
+      "block_id": "help_preview_00000001",
+      "block_revision": 1,
+      "request_id": "00000000-0000-4000-8000-000000000001",
+      "expected_request_version": 3,
+      "idempotency_key": "SYNTHETIC_OPERATION_KEY_000001",
+      "input_channel": "a2ui",
+      "type": "help.confirm_publication",
+      "payload": {
+        "confirmation": {
+          "preview_ref": "SYNTHETIC_PREVIEW_REFERENCE_00000001",
+          "text_sha256": "d5700d856fe1d6c98a2ca6ce6cdd313668ea5b657c37134ba638e742b0243f04",
+          "audience_codes": [
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          ],
+          "explicit": true
+        },
+        "confirmation_text": "ПОДТВЕРЖДАЮ"
+      }
+    }
+  },
+  "mapped_blago_event": {
+    "protocol_version": "0.1",
+    "kind": "event",
+    "event_id": "00000000-0000-4000-8000-000000000002",
+    "block_id": "help_preview_00000001",
+    "block_revision": 1,
+    "request_id": "00000000-0000-4000-8000-000000000001",
+    "expected_request_version": 3,
+    "idempotency_key": "SYNTHETIC_OPERATION_KEY_000001",
+    "input_channel": "a2ui",
+    "type": "help.confirm_publication",
+    "payload": {
+      "confirmation": {
+        "preview_ref": "SYNTHETIC_PREVIEW_REFERENCE_00000001",
+        "text_sha256": "d5700d856fe1d6c98a2ca6ce6cdd313668ea5b657c37134ba638e742b0243f04",
+        "audience_codes": [
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        ],
+        "explicit": true
+      },
+      "confirmation_text": "ПОДТВЕРЖДАЮ"
+    }
+  },
+  "interoperability_test": "NOT EXECUTED; structural example only"
+}

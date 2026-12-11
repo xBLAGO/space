@@ -1,0 +1,24 @@
+name: Documentation interaction contract 0.1
+on:
+  push:
+    branches: ["docs/help-interaction-contract01"]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r docs/interaction01/requirements-validator.txt
+          python docs/interaction01/validate.py --output "$RUNNER_TEMP/contract-result.json"
+          git diff --exit-code 006c655d2f5e25c5a254b756c00feb50e5b78bb3 HEAD -- src tools tests Dockerfile pyproject.toml requirements-integration.lock integration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interaction-contract01-evidence
+          path: ${{ runner.temp }}/contract-result.json

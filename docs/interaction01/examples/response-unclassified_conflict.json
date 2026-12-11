@@ -1,0 +1,12 @@
+{
+  "protocol_version": "0.1",
+  "kind": "response",
+  "event_id": "00000000-0000-4000-8000-000000000002",
+  "status": "rejected",
+  "http_status": 409,
+  "error": {
+    "code": "UNCLASSIFIED_CONFLICT",
+    "message": "Состояние требует отдельной проверки.",
+    "next_step": "inspect_and_stop"
+  }
+}
