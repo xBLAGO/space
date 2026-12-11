@@ -1,0 +1,13 @@
+{
+  "protocol_version": "0.1",
+  "kind": "response",
+  "event_id": "00000000-0000-4000-8000-000000000004",
+  "status": "preference_reset",
+  "http_status": 200,
+  "preference": {
+    "key": "presentation.mode",
+    "value": "text",
+    "source": "default",
+    "persisted": false
+  }
+}

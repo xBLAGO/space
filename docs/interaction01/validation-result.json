@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "protocol_version": "0.1",
+  "positive": [
+    {
+      "file": "examples/block-preview.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/block-revision-preview.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/block-stale.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/block-unknown.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-button.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-confirm-revision.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-help-create_draft.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-help-prepare_revision.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-preference-reset.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-preference-set.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-presentation-view.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-text-confirm.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/event-text-proposal.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/response-action_not_allowed.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/response-applied.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/response-preference_reset.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/response-preference_saved.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/response-preview.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/response-recovery_hold.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/response-stale_version.json",
+      "status": "PASS"
+    },
+    {
+      "file": "examples/response-unclassified_conflict.json",
+      "status": "PASS"
+    }
+  ],
+  "negative": [
+    {
+      "file": "negative/audience-mismatch.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/client-actor-injection.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/consent-false.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/old-version.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/preference-is-not-consent.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/recovery-is-not-version-conflict.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/stale-block-enabled-actions.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/stale-block-not-authority.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/text-mismatch.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/unknown-action.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/unknown-no-fallback.json",
+      "status": "PASS rejected"
+    },
+    {
+      "file": "negative/unsubstantiated-version-conflict.json",
+      "status": "PASS rejected"
+    }
+  ],
+  "mapping_shape": "PASS; not official full conformance",
+  "text_button_event_equivalence": "PASS fixture only",
+  "runtime_implemented": false,
+  "browser_Telegram_A2UI_interoperability": "NOT EXECUTED"
+}

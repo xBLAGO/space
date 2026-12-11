@@ -1,0 +1,16 @@
+{
+  "schema": "response",
+  "document": {
+    "protocol_version": "0.1",
+    "kind": "response",
+    "event_id": "00000000-0000-4000-8000-000000000002",
+    "status": "rejected",
+    "http_status": 409,
+    "error": {
+      "code": "stale_version",
+      "message": "Состояние требует отдельной проверки.",
+      "next_step": "refresh_and_reconfirm",
+      "expected_draft_version": 3
+    }
+  }
+}

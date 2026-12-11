@@ -1,0 +1,17 @@
+{
+  "protocol_version": "0.1",
+  "kind": "event",
+  "event_id": "00000000-0000-4000-8000-000000000003",
+  "block_id": "help_preview_00000001",
+  "block_revision": 1,
+  "request_id": "00000000-0000-4000-8000-000000000001",
+  "expected_draft_version": 3,
+  "idempotency_key": "SYNTHETIC_PREFERENCE_SET_000001",
+  "input_channel": "button",
+  "type": "preference.set",
+  "payload": {
+    "key": "presentation.mode",
+    "value": "compact",
+    "user_confirmed": true
+  }
+}
