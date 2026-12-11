@@ -1,0 +1,989 @@
+{
+  "main": "3c218dc5757879c26b3aec520af3636b2d702715",
+  "prs": [
+    {
+      "number": 57,
+      "title": "fix(staging): recover editing after interrupted same-version background read",
+      "draft": true,
+      "base_ref": "fix/staging-help-edit-consent",
+      "base_sha": "006c655d2f5e25c5a254b756c00feb50e5b78bb3",
+      "head_ref": "fix/staging-help-poll-recovery",
+      "head_sha": "3bc4a8c2a2e40a43f98344cc34d300107d20c527",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "PROPOSED_NEXT_RUNTIME_PATCH; VERIFIED_ISOLATED_ONLY"
+    },
+    {
+      "number": 56,
+      "title": "docs: BLAGO interaction contract v0.1 (Help53, consent, text and A2UI mapping)",
+      "draft": true,
+      "base_ref": "fix/staging-help-edit-consent",
+      "base_sha": "006c655d2f5e25c5a254b756c00feb50e5b78bb3",
+      "head_ref": "docs/help-interaction-contract01",
+      "head_sha": "974177ba71408447796382c6243d1c2e5258b0ac",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "DOCUMENTATION_PROPOSAL; NO_RUNTIME"
+    },
+    {
+      "number": 54,
+      "title": "staging: deploy reviewed Help53 in a new private synthetic Space",
+      "draft": true,
+      "base_ref": "fix/staging-help-edit-consent",
+      "base_sha": "006c655d2f5e25c5a254b756c00feb50e5b78bb3",
+      "head_ref": "prep/help53-private-space",
+      "head_sha": "c0b3f7db3548d29de069c91cf47136973c088c89",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "DESTINATION_SPECIFIC_SYNTHETIC_LAB; NOT_CORE_CANDIDATE"
+    },
+    {
+      "number": 53,
+      "title": "fix(staging): revoke publication consent before returning to edit",
+      "draft": true,
+      "base_ref": "audit/staging-help-consent",
+      "base_sha": "65aedbf1e7abc79d73ae3c05263419bbd9503f25",
+      "head_ref": "fix/staging-help-edit-consent",
+      "head_sha": "006c655d2f5e25c5a254b756c00feb50e5b78bb3",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 52,
+      "title": "Audit: Help consent revision and stale confirmation window",
+      "draft": true,
+      "base_ref": "feat/staging-chat-help",
+      "base_sha": "4c353b93f09901000438b39e06d97959c9e47a84",
+      "head_ref": "audit/staging-help-consent",
+      "head_sha": "65aedbf1e7abc79d73ae3c05263419bbd9503f25",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 51,
+      "title": "Staging: chat-to-Help consent, audience and complete synthetic help cycle",
+      "draft": true,
+      "base_ref": "feat/staging-first-biography",
+      "base_sha": "a6cd070f26ec5ec613b9b42277e39c41aa30d737",
+      "head_ref": "feat/staging-chat-help",
+      "head_sha": "4c353b93f09901000438b39e06d97959c9e47a84",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 50,
+      "title": "Staging: explicit first-biography consent and original fact provenance",
+      "draft": true,
+      "base_ref": "feat/private-agent-staging",
+      "base_sha": "7721d93a56eae445573e2a40792f61b2a5c1fac5",
+      "head_ref": "feat/staging-first-biography",
+      "head_sha": "a6cd070f26ec5ec613b9b42277e39c41aa30d737",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 49,
+      "title": "Private staging: pinned Web agent Docker bundle and manual HF publication",
+      "draft": true,
+      "base_ref": "fix/agent-context-reliability",
+      "base_sha": "3596fc67da794b8f5e550bd2ef5de08e2c64538e",
+      "head_ref": "feat/private-agent-staging",
+      "head_sha": "7721d93a56eae445573e2a40792f61b2a5c1fac5",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 48,
+      "title": "Living Deeds: от приглашения добровольца до двух подтверждений помощи",
+      "draft": true,
+      "base_ref": "fix/living-recipient-scenario",
+      "base_sha": "e9b1a669155971b1bc4bd4822ecbda3a8c14befc",
+      "head_ref": "feat/living-volunteer-help",
+      "head_sha": "e1ad25183e1a7acbd78fbb7d7f509b69deb1f815",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 47,
+      "title": "Living Deeds: привязать экран получателя и его решения к выбранной просьбе",
+      "draft": true,
+      "base_ref": "feat/living-evidence-02-2",
+      "base_sha": "14a34b56eb35050926f55232170a064658e87963",
+      "head_ref": "fix/living-recipient-scenario",
+      "head_sha": "e9b1a669155971b1bc4bd4822ecbda3a8c14befc",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 46,
+      "title": "Blockchain 01: local synthetic fund report checkpoint and standalone verifier",
+      "draft": true,
+      "base_ref": "feat/foundation-09-3-collective-custody",
+      "base_sha": "f9d7353033f21b75887e0f3d1f61a9fbb740d95f",
+      "head_ref": "feat/blockchain-01-local-checkpoint",
+      "head_sha": "d66a5f5295bc1d5b5d3e12f605a17eea9bb07976",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 45,
+      "title": "Living Evidence 02.2: bundle preparation and offline verifier (E2E BLOCKED)",
+      "draft": true,
+      "base_ref": "feat/living-deeds-02-1",
+      "base_sha": "2e6e5aab1a2995f6d6c157bf35029f21e834df7b",
+      "head_ref": "feat/living-evidence-02-2",
+      "head_sha": "14a34b56eb35050926f55232170a064658e87963",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 44,
+      "title": "Living Deeds 02.1: loopback consent UI and three-role browser privacy proof",
+      "draft": true,
+      "base_ref": "feat/living-deeds-02",
+      "base_sha": "6cce244f5b7cada33b00c08f7e6419acafc439a8",
+      "head_ref": "feat/living-deeds-02-1",
+      "head_sha": "2e6e5aab1a2995f6d6c157bf35029f21e834df7b",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 43,
+      "title": "Living Deeds 02: private agent memory, scoped mandates and durable local invitations",
+      "draft": true,
+      "base_ref": "feat/living-deeds-01",
+      "base_sha": "117e90095baaf3fbae3fc7533ca10a3540c5c7ff",
+      "head_ref": "feat/living-deeds-02",
+      "head_sha": "6cce244f5b7cada33b00c08f7e6419acafc439a8",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 42,
+      "title": "Living Deeds 01: private referrals, consented resource slots and canonical Help",
+      "draft": true,
+      "base_ref": "feat/foundation-09-collective-balance",
+      "base_sha": "e707a19b0b98324ffd914a28b08601237cd6aea2",
+      "head_ref": "feat/living-deeds-01",
+      "head_sha": "117e90095baaf3fbae3fc7533ca10a3540c5c7ff",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 41,
+      "title": "Agent Context: private source provenance, history fencing and cross-channel continuity",
+      "draft": true,
+      "base_ref": "integration/foundation-02-unified-mvp",
+      "base_sha": "34ed8a6c47eb7c90f7eaa5a6807bb1eee78f97a8",
+      "head_ref": "fix/agent-context-reliability",
+      "head_sha": "3596fc67da794b8f5e550bd2ef5de08e2c64538e",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 40,
+      "title": "Foundation 10.0: release guard and explicit source baseline provenance",
+      "draft": true,
+      "base_ref": "main",
+      "base_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+      "head_ref": "feat/foundation-10-release-guard",
+      "head_sha": "5ff156dd1c68195162d32e52c0df6f6778c7f96d",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "REQUIRED_SEPARATE_RELEASE_GUARD; NOT_IN_53"
+    },
+    {
+      "number": 39,
+      "title": "Foundation 09.3: isolated three-node UEL custody and read-only recovery",
+      "draft": true,
+      "base_ref": "feat/foundation-09-2-capital-governance",
+      "base_sha": "4706a60e7ec675ed1ae16b9c9cd551cde291cfd3",
+      "head_ref": "feat/foundation-09-3-collective-custody",
+      "head_sha": "f9d7353033f21b75887e0f3d1f61a9fbb740d95f",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 38,
+      "title": "Audit: BLAGO master integration plan, agent context and Foundation 10",
+      "draft": true,
+      "base_ref": "main",
+      "base_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+      "head_ref": "docs/master-integration-plan",
+      "head_sha": "d62b6bb24dc5604ccfa6b3da453879c264040d6a",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "REFERENCE_DOCUMENTATION; NOT_SELECTED_RUNTIME"
+    },
+    {
+      "number": 37,
+      "title": "Foundation 09.2: collective policy quorum, safe exit and independent UEL verifier",
+      "draft": true,
+      "base_ref": "feat/foundation-09-1-durable-capital",
+      "base_sha": "c3c6896076c9e24932ebdb0ee14e7c04065b91dd",
+      "head_ref": "feat/foundation-09-2-capital-governance",
+      "head_sha": "4706a60e7ec675ed1ae16b9c9cd551cde291cfd3",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 36,
+      "title": "Foundation 09.1: durable synthetic capital, signed approvals and atomic UEL reserves",
+      "draft": true,
+      "base_ref": "feat/foundation-09-collective-balance",
+      "base_sha": "e707a19b0b98324ffd914a28b08601237cd6aea2",
+      "head_ref": "feat/foundation-09-1-durable-capital",
+      "head_sha": "c3c6896076c9e24932ebdb0ee14e7c04065b91dd",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 35,
+      "title": "Foundation 09: principles, guarded collective balance and synthetic 10M planning",
+      "draft": true,
+      "base_ref": "feat/uel-03-checkpoint-recovery",
+      "base_sha": "06b3889afa906f1ac3af8eca6130f0e6fce6cec9",
+      "head_ref": "feat/foundation-09-collective-balance",
+      "head_sha": "e707a19b0b98324ffd914a28b08601237cd6aea2",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 34,
+      "title": "Record the public BLAGO research snapshot and reproducible evidence archive",
+      "draft": true,
+      "base_ref": "feat/uel-03-checkpoint-recovery",
+      "base_sha": "06b3889afa906f1ac3af8eca6130f0e6fce6cec9",
+      "head_ref": "docs/research-publication-2026-11",
+      "head_sha": "fffa5b2cd3c9c411c0e7f1c9c022de751f0dbc17",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "REFERENCE_DOCUMENTATION; NOT_SELECTED_RUNTIME"
+    },
+    {
+      "number": 32,
+      "title": "UEL 0.3 — signed checkpoint custody and audited recovery",
+      "draft": true,
+      "base_ref": "feat/uel-02-local-durable-ledger",
+      "base_sha": "aa92d96bca0ae8a07e27f8efa724131afb32ad57",
+      "head_ref": "feat/uel-03-checkpoint-recovery",
+      "head_sha": "06b3889afa906f1ac3af8eca6130f0e6fce6cec9",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 31,
+      "title": "UEL 0.2 — isolated durable local event ledger",
+      "draft": true,
+      "base_ref": "docs/universal-event-ledger-01",
+      "base_sha": "40167137904f0eeb2e04288c2256865740dbffa3",
+      "head_ref": "feat/uel-02-local-durable-ledger",
+      "head_sha": "aa92d96bca0ae8a07e27f8efa724131afb32ad57",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 30,
+      "title": "Draft: BLAGO Universal Event Ledger 0.1 architecture and conformance design",
+      "draft": true,
+      "base_ref": "feat/foundation-09-1-durable-registry",
+      "base_sha": "c3b4c5b4fd37a5e16e09b19cdbcf494183963bf5",
+      "head_ref": "docs/universal-event-ledger-01",
+      "head_sha": "40167137904f0eeb2e04288c2256865740dbffa3",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "REFERENCE_DOCUMENTATION; NOT_SELECTED_RUNTIME"
+    },
+    {
+      "number": 29,
+      "title": "Foundation 09.1: durable asset claims with consent and privacy recovery",
+      "draft": true,
+      "base_ref": "feat/collective-calculator-01",
+      "base_sha": "00c665b369acb6465f9afa795a6046c43f4107ce",
+      "head_ref": "feat/foundation-09-1-durable-registry",
+      "head_sha": "c3b4c5b4fd37a5e16e09b19cdbcf494183963bf5",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 28,
+      "title": "docs: BLAGO roadmap — collective accounting, identity graph, ISTINA and federation",
+      "draft": true,
+      "base_ref": "feat/collective-calculator-01",
+      "base_sha": "00c665b369acb6465f9afa795a6046c43f4107ce",
+      "head_ref": "docs/blago-roadmap-2026",
+      "head_sha": "e049b62860a8170d17e879ce94766fc371f1decb",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "REFERENCE_DOCUMENTATION; NOT_SELECTED_RUNTIME"
+    },
+    {
+      "number": 27,
+      "title": "Collective Calculator 01: offline valuation core and authorized Help accounting",
+      "draft": true,
+      "base_ref": "integration/foundation-02-unified-mvp",
+      "base_sha": "34ed8a6c47eb7c90f7eaa5a6807bb1eee78f97a8",
+      "head_ref": "feat/collective-calculator-01",
+      "head_sha": "00c665b369acb6465f9afa795a6046c43f4107ce",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 26,
+      "title": "Integration 02: unified MVP audit and reproducible nonfinancial candidate",
+      "draft": true,
+      "base_ref": "feat/privacy-01-4-operational-retention",
+      "base_sha": "0772e5bc5919aefac2c209f4e40fe5ea790d6792",
+      "head_ref": "integration/foundation-02-unified-mvp",
+      "head_sha": "34ed8a6c47eb7c90f7eaa5a6807bb1eee78f97a8",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 25,
+      "title": "Privacy 01.4: operational retention scheduler and G04 readiness evidence",
+      "draft": true,
+      "base_ref": "feat/privacy-01-3-data-lifecycle",
+      "base_sha": "80e60b4792067b9e4832a3db88e8ea3a0f031f37",
+      "head_ref": "feat/privacy-01-4-operational-retention",
+      "head_sha": "0772e5bc5919aefac2c209f4e40fe5ea790d6792",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 24,
+      "title": "Privacy 01.3: synthetic data lifecycle, retained erasures and G04 evidence",
+      "draft": true,
+      "base_ref": "fix/privacy-01-2-context-fencing",
+      "base_sha": "7807f5aa1c2d1818427057c6ce072ffb6166e3d3",
+      "head_ref": "feat/privacy-01-3-data-lifecycle",
+      "head_sha": "80e60b4792067b9e4832a3db88e8ea3a0f031f37",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 23,
+      "title": "Privacy 01.2: durable cross-worker context fencing",
+      "draft": true,
+      "base_ref": "feat/foundation-help-01-1",
+      "base_sha": "77c7f7f0495a7bb383b1c75c63bf5c97cb984129",
+      "head_ref": "fix/privacy-01-2-context-fencing",
+      "head_sha": "7807f5aa1c2d1818427057c6ce072ffb6166e3d3",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 22,
+      "title": "Help 01.1: pilot readiness lab, recovery evidence and NO-GO gates",
+      "draft": true,
+      "base_ref": "feat/foundation-help-01",
+      "base_sha": "417e12be82e0b381d5251e12191a25d1c10921f4",
+      "head_ref": "feat/foundation-help-01-1",
+      "head_sha": "77c7f7f0495a7bb383b1c75c63bf5c97cb984129",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 21,
+      "title": "docs: Web, Mini App and public-site audit against Integration 01",
+      "draft": true,
+      "base_ref": "integration/foundation-01-06-1",
+      "base_sha": "837b2bfd5d3db4842530d30ccf0f417bfe718737",
+      "head_ref": "docs/interface-audit-01",
+      "head_sha": "e65a696cacc76df3a4b7f0d1b6edf3bf25e66691",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "REFERENCE_DOCUMENTATION; NOT_SELECTED_RUNTIME"
+    },
+    {
+      "number": 20,
+      "title": "Foundation Help 01: consented human help cycle with privacy-safe recovery",
+      "draft": true,
+      "base_ref": "integration/foundation-01-06-1",
+      "base_sha": "837b2bfd5d3db4842530d30ccf0f417bfe718737",
+      "head_ref": "feat/foundation-help-01",
+      "head_sha": "417e12be82e0b381d5251e12191a25d1c10921f4",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": false,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 19,
+      "title": "Foundation Integration 01: guarded nonfinancial 01–06.1 candidate",
+      "draft": true,
+      "base_ref": "main",
+      "base_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+      "head_ref": "integration/foundation-01-06-1",
+      "head_sha": "837b2bfd5d3db4842530d30ccf0f417bfe718737",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RUNTIME_INCLUDED_AT_D7F619A; LATER_DOCS_HEAD_NOT_ANCESTOR"
+    },
+    {
+      "number": 18,
+      "title": "Integration Audit 01: Foundation dependency graph and safe MVP release gates",
+      "draft": true,
+      "base_ref": "main",
+      "base_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+      "head_ref": "docs/integration-audit-01",
+      "head_sha": "6f83b66db0ef8fc87a93dd0a7de70fdcecca4428",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "REFERENCE_DOCUMENTATION; NOT_SELECTED_RUNTIME"
+    },
+    {
+      "number": 17,
+      "title": "Foundation 08.2: durable federation lab, receipts and fault injection",
+      "draft": true,
+      "base_ref": "docs/foundation-08-1-protocol-conformance",
+      "base_sha": "0a6acd9178de8c1aaac8f3af729d896efd4eb98a",
+      "head_ref": "feat/foundation-08-2-durable-lab",
+      "head_sha": "44a5d52a4ac8022478a247f4e1bbd2eaea551142",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 16,
+      "title": "Foundation 08.1: protocol baseline, scoped authority and conformance design",
+      "draft": true,
+      "base_ref": "docs/foundation-08-federation-audit",
+      "base_sha": "03cdbf82ec45ee10ec45567ba60f3bfb06fbca5f",
+      "head_ref": "docs/foundation-08-1-protocol-conformance",
+      "head_sha": "0a6acd9178de8c1aaac8f3af729d896efd4eb98a",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "REFERENCE_DOCUMENTATION; NOT_SELECTED_RUNTIME"
+    },
+    {
+      "number": 15,
+      "title": "Foundation 08: federation architecture audit and Open Protocol 0.1 requirements",
+      "draft": true,
+      "base_ref": "main",
+      "base_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+      "head_ref": "docs/foundation-08-federation-audit",
+      "head_sha": "03cdbf82ec45ee10ec45567ba60f3bfb06fbca5f",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "REFERENCE_DOCUMENTATION; NOT_SELECTED_RUNTIME"
+    },
+    {
+      "number": 14,
+      "title": "Foundation 08: Genesis declarations and consented public deliberation (Draft)",
+      "draft": true,
+      "base_ref": "feat/foundation-07-identity-core",
+      "base_sha": "b79cb603a58adbab1e8a5313a06393a2feb5532f",
+      "head_ref": "feat/foundation-08-genesis-protocol",
+      "head_sha": "483475fd237ba3400881699c407be5b91d53dcdd",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 13,
+      "title": "Foundation 07.2: isolated recovery protocol; live authority fail-closed",
+      "draft": true,
+      "base_ref": "feat/foundation-07-identity-core",
+      "base_sha": "b79cb603a58adbab1e8a5313a06393a2feb5532f",
+      "head_ref": "feat/foundation-07-identity-recovery",
+      "head_sha": "d96ade9375f3499ad93095b2307abd750f0a8578",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 12,
+      "title": "Foundation 07.1: Sovereign Identity Core (isolated tests, flag OFF)",
+      "draft": true,
+      "base_ref": "feat/foundation-07-identity-architecture",
+      "base_sha": "2d6d65913d9091e7d42966532162a0d1de9d0c76",
+      "head_ref": "feat/foundation-07-identity-core",
+      "head_sha": "b79cb603a58adbab1e8a5313a06393a2feb5532f",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 11,
+      "title": "Foundation 07: Sovereign Human Identity — architecture and safety gates",
+      "draft": true,
+      "base_ref": "feat/foundation-06-natural-intelligence",
+      "base_sha": "d11a2a555efe57e6818450d534655020bf47b9ca",
+      "head_ref": "feat/foundation-07-identity-architecture",
+      "head_sha": "2d6d65913d9091e7d42966532162a0d1de9d0c76",
+      "head_ancestor_of_53": false,
+      "head_ancestor_of_proposed_57": false,
+      "base_ancestor_of_head": true,
+      "disposition": "RESEARCH_EXCLUDED"
+    },
+    {
+      "number": 10,
+      "title": "Foundation 06.1: conversational intent and reliable HF generation",
+      "draft": true,
+      "base_ref": "feat/foundation-06-human-interface-05-4",
+      "base_sha": "37be0437578125503f0a851c6ce9a86222937cdc",
+      "head_ref": "feat/foundation-06-natural-intelligence",
+      "head_sha": "d11a2a555efe57e6818450d534655020bf47b9ca",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 9,
+      "title": "Foundation 06: human-first UI on Foundation 05.4",
+      "draft": true,
+      "base_ref": "feat/foundation-05-pilot-safety-gate",
+      "base_sha": "8634e94a6dddd2b8cfff415b112f6b895eb0f4ae",
+      "head_ref": "feat/foundation-06-human-interface-05-4",
+      "head_sha": "37be0437578125503f0a851c6ce9a86222937cdc",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 7,
+      "title": "Foundation 05.4: Pilot Safety Gate and privacy recovery hardening",
+      "draft": true,
+      "base_ref": "feat/foundation-05-privacy-recovery",
+      "base_sha": "224ad9d2a1775a8372354af35d542f433cb8bdde",
+      "head_ref": "feat/foundation-05-pilot-safety-gate",
+      "head_sha": "8634e94a6dddd2b8cfff415b112f6b895eb0f4ae",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 6,
+      "title": "Foundation 05.3: backup-safe revocations, privacy and minimal analytics",
+      "draft": true,
+      "base_ref": "feat/foundation-05-secure-identity-runtime",
+      "base_sha": "8b63b8795490a11ad2b5a709b9a258033b7d6381",
+      "head_ref": "feat/foundation-05-privacy-recovery",
+      "head_sha": "224ad9d2a1775a8372354af35d542f433cb8bdde",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 5,
+      "title": "Foundation 05.2: secure identity, WebAuthn and session runtime",
+      "draft": true,
+      "base_ref": "feat/foundation-05-identity-store",
+      "base_sha": "8820d7852f0db6c4fc5101f9e281211ba7b6b074",
+      "head_ref": "feat/foundation-05-secure-identity-runtime",
+      "head_sha": "8b63b8795490a11ad2b5a709b9a258033b7d6381",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 4,
+      "title": "Foundation 05.1: Identity Store audit and compatible offline migration",
+      "draft": true,
+      "base_ref": "fix/foundation-04-memory-pilot",
+      "base_sha": "af94ac93dde649747b1a89104000f92f75ecb7fc",
+      "head_ref": "feat/foundation-05-identity-store",
+      "head_sha": "8820d7852f0db6c4fc5101f9e281211ba7b6b074",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 3,
+      "title": "Foundation 04.2: безопасное обновление и удаление персональной памяти",
+      "draft": false,
+      "base_ref": "feat/foundation-04-semantic-memory",
+      "base_sha": "25dcb0fae420b27916629b1686f07f6f96e5c446",
+      "head_ref": "fix/foundation-04-memory-pilot",
+      "head_sha": "af94ac93dde649747b1a89104000f92f75ecb7fc",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    },
+    {
+      "number": 2,
+      "title": "Foundation 02: Unified BLAGO Web/PWA + Telegram Mini App",
+      "draft": true,
+      "base_ref": "main",
+      "base_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+      "head_ref": "feat/foundation-02-unified-app",
+      "head_sha": "4bc48f2a6b23f198ca88a022e4bad0f03f709e8a",
+      "head_ancestor_of_53": true,
+      "head_ancestor_of_proposed_57": true,
+      "base_ancestor_of_head": true,
+      "disposition": "INCLUDED_SOURCE_CHAIN"
+    }
+  ],
+  "branches": [
+    {
+      "name": "audit/staging-help-consent",
+      "sha": "65aedbf1e7abc79d73ae3c05263419bbd9503f25",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "docs/blago-roadmap-2026",
+      "sha": "e049b62860a8170d17e879ce94766fc371f1decb",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "docs/foundation-08-1-protocol-conformance",
+      "sha": "0a6acd9178de8c1aaac8f3af729d896efd4eb98a",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "docs/foundation-08-federation-audit",
+      "sha": "03cdbf82ec45ee10ec45567ba60f3bfb06fbca5f",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "docs/help-interaction-contract01",
+      "sha": "974177ba71408447796382c6243d1c2e5258b0ac",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "docs/integration-audit-01",
+      "sha": "6f83b66db0ef8fc87a93dd0a7de70fdcecca4428",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "docs/interface-audit-01",
+      "sha": "e65a696cacc76df3a4b7f0d1b6edf3bf25e66691",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "docs/master-integration-plan",
+      "sha": "d62b6bb24dc5604ccfa6b3da453879c264040d6a",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "docs/research-publication-2026-11",
+      "sha": "fffa5b2cd3c9c411c0e7f1c9c022de751f0dbc17",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "docs/universal-event-ledger-01",
+      "sha": "40167137904f0eeb2e04288c2256865740dbffa3",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/blockchain-01-local-checkpoint",
+      "sha": "d66a5f5295bc1d5b5d3e12f605a17eea9bb07976",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/collective-calculator-01",
+      "sha": "00c665b369acb6465f9afa795a6046c43f4107ce",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-02-unified-app",
+      "sha": "4bc48f2a6b23f198ca88a022e4bad0f03f709e8a",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/foundation-03-personal-ai",
+      "sha": "8e086ec24bc9f3fe0d11e6dd12473f867ede3b44",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/foundation-04-semantic-memory",
+      "sha": "25dcb0fae420b27916629b1686f07f6f96e5c446",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/foundation-05-identity-store",
+      "sha": "8820d7852f0db6c4fc5101f9e281211ba7b6b074",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/foundation-05-pilot-safety-gate",
+      "sha": "8634e94a6dddd2b8cfff415b112f6b895eb0f4ae",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/foundation-05-privacy-recovery",
+      "sha": "224ad9d2a1775a8372354af35d542f433cb8bdde",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/foundation-05-secure-identity-runtime",
+      "sha": "8b63b8795490a11ad2b5a709b9a258033b7d6381",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/foundation-06-human-interface",
+      "sha": "183d85e6083fb0806127e569036d2bb7012dfaf7",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-06-human-interface-05-4",
+      "sha": "37be0437578125503f0a851c6ce9a86222937cdc",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/foundation-06-natural-intelligence",
+      "sha": "d11a2a555efe57e6818450d534655020bf47b9ca",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/foundation-07-identity-architecture",
+      "sha": "2d6d65913d9091e7d42966532162a0d1de9d0c76",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-07-identity-core",
+      "sha": "b79cb603a58adbab1e8a5313a06393a2feb5532f",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-07-identity-recovery",
+      "sha": "d96ade9375f3499ad93095b2307abd750f0a8578",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-08-2-durable-lab",
+      "sha": "44a5d52a4ac8022478a247f4e1bbd2eaea551142",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-08-genesis-protocol",
+      "sha": "483475fd237ba3400881699c407be5b91d53dcdd",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-09-1-durable-capital",
+      "sha": "c3c6896076c9e24932ebdb0ee14e7c04065b91dd",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-09-1-durable-registry",
+      "sha": "c3b4c5b4fd37a5e16e09b19cdbcf494183963bf5",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-09-2-capital-governance",
+      "sha": "4706a60e7ec675ed1ae16b9c9cd551cde291cfd3",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-09-3-collective-custody",
+      "sha": "f9d7353033f21b75887e0f3d1f61a9fbb740d95f",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-09-collective-balance",
+      "sha": "e707a19b0b98324ffd914a28b08601237cd6aea2",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-10-release-guard",
+      "sha": "5ff156dd1c68195162d32e52c0df6f6778c7f96d",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/foundation-help-01-1",
+      "sha": "77c7f7f0495a7bb383b1c75c63bf5c97cb984129",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/foundation-help-01",
+      "sha": "417e12be82e0b381d5251e12191a25d1c10921f4",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/living-deeds-01",
+      "sha": "117e90095baaf3fbae3fc7533ca10a3540c5c7ff",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/living-deeds-02-1",
+      "sha": "2e6e5aab1a2995f6d6c157bf35029f21e834df7b",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/living-deeds-02",
+      "sha": "6cce244f5b7cada33b00c08f7e6419acafc439a8",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/living-evidence-02-2",
+      "sha": "14a34b56eb35050926f55232170a064658e87963",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/living-volunteer-help",
+      "sha": "e1ad25183e1a7acbd78fbb7d7f509b69deb1f815",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/privacy-01-3-data-lifecycle",
+      "sha": "80e60b4792067b9e4832a3db88e8ea3a0f031f37",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/privacy-01-4-operational-retention",
+      "sha": "0772e5bc5919aefac2c209f4e40fe5ea790d6792",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/private-agent-staging",
+      "sha": "7721d93a56eae445573e2a40792f61b2a5c1fac5",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/staging-chat-help",
+      "sha": "4c353b93f09901000438b39e06d97959c9e47a84",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/staging-first-biography",
+      "sha": "a6cd070f26ec5ec613b9b42277e39c41aa30d737",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "feat/uel-02-local-durable-ledger",
+      "sha": "aa92d96bca0ae8a07e27f8efa724131afb32ad57",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "feat/uel-03-checkpoint-recovery",
+      "sha": "06b3889afa906f1ac3af8eca6130f0e6fce6cec9",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "fix/agent-context-reliability",
+      "sha": "3596fc67da794b8f5e550bd2ef5de08e2c64538e",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "fix/foundation-04-memory-pilot",
+      "sha": "af94ac93dde649747b1a89104000f92f75ecb7fc",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "fix/living-recipient-scenario",
+      "sha": "e9b1a669155971b1bc4bd4822ecbda3a8c14befc",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "fix/privacy-01-2-context-fencing",
+      "sha": "7807f5aa1c2d1818427057c6ce072ffb6166e3d3",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "fix/staging-help-edit-consent",
+      "sha": "006c655d2f5e25c5a254b756c00feb50e5b78bb3",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "fix/staging-help-poll-recovery",
+      "sha": "3bc4a8c2a2e40a43f98344cc34d300107d20c527",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "integration/foundation-01-06-1",
+      "sha": "837b2bfd5d3db4842530d30ccf0f417bfe718737",
+      "ancestor_of_53": false
+    },
+    {
+      "name": "integration/foundation-02-unified-mvp",
+      "sha": "34ed8a6c47eb7c90f7eaa5a6807bb1eee78f97a8",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "main",
+      "sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+      "ancestor_of_53": true
+    },
+    {
+      "name": "prep/help53-private-space",
+      "sha": "c0b3f7db3548d29de069c91cf47136973c088c89",
+      "ancestor_of_53": false
+    }
+  ],
+  "observed_at_utc": "2026-12-11T14:08:44.204939+00:00",
+  "main_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+  "guard40_sha": "5ff156dd1c68195162d32e52c0df6f6778c7f96d",
+  "guard40_ancestor_of_53": false,
+  "existing_runtime53_sha": "65eb1eb9a2dfd9f7f8ff1679d91ab430ea37df79",
+  "proposed_runtime_patch_sha": "3bc4a8c2a2e40a43f98344cc34d300107d20c527",
+  "candidate_created": false,
+  "merge_or_deployment_authorized": false
+}
