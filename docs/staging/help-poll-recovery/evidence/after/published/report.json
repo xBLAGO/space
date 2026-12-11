@@ -1,0 +1,659 @@
+{
+  "case": "published",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "editing_private_v2",
+      "status": "PASS",
+      "actual": {
+        "step": "editing_v2_before_failure",
+        "text": "Ищу человека, который покажет основы пайки. Поправка остаётся в локальном черновике.",
+        "audience": "8afa70d5dfe819c8f363e976f9dbf439ad9598b352f67a4ee0358b4625d226f3",
+        "editable": true,
+        "status": "Возврат подтверждён сервером. Прежнее разрешение на публикацию недействительно. Фактическое состояние: DRAFT · версия 2.",
+        "server": {
+          "id": "14df1099-e884-5e2f-8465-01d462353e4c",
+          "text": "Ищу человека, который покажет основы пайки",
+          "state": "DRAFT",
+          "version": 2,
+          "owner": true,
+          "offers": [],
+          "owner_confirmed": false,
+          "helper_confirmed": false,
+          "audience": [
+            "b20bb7d913ca3699130a911626a33967d3f7015c81f3bd906d601c97a508fc29"
+          ],
+          "events": [
+            {
+              "version": 1,
+              "action": "draft",
+              "role": "owner",
+              "state": "DRAFT"
+            },
+            {
+              "version": 2,
+              "action": "begin_edit",
+              "role": "owner",
+              "state": "DRAFT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "check": "failed_read_locks_without_discard",
+      "status": "PASS",
+      "actual": {
+        "step": "GET503_fields_locked",
+        "text": "Ищу человека, который покажет основы пайки. Поправка остаётся в локальном черновике.",
+        "audience": "8afa70d5dfe819c8f363e976f9dbf439ad9598b352f67a4ee0358b4625d226f3",
+        "editable": false,
+        "status": "Актуальное состояние не подтверждено сервером; редактирование заблокировано.",
+        "server": {
+          "id": "14df1099-e884-5e2f-8465-01d462353e4c",
+          "text": "Ищу человека, который покажет основы пайки",
+          "state": "DRAFT",
+          "version": 2,
+          "owner": true,
+          "offers": [],
+          "owner_confirmed": false,
+          "helper_confirmed": false,
+          "audience": [
+            "b20bb7d913ca3699130a911626a33967d3f7015c81f3bd906d601c97a508fc29"
+          ],
+          "events": [
+            {
+              "version": 1,
+              "action": "draft",
+              "role": "owner",
+              "state": "DRAFT"
+            },
+            {
+              "version": 2,
+              "action": "begin_edit",
+              "role": "owner",
+              "state": "DRAFT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "check": "local_text_and_audience_preserved",
+      "status": "PASS",
+      "actual": {
+        "step": "successful_GET_after_failure",
+        "text": "Ищу человека, который покажет основы пайки. Поправка остаётся в локальном черновике.",
+        "audience": "8afa70d5dfe819c8f363e976f9dbf439ad9598b352f67a4ee0358b4625d226f3",
+        "editable": false,
+        "status": "Фактическое состояние: PUBLISHED · версия 3. Публикация/изменение уже зафиксированы. Локальные правки не отправлены.",
+        "server": {
+          "id": "14df1099-e884-5e2f-8465-01d462353e4c",
+          "text": "Ищу человека, который покажет основы пайки",
+          "state": "PUBLISHED",
+          "version": 3,
+          "owner": true,
+          "offers": [],
+          "owner_confirmed": false,
+          "helper_confirmed": false,
+          "audience": [
+            "b20bb7d913ca3699130a911626a33967d3f7015c81f3bd906d601c97a508fc29"
+          ],
+          "events": [
+            {
+              "version": 1,
+              "action": "draft",
+              "role": "owner",
+              "state": "DRAFT"
+            },
+            {
+              "version": 2,
+              "action": "begin_edit",
+              "role": "owner",
+              "state": "DRAFT"
+            },
+            {
+              "version": 3,
+              "action": "publish",
+              "role": "owner",
+              "state": "PUBLISHED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "check": "changed_state_stays_locked_and_factual",
+      "status": "PASS",
+      "actual": {
+        "step": "successful_GET_after_failure",
+        "text": "Ищу человека, который покажет основы пайки. Поправка остаётся в локальном черновике.",
+        "audience": "8afa70d5dfe819c8f363e976f9dbf439ad9598b352f67a4ee0358b4625d226f3",
+        "editable": false,
+        "status": "Фактическое состояние: PUBLISHED · версия 3. Публикация/изменение уже зафиксированы. Локальные правки не отправлены.",
+        "server": {
+          "id": "14df1099-e884-5e2f-8465-01d462353e4c",
+          "text": "Ищу человека, который покажет основы пайки",
+          "state": "PUBLISHED",
+          "version": 3,
+          "owner": true,
+          "offers": [],
+          "owner_confirmed": false,
+          "helper_confirmed": false,
+          "audience": [
+            "b20bb7d913ca3699130a911626a33967d3f7015c81f3bd906d601c97a508fc29"
+          ],
+          "events": [
+            {
+              "version": 1,
+              "action": "draft",
+              "role": "owner",
+              "state": "DRAFT"
+            },
+            {
+              "version": 2,
+              "action": "begin_edit",
+              "role": "owner",
+              "state": "DRAFT"
+            },
+            {
+              "version": 3,
+              "action": "publish",
+              "role": "owner",
+              "state": "PUBLISHED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "check": "separate_stale_HTTP_probe_409",
+      "status": "PASS",
+      "actual": {
+        "status": 409,
+        "body": {
+          "error": "Подтверждение недоступно"
+        }
+      }
+    },
+    {
+      "check": "visibility_B",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "expected": 200
+      }
+    },
+    {
+      "check": "visibility_C",
+      "status": "PASS",
+      "actual": {
+        "status": 404,
+        "expected": 404
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": "editing_v2_before_failure",
+      "text": "Ищу человека, который покажет основы пайки. Поправка остаётся в локальном черновике.",
+      "audience": "8afa70d5dfe819c8f363e976f9dbf439ad9598b352f67a4ee0358b4625d226f3",
+      "editable": true,
+      "status": "Возврат подтверждён сервером. Прежнее разрешение на публикацию недействительно. Фактическое состояние: DRAFT · версия 2.",
+      "server": {
+        "id": "14df1099-e884-5e2f-8465-01d462353e4c",
+        "text": "Ищу человека, который покажет основы пайки",
+        "state": "DRAFT",
+        "version": 2,
+        "owner": true,
+        "offers": [],
+        "owner_confirmed": false,
+        "helper_confirmed": false,
+        "audience": [
+          "b20bb7d913ca3699130a911626a33967d3f7015c81f3bd906d601c97a508fc29"
+        ],
+        "events": [
+          {
+            "version": 1,
+            "action": "draft",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 2,
+            "action": "begin_edit",
+            "role": "owner",
+            "state": "DRAFT"
+          }
+        ]
+      }
+    },
+    {
+      "step": "GET503_fields_locked",
+      "text": "Ищу человека, который покажет основы пайки. Поправка остаётся в локальном черновике.",
+      "audience": "8afa70d5dfe819c8f363e976f9dbf439ad9598b352f67a4ee0358b4625d226f3",
+      "editable": false,
+      "status": "Актуальное состояние не подтверждено сервером; редактирование заблокировано.",
+      "server": {
+        "id": "14df1099-e884-5e2f-8465-01d462353e4c",
+        "text": "Ищу человека, который покажет основы пайки",
+        "state": "DRAFT",
+        "version": 2,
+        "owner": true,
+        "offers": [],
+        "owner_confirmed": false,
+        "helper_confirmed": false,
+        "audience": [
+          "b20bb7d913ca3699130a911626a33967d3f7015c81f3bd906d601c97a508fc29"
+        ],
+        "events": [
+          {
+            "version": 1,
+            "action": "draft",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 2,
+            "action": "begin_edit",
+            "role": "owner",
+            "state": "DRAFT"
+          }
+        ]
+      }
+    },
+    {
+      "step": "successful_GET_after_failure",
+      "text": "Ищу человека, который покажет основы пайки. Поправка остаётся в локальном черновике.",
+      "audience": "8afa70d5dfe819c8f363e976f9dbf439ad9598b352f67a4ee0358b4625d226f3",
+      "editable": false,
+      "status": "Фактическое состояние: PUBLISHED · версия 3. Публикация/изменение уже зафиксированы. Локальные правки не отправлены.",
+      "server": {
+        "id": "14df1099-e884-5e2f-8465-01d462353e4c",
+        "text": "Ищу человека, который покажет основы пайки",
+        "state": "PUBLISHED",
+        "version": 3,
+        "owner": true,
+        "offers": [],
+        "owner_confirmed": false,
+        "helper_confirmed": false,
+        "audience": [
+          "b20bb7d913ca3699130a911626a33967d3f7015c81f3bd906d601c97a508fc29"
+        ],
+        "events": [
+          {
+            "version": 1,
+            "action": "draft",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 2,
+            "action": "begin_edit",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 3,
+            "action": "publish",
+            "role": "owner",
+            "state": "PUBLISHED"
+          }
+        ]
+      }
+    }
+  ],
+  "network_metadata": [
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/register",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/register",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/register",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/drafts",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/14df1099-e884-5e2f-8465-01d462353e4c",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/14df1099-e884-5e2f-8465-01d462353e4c",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/begin-edit",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/14df1099-e884-5e2f-8465-01d462353e4c",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/14df1099-e884-5e2f-8465-01d462353e4c",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/14df1099-e884-5e2f-8465-01d462353e4c",
+      "method": "GET",
+      "status": 503
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/14df1099-e884-5e2f-8465-01d462353e4c",
+      "method": "GET",
+      "status": 503
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/14df1099-e884-5e2f-8465-01d462353e4c",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/14df1099-e884-5e2f-8465-01d462353e4c",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/14df1099-e884-5e2f-8465-01d462353e4c",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/14df1099-e884-5e2f-8465-01d462353e4c",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "chrome": "158.0.8127.88",
+  "HF_iframe": "NOT EXECUTED",
+  "live_provider": "NOT EXECUTED"
+}

@@ -1,0 +1,27 @@
+name: Help editing read recovery (synthetic Chrome, no deployment)
+on:
+  push:
+    branches: ["fix/staging-help-poll-recovery"]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r requirements-integration.lock playwright==1.64.1
+          python tools/build_sqlite.py --prefix "$RUNNER_TEMP/sqlite"
+      - name: Acceptance (fixed runtime; original failure retained)
+        run: |
+          LD_LIBRARY_PATH="$RUNNER_TEMP/sqlite" LD_PRELOAD="$RUNNER_TEMP/sqlite/libsqlite3.so.0" PYTHONPATH=.:src python -m tools.staging_help_polling_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/poll-recovery"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: help-poll-recovery-evidence
+          path: ${{ runner.temp }}/poll-recovery

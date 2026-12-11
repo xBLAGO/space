@@ -1,0 +1,28 @@
+{
+  "base_sha": "006c655d2f5e25c5a254b756c00feb50e5b78bb3",
+  "baseline_reproducer_sha": "c0ae045168a5c010e32f13b44e41fcd763eefbe8",
+  "fixed_runtime_sha": "3bc4a8c2a2e40a43f98344cc34d300107d20c527",
+  "baseline_ci": "https://github.com/xBLAGO/space/actions/runs/48404495555",
+  "fixed_chrome_ci": "https://github.com/xBLAGO/space/actions/runs/48783943352",
+  "regression_docker_ci": "https://github.com/xBLAGO/space/actions/runs/48783943414",
+  "staging_build_ci": "https://github.com/xBLAGO/space/actions/runs/48783943295",
+  "tests": 586,
+  "seconds": 90.757,
+  "chrome_checks": 23,
+  "mac_local_chrome": "NOT EXECUTED",
+  "real_HF_iframe": "NOT EXECUTED",
+  "artifacts": {
+    "evidence/after/manifest.json": "87bf4b07ceb7ef88d57d2b91ebf3329697079fd5d0fd79d374cbcaccaa23a356",
+    "evidence/after/new_draft/recovered-A.png": "15fe924efbe14f83b32bb253a0b3f7db90669a8a8f494cef9b3931acb73aee2c",
+    "evidence/after/new_draft/report.json": "bf632e1a828b45e5b9d86bdc9f0bc12e3d468fa35d4fc6fea89e49d4bc0c8500",
+    "evidence/after/published/recovered-A.png": "cb681e657637c52409ad2286c37869d18a5f739a0dde58cfead6d47a7c620a66",
+    "evidence/after/published/report.json": "26747d5cdfa61b05def789f35a5cac5e3f4bf7264d8e36474f25514a109edeaf",
+    "evidence/after/same_version/recovered-A.png": "3bd77cb6390efba4c6d12d9fe5bf7917f86ac8e58188980ca9d2def71bc5704b",
+    "evidence/after/same_version/report.json": "1a1c0b242b39b54c7b641574d8418acefb7f07d6a85c647b25c60a66df4d7360",
+    "evidence/before/manifest.json": "910f1847eeeb72ba926c6fe8c1ffaf27e6d7de077e1dbb805c03fc41d95c4c56",
+    "evidence/before/new_draft/report.json": "115e73b5e7b871268ae7c32aa94cac783a7f31d17f02aa421ccfe82a4fe4dead",
+    "evidence/before/published/report.json": "bbe1d305c227d194c0d3a427a7a34af9bf2dc8891e5249b75c4bec23b639aa2d",
+    "evidence/before/same_version/recovered-A.png": "1c78f326534d5f585c13198e61d7573b6574286cace8c49319090976ccab3bd4",
+    "evidence/before/same_version/report.json": "c53d46891d85cd10f9c990254b2baba49b6552de3b2196464177eac62483f775"
+  }
+}

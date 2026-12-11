@@ -36,12 +36,12 @@ def begin_edit(app,token,rid,version,key):
 
 
 SCRIPT=r'''
-let helpEditorDirty=false,helpEditMode='free',helpEditTarget=null,helpEditKey=null,helpEditFlight=null,helpWatchFlight=false;
+let helpEditorDirty=false,helpEditMode='free',helpEditTarget=null,helpEditKey=null,helpEditFlight=null,helpWatchFlight=false,helpReadInterrupted=false;
 const helpEditStatus=document.getElementById('help-edit-status'),helpEditBack=document.getElementById('help-edit-back');
 function helpLockFields(locked){$('help-text').readOnly=locked;$('help-audience').readOnly=locked;$('help-use-city').disabled=locked;$('help-draft').disabled=locked&&helpEditMode!=='published'}
 function helpStateMessage(r){return 'Фактическое состояние: '+r.state+' · версия '+r.version+'.'}
 async function helpActualState(){if(!helpEditTarget)return null;return await api('help/requests/'+helpEditTarget.id)}
-async function helpShowConflict(r){helpPending=null;$('help-approval').hidden=true;helpEditTarget=r;helpEditKey=null;helpEditMode=r.state==='DRAFT'?'uncertain':'published';helpLockFields(true);helpEditBack.hidden=r.state!=='DRAFT';helpEditBack.disabled=false;helpEditStatus.textContent=helpStateMessage(r)+(r.state==='DRAFT'?' Возврат к редактированию ещё не завершён. Повтори переход.':' Публикация/изменение уже зафиксированы. Локальные правки не отправлены.');await loadHelp()}
+async function helpShowConflict(r){helpReadInterrupted=false;helpPending=null;$('help-approval').hidden=true;helpEditTarget=r;helpEditKey=null;helpEditMode=r.state==='DRAFT'?'uncertain':'published';helpLockFields(true);helpEditBack.hidden=r.state!=='DRAFT';helpEditBack.disabled=false;helpEditStatus.textContent=helpStateMessage(r)+(r.state==='DRAFT'?' Возврат к редактированию ещё не завершён. Повтори переход.':' Публикация/изменение уже зафиксированы. Локальные правки не отправлены.');await loadHelp()}
 async function helpReturnToEdit(){
  if(helpEditFlight)return helpEditFlight;
  if(helpEditMode==='editing')return true;
@@ -55,7 +55,7 @@ async function helpReturnToEdit(){
   const actual=await api('help/requests/'+target.id);
   if(!receipt.editing_allowed||receipt.state!=='DRAFT'||actual.state!=='DRAFT'||receipt.version!==actual.version||receipt.id!==actual.id){await helpShowConflict(actual);return false}
   helpEditTarget=actual;helpPending=null;$('help-approval').hidden=true;await loadHelp();
-  helpEditMode='editing';helpEditKey=null;helpLockFields(false);helpEditBack.hidden=true;
+  helpEditMode='editing';helpReadInterrupted=false;helpEditKey=null;helpLockFields(false);helpEditBack.hidden=true;
   helpEditStatus.textContent='Возврат подтверждён сервером. Прежнее разрешение на публикацию недействительно. '+helpStateMessage(actual);return true;
  }catch(error){
   helpEditMode='uncertain';helpPending=null;$('help-approval').hidden=true;helpLockFields(true);helpEditBack.hidden=false;helpEditBack.disabled=false;
@@ -68,8 +68,27 @@ async function helpReturnToEdit(){
 helpEditBack.onclick=helpReturnToEdit;
 async function helpEnsureEditable(){if(helpEditMode==='preview'||helpEditMode==='waiting'||helpEditMode==='uncertain')return await helpReturnToEdit();if(helpEditMode==='published'){helpEditMode='free';helpEditTarget=null;helpEditKey=null;helpLockFields(false)}return true}
 $('help-text').addEventListener('input',()=>{helpEditorDirty=true});$('help-audience').addEventListener('input',()=>{helpEditorDirty=true});$('help-use-city').addEventListener('change',()=>{helpEditorDirty=true});
-async function helpAfterCommit(receipt,action){if(!helpEditTarget||helpEditTarget.id!==receipt.id)return;helpEditTarget=await api('help/requests/'+receipt.id);helpEditKey=null;helpEditorDirty=false;helpEditMode=helpEditTarget.state==='DRAFT'?'editing':'published';helpLockFields(helpEditMode==='published');helpEditBack.hidden=true;helpEditStatus.textContent=helpStateMessage(helpEditTarget)}
-setInterval(async()=>{if(helpWatchFlight||helpEditFlight||helpCommitBusy||(helpEditMode==='uncertain'&&helpEditKey)||!helpEditTarget||!state.csrf)return;helpWatchFlight=true;const observed={id:helpEditTarget.id,version:helpEditTarget.version};try{const actual=await api('help/requests/'+observed.id);if(!helpEditTarget||helpEditTarget.id!==observed.id||helpEditTarget.version!==observed.version)return;if(actual.version!==observed.version||actual.state!==helpEditTarget.state)await helpShowConflict(actual)}catch{helpLockFields(true);helpEditStatus.textContent='Актуальное состояние не подтверждено сервером; редактирование заблокировано.'}finally{helpWatchFlight=false}},500);
+async function helpAfterCommit(receipt,action){if(!helpEditTarget||helpEditTarget.id!==receipt.id)return;helpEditTarget=await api('help/requests/'+receipt.id);helpReadInterrupted=false;helpEditKey=null;helpEditorDirty=false;helpEditMode=helpEditTarget.state==='DRAFT'?'editing':'published';helpLockFields(helpEditMode==='published');helpEditBack.hidden=true;helpEditStatus.textContent=helpStateMessage(helpEditTarget)}
+setInterval(async()=>{
+ if(helpWatchFlight||helpEditFlight||helpCommitBusy||(helpEditMode==='uncertain'&&helpEditKey)||!helpEditTarget||!state.csrf)return;
+ helpWatchFlight=true;const observed={id:helpEditTarget.id,version:helpEditTarget.version};
+ const stillCurrent=()=>helpEditTarget&&helpEditTarget.id===observed.id&&helpEditTarget.version===observed.version&&!helpEditFlight&&!helpCommitBusy;
+ try{
+  const actual=await api('help/requests/'+observed.id);
+  if(!stillCurrent())return;
+  if(actual.version!==observed.version||actual.state!==helpEditTarget.state){await helpShowConflict(actual);return}
+  if(helpReadInterrupted){
+   helpReadInterrupted=false;
+   // A successful read restores availability only. It grants no consent,
+   // changes no version, and never overwrites the local draft fields.
+   const editing=helpEditMode==='editing'&&actual.state==='DRAFT'&&actual.owner===true;
+   helpLockFields(!editing);
+   helpEditStatus.textContent='Связь восстановлена. '+helpStateMessage(actual)+(editing?' Редактирование продолжено; введённые правки сохранены на экране.':helpEditMode==='preview'?' Для изменения сначала подтверди возврат к редактированию.':helpEditMode==='uncertain'?' Возврат к редактированию ещё не завершён.':'');
+  }
+ }catch{
+  if(stillCurrent()){helpReadInterrupted=true;helpLockFields(true);helpEditStatus.textContent='Актуальное состояние не подтверждено сервером; редактирование заблокировано.'}
+ }finally{helpWatchFlight=false}
+},500);
 '''
 
 
@@ -85,7 +104,7 @@ def page(html):
         ("await api('help/drafts','POST',{...payload,key:helpDraftKey});await loadHelp()","const saved=await api('help/drafts','POST',{...payload,key:helpDraftKey});helpEditTarget=await api('help/requests/'+saved.id);helpEditorDirty=false;helpEditMode=helpEditTarget.state==='DRAFT'?'editing':'published';helpLockFields(helpEditMode==='published');await loadHelp()"),
         ("if(helpDraftBusy)return;helpDraftBusy=true;","if(helpDraftBusy||helpEditFlight)return;if(helpEditTarget){if(helpEditMode==='editing'&&helpEditorDirty){note('Примени изменения существующей просьбы через «Изменить текст и аудиторию»');return}await loadHelp();return}helpDraftBusy=true;"),
         ("helpPending=null;$('help-approval').hidden=true;await loadHelp()}catch(e){note('Не удалось подтвердить действие: '+e.message)}", "helpPending=null;$('help-approval').hidden=true;await helpAfterCommit(receipt,pending.action);await loadHelp()}catch(e){note('Не удалось подтвердить действие: '+e.message);if(e.status===409&&helpEditTarget){try{await helpShowConflict(await helpActualState())}catch{}}}"),
-        ("function showAuth(){helpCityEpoch++;", "function showAuth(){helpEditTarget=null;helpEditKey=null;helpEditMode='free';helpEditorDirty=false;helpEditBack.hidden=true;helpEditStatus.textContent='';helpLockFields(false);helpCityEpoch++;")
+        ("function showAuth(){helpCityEpoch++;", "function showAuth(){helpReadInterrupted=false;helpEditTarget=null;helpEditKey=null;helpEditMode='free';helpEditorDirty=false;helpEditBack.hidden=true;helpEditStatus.textContent='';helpLockFields(false);helpCityEpoch++;")
     ]
     for before,after in replacements:
         if html.count(before)!=1:raise ValueError('Help edit UI contract changed; review adapter')
