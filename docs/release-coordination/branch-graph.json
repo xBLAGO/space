@@ -8,9 +8,9 @@
       "base_ref": "fix/staging-help-edit-consent",
       "base_sha": "006c655d2f5e25c5a254b756c00feb50e5b78bb3",
       "head_ref": "fix/staging-help-poll-recovery",
-      "head_sha": "3bc4a8c2a2e40a43f98344cc34d300107d20c527",
+      "head_sha": "293fec22b75d804a31b035b59559afee931bb797",
       "head_ancestor_of_53": false,
-      "head_ancestor_of_proposed_57": true,
+      "head_ancestor_of_proposed_57": false,
       "base_ancestor_of_head": true,
       "disposition": "PROPOSED_NEXT_RUNTIME_PATCH; VERIFIED_ISOLATED_ONLY"
     },
@@ -954,7 +954,7 @@
     },
     {
       "name": "fix/staging-help-poll-recovery",
-      "sha": "3bc4a8c2a2e40a43f98344cc34d300107d20c527",
+      "sha": "293fec22b75d804a31b035b59559afee931bb797",
       "ancestor_of_53": false
     },
     {
@@ -978,7 +978,7 @@
       "ancestor_of_53": false
     }
   ],
-  "observed_at_utc": "2026-12-11T14:08:44.204939+00:00",
+  "observed_at_utc": "2026-12-11T14:21:12.279226+00:00",
   "main_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
   "guard40_sha": "5ff156dd1c68195162d32e52c0df6f6778c7f96d",
   "guard40_ancestor_of_53": false,

@@ -57,7 +57,7 @@ Main: 3c218dc5757879c26b3aec520af3636b2d702715; существующий #53: 00
 | #53 | audit/staging-help-consent / 65aedbf1e7abc79d73ae3c05263419bbd9503f25 | fix/staging-help-edit-consent / 006c655d2f5e25c5a254b756c00feb50e5b78bb3 | True | True | INCLUDED_SOURCE_CHAIN |
 | #54 | fix/staging-help-edit-consent / 006c655d2f5e25c5a254b756c00feb50e5b78bb3 | prep/help53-private-space / c0b3f7db3548d29de069c91cf47136973c088c89 | False | True | DESTINATION_SPECIFIC_SYNTHETIC_LAB; NOT_CORE_CANDIDATE |
 | #56 | fix/staging-help-edit-consent / 006c655d2f5e25c5a254b756c00feb50e5b78bb3 | docs/help-interaction-contract01 / 974177ba71408447796382c6243d1c2e5258b0ac | False | True | DOCUMENTATION_PROPOSAL; NO_RUNTIME |
-| #57 | fix/staging-help-edit-consent / 006c655d2f5e25c5a254b756c00feb50e5b78bb3 | fix/staging-help-poll-recovery / 3bc4a8c2a2e40a43f98344cc34d300107d20c527 | False | True | PROPOSED_NEXT_RUNTIME_PATCH; VERIFIED_ISOLATED_ONLY |
+| #57 | fix/staging-help-edit-consent / 006c655d2f5e25c5a254b756c00feb50e5b78bb3 | fix/staging-help-poll-recovery / 293fec22b75d804a31b035b59559afee931bb797 | False | True | PROPOSED_NEXT_RUNTIME_PATCH; VERIFIED_ISOLATED_ONLY |
 
 ## Основные линии
 
