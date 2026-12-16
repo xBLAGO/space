@@ -28,6 +28,7 @@ def dump(value):return json.dumps(value,sort_keys=True,indent=2)+'\n'
 def manifest(schema,help_schema=None):
  paths=sorted((ROOT/'src').rglob('*.py'))+sorted((ROOT/'src/xblago/integrations/static').glob('*'))+sorted((ROOT/'tools').glob('*.py'))+sorted((ROOT/'tests').rglob('*.py'))+[ROOT/p for p in ('Dockerfile','pyproject.toml','requirements-integration.lock','.github/workflows/tests.yml','.github/workflows/huggingface-space.yml')]
  paths.append(ROOT/'.github/workflows/staging-build.yml')
+ paths.extend(ROOT/name for name in ('tools/closed_pilot_acceptance.html','.github/workflows/closed-help-pilot.yml') if (ROOT/name).exists())
  from xblago.core.help_schema import VERSION,CHECKSUM
  from xblago.core.context_schema import VERSION as CONTEXT_VERSION,CHECKSUM as CONTEXT_CHECKSUM
  from xblago.core.lifecycle_schema import VERSION as LIFECYCLE_VERSION,CHECKSUM as LIFECYCLE_CHECKSUM

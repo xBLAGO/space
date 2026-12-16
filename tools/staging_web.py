@@ -159,6 +159,9 @@ class Handler(web.BlagoWebHandler):
                  path=='/api/v1/biography/confirm' or staging_help.enabled() and path.startswith('/api/v1/help/'))
         if not allowed:return self._json({'error':'Outside staging chat scope'},404)
         return super()._api(method,path)
+    def render_page(self,page):
+        return page
+
     def do_GET(self):
         path=urlsplit(self.path).path
         if path in ('/healthz','/staging/version'):
@@ -174,6 +177,7 @@ class Handler(web.BlagoWebHandler):
             from tools import staging_help
             if staging_help.enabled():page=staging_help.page(page)
             if bio.enabled():page=page.replace('</body>',bio.UI+'</body>')
+            page=self.render_page(page)
             body=page.encode();self.send_response(200)
             self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Cache-Control','no-store')
             self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return

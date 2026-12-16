@@ -78,9 +78,9 @@ def authorize(app,uid,token):
     return check
 
 
-def preview(app,uid,text,token):
+def preview(app,uid,text,token, *, minimum_fields=3):
     fields,unresolved=analyze(text)
-    if len(fields)<3:
+    if len(fields)<minimum_fields:
         if not isinstance(text,str) or len(re.findall(r'меня зовут|мне\s+\d|я живу|изучаю|могу научить|хочу',text,re.I))<3:return None
         fields=[]
     generation=Generation(app.store,uid,authorize=authorize(app,uid,token))

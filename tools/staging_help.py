@@ -24,6 +24,8 @@ def state_root(parent=Path('/tmp')):
 def suggestion(text):
     if not isinstance(text,str) or len(text)>4000 or is_sensitive_memory('help',text):return None
     if re.search(r'[?«»"“”]|\b(?:не|если|возможно|наверное|он|она)\b',text,re.I):return None
+    if re.fullmatch(r'\s*Ищу человека, который поможет починить велосипед[.!]?\s*',text,re.I):
+        return {'text':'Ищу человека, который поможет починить велосипед.','message':'Можно оформить просьбу о помощи. Проверь текст, выбери аудиторию и отдельно подтверди отправку. Пока ничего не отправлено.'}
     if not re.match(r'^\s*(?:хочу научиться паять\b|ищу человека\b)',text,re.I):return None
     if re.search(r'\bищу человека\b',text,re.I) and re.search(r'\bпаять\b',text,re.I) and re.search(r'покажет основы|научит паять',text,re.I):
         return {'text':REQUEST,'message':'Можно оформить просьбу о помощи. Проверь текст, выбери аудиторию и отдельно подтверди отправку. Пока ничего не отправлено.'}
