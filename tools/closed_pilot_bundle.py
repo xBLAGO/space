@@ -22,7 +22,10 @@ def build(source,output):
         for item in tar:
             if item.isfile() and (item.name.startswith('src/') or item.name in TOOLS|{'Dockerfile','README.md','pyproject.toml','requirements-integration.lock'}):files[item.name]=tar.extractfile(item).read()
     if not TOOLS<=files.keys():raise ValueError('Incomplete candidate')
-    files['Dockerfile']+=('\nCOPY tools /app/tools\nCOPY PILOT_BUILD.json /app/PILOT_BUILD.json\nENV PYTHONPATH=/app:/app/src\n'
+    original_cmd=b'CMD [\"xblago-integration\"]\n'
+    if files['Dockerfile'].count(original_cmd)!=1:raise ValueError('Canonical Docker entrypoint changed')
+    files['Dockerfile']=files['Dockerfile'].replace(original_cmd,b'')
+    files['Dockerfile']+=('\nCOPY Dockerfile /app/Dockerfile\nCOPY tools /app/tools\nCOPY PILOT_BUILD.json /app/PILOT_BUILD.json\nENV PYTHONPATH=/app:/app/src\n'
         f'LABEL org.opencontainers.image.revision="{source}"\nUSER 1000\n'
         'CMD ["python","-m","tools.closed_pilot","--root","/tmp/blago-closed-pilot/state","--port","7860"]\n').encode()
     metadata={'format':'blago-closed-help-build-1','source_sha':source,'base_sha':BASE,'production':'NO-GO','files':{name:hashlib.sha256(data).hexdigest() for name,data in sorted(files.items())}}

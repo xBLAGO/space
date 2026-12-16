@@ -168,7 +168,7 @@
     "tools/build_sqlite.py": "eedd970c2a7724905ea2dec0821be819731be8edee36299aee94d36d8ae7d8b0",
     "tools/closed_pilot.py": "3ca74ade8b1d985ea4ce4cb2979bae3f15941c870936ec773b1461ed586f479c",
     "tools/closed_pilot_acceptance.html": "71ce5ad26ed08da2fda51be98153c70a5a95973aecf345c8492a1502fea8825e",
-    "tools/closed_pilot_bundle.py": "8057f69b7954a24ab7302fc488935127b6452d0cded7d8f0aa48966f11f01bd4",
+    "tools/closed_pilot_bundle.py": "cf4ca5ad5863a49af125e4ee321c35a5b29141b44ba9ff4cf50b8d8356418f94",
     "tools/closed_pilot_check.py": "7eecc5c8f1914494f5c72724f528b58ad134843732a6ebab6c34ee11d11e5e8a",
     "tools/closed_pilot_mac_driver.py": "9b5082e4a398604a4258de6551262e8c088cdf638927fa0f5fef14e0374c3566",
     "tools/context_fencing_check.py": "eb565725c56881ce6382fa0b6cab6211ba4d55fbe4bca91d66aeb42be1f30869",
