@@ -32,6 +32,21 @@ jobs:
           docker build --tag blago-closed-help:synthetic "$RUNNER_TEMP/context"
           docker run --rm --entrypoint python blago-closed-help:synthetic -m xblago.core.sqlite_safety --require-safe
           docker run --rm --entrypoint python blago-closed-help:synthetic -c 'from tools.closed_pilot import identity; print(identity())'
+      - name: Actual image synthetic startup and local HTTP
+        run: |
+          docker run --rm -e BLAGO_CLOSED_HELP_PILOT=synthetic-only --entrypoint python blago-closed-help:synthetic -c '
+          import json,tempfile,threading,urllib.request
+          from pathlib import Path
+          from tools.closed_pilot import make_server,SyntheticProvider
+          with tempfile.TemporaryDirectory() as root:
+              server=make_server(Path(root)/"new","http://127.0.0.1:7860","synthetic-image-invite-123456789",SyntheticProvider())
+              thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+              try:
+                  with urllib.request.urlopen("http://127.0.0.1:"+str(server.server_port)+"/staging/version") as response:
+                      value=json.load(response);assert value["provider"]=="scripted" and value["worktree_dirty"] is False
+                  print(json.dumps({"actual_image_startup":"PASS","source_sha":value["source_sha"],"external_delivery":False}))
+              finally:server.shutdown();server.server_close();thread.join()
+          '
       - name: Default OFF must refuse launch
         run: |
           if docker run --rm blago-closed-help:synthetic; then

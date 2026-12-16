@@ -75,7 +75,7 @@
   "mode": "synthetic-only",
   "schema_sha256": "a0673f4c3f531961139633f5ce634d111ddc6fcdd5d695775b92d16184b2cf17",
   "source_files_sha256": {
-    ".github/workflows/closed-help-pilot.yml": "9ca38f3501ad4efbfbbcdbaf9639a2f72df685cbe2f7113a62c91f6ea0a351e4",
+    ".github/workflows/closed-help-pilot.yml": "7493356d2f632d6303372dbde43434592470e1d5f494c6f36ba4a54e104e6216",
     ".github/workflows/huggingface-space.yml": "e4e3fd36d331045c93e5c1d4b462e99f41a994e2881f3600c4bd9e60876b1faa",
     ".github/workflows/staging-build.yml": "3f240c8b94ae2131ca7c322bc74b138589f05f6cb9f199fd601c456f3764a400",
     ".github/workflows/tests.yml": "f3f618d33ea3cdc8e69cd42977789be65b73c4a76e9f79db611dace28038c1f0",
