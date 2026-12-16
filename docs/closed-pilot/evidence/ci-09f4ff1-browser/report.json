@@ -1,0 +1,1685 @@
+{
+  "status": "PASS",
+  "source": {
+    "entry_url": "http://127.0.0.1:59289/app",
+    "operator_file": "/tmp/blago-closed-e2e-86x50i5p/synthetic-state-operator.json",
+    "source_sha": "09f4ff11a1db65ad409c3991bb87808d74d53d54",
+    "runtime_files_sha256": "f5e5d7b40ea53a4b6c09d17c409a111eb1bdac468c237f983e4b93b2eee77a68",
+    "worktree_dirty": false,
+    "instance_id": "d1b5babc1dce4191d40cd432",
+    "provider": "scripted",
+    "stage": "SYNTHETIC ONLY",
+    "storage": "LOCAL DIRECTORY; retain entire app/journal/witness; no automatic recovery",
+    "real_participants": "NO-GO",
+    "deployment": "NOT DEPLOYED"
+  },
+  "browser": "158.0.8127.88",
+  "checks": [
+    {
+      "check": "A_issues_existing_model_invitation_in_UI",
+      "status": "PASS",
+      "observed": {
+        "model": "existing shared invitation",
+        "token": "REDACTED"
+      }
+    },
+    {
+      "check": "three_distinct_profiles",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "check": "chat_http_200",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "reply": "Черновик биографии — ещё не сохранён:\nГород: Туле — исходный фрагмент: «Я живу в Туле»\nВыбери факты для памяти, исправь значения или пропусти их. Умение не публикуется как предложение помощи. Пропущенное останется только в истории этой беседы."
+      }
+    },
+    {
+      "check": "fact_waits_for_explicit_consent",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "check": "confirmed_city_saved",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "check": "chat_http_200",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "reply": "В памяти сохранён город: Туле. Источник — твоя реплика №1; точная исходная фраза: «Я живу в Туле»."
+      }
+    },
+    {
+      "check": "exact_source_phrase",
+      "status": "PASS",
+      "observed": "В памяти сохранён город: Туле. Источник — твоя реплика №1; точная исходная фраза: «Я живу в Туле»."
+    },
+    {
+      "check": "chat_http_200",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "reply": "SCRIPTED, NOT LIVE. Поставь велосипед устойчиво и проверь состояние цепи. Не касайся движущихся деталей; при повреждении обратись к мастеру."
+      }
+    },
+    {
+      "check": "advice_not_help_request",
+      "status": "PASS",
+      "observed": "SCRIPTED, NOT LIVE. Поставь велосипед устойчиво и проверь состояние цепи. Не касайся движущихся деталей; при повреждении обратись к мастеру."
+    },
+    {
+      "check": "chat_http_200",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "reply": "Предлагаю черновик: «Ищу человека, который поможет починить велосипед.». Ничего не отправлено."
+      }
+    },
+    {
+      "check": "request_is_suggestion_only",
+      "status": "PASS",
+      "observed": {
+        "text": "Ищу человека, который поможет починить велосипед.",
+        "message": "Можно оформить просьбу о помощи. Проверь текст, выбери аудиторию и отдельно подтверди отправку. Пока ничего не отправлено."
+      }
+    },
+    {
+      "check": "one_private_draft",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "check": "interrupted_edit_preserves_text_and_recipient",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "check": "separate_stale_confirmation_probe_409",
+      "status": "PASS",
+      "observed": {
+        "status": 409
+      }
+    },
+    {
+      "check": "complete_new_preview",
+      "status": "PASS",
+      "observed": {
+        "text": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно.",
+        "audience_matches_B": true
+      }
+    },
+    {
+      "check": "preview_recipient_API_exact",
+      "status": "PASS",
+      "observed": {
+        "preview": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно.",
+        "recipient_text": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно."
+      }
+    },
+    {
+      "check": "C_feed_and_by_ID_denied",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "check": "separate_publish_replay_same_receipt",
+      "status": "PASS",
+      "observed": {
+        "status": 200
+      }
+    },
+    {
+      "check": "mutual_confirmation_single_result",
+      "status": "PASS",
+      "observed": {
+        "id": "a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+        "text": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно.",
+        "state": "COMPLETED",
+        "version": 8,
+        "owner": true,
+        "offers": [
+          {
+            "id": "84acdd8f-e93c-4a38-98c0-a043d1178551",
+            "status": "ACCEPTED",
+            "note": "Могу добровольно помочь с этой потребностью.",
+            "mine": false,
+            "participant": "6d5c1ba5872896d3850dee095c61351a89f64d127cad70598f5f0acbcced01a4"
+          }
+        ],
+        "owner_confirmed": true,
+        "helper_confirmed": true,
+        "audience": [
+          "6d5c1ba5872896d3850dee095c61351a89f64d127cad70598f5f0acbcced01a4"
+        ],
+        "events": [
+          {
+            "version": 1,
+            "action": "draft",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 2,
+            "action": "begin_edit",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 3,
+            "action": "revise",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 4,
+            "action": "publish",
+            "role": "owner",
+            "state": "PUBLISHED"
+          },
+          {
+            "version": 5,
+            "action": "offer",
+            "role": "helper",
+            "state": "OFFERED"
+          },
+          {
+            "version": 6,
+            "action": "accept",
+            "role": "owner",
+            "state": "ACCEPTED"
+          },
+          {
+            "version": 7,
+            "action": "confirm",
+            "role": "owner",
+            "state": "AWAITING_CONFIRMATION"
+          },
+          {
+            "version": 8,
+            "action": "confirm",
+            "role": "helper",
+            "state": "COMPLETED"
+          }
+        ]
+      }
+    },
+    {
+      "check": "chat_http_200",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "reply": "SCRIPTED, NOT LIVE. В доступной памяти нет сведений о твоём городе."
+      }
+    },
+    {
+      "check": "do_not_remember",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "check": "chat_http_200",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "reply": "Сейчас в доступной памяти нет сведений о твоём городе."
+      }
+    },
+    {
+      "check": "B_cannot_read_A_fact",
+      "status": "PASS",
+      "observed": "Сейчас в доступной памяти нет сведений о твоём городе."
+    },
+    {
+      "check": "logout_me_401",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "check": "real_process_restart_same_lineage",
+      "status": "PASS",
+      "observed": {
+        "same_instance_id": true
+      }
+    },
+    {
+      "check": "restart_preserves_completed_and_visibility",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "check": "chat_http_200",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "reply": "В памяти сохранён город: Туле. Источник — твоя реплика №1; точная исходная фраза: «Я живу в Туле»."
+      }
+    },
+    {
+      "check": "restart_preserves_memory_and_source",
+      "status": "PASS",
+      "observed": "В памяти сохранён город: Туле. Источник — твоя реплика №1; точная исходная фраза: «Я живу в Туле»."
+    },
+    {
+      "check": "B_profile_empty",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "check": "C_still_denied_after_restart",
+      "status": "PASS",
+      "observed": true
+    }
+  ],
+  "steps": [
+    {
+      "step": "initial-preview",
+      "role": "A",
+      "visible_help": "Ищу человека, который поможет починить велосипед. Город: Туле.\n\nСтатус: DRAFT · Версия 1\n\nПроверить публикациюИзменить текст и аудиториюОтозвать обращение\nИстория обращения",
+      "server": {
+        "id": "a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+        "text": "Ищу человека, который поможет починить велосипед.\nГород: Туле.",
+        "state": "DRAFT",
+        "version": 1,
+        "owner": true,
+        "offers": [],
+        "owner_confirmed": false,
+        "helper_confirmed": false,
+        "audience": [
+          "6d5c1ba5872896d3850dee095c61351a89f64d127cad70598f5f0acbcced01a4"
+        ],
+        "events": [
+          {
+            "version": 1,
+            "action": "draft",
+            "role": "owner",
+            "state": "DRAFT"
+          }
+        ]
+      }
+    },
+    {
+      "step": "final-preview",
+      "role": "A",
+      "visible_help": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно.\n\nСтатус: DRAFT · Версия 3\n\nПроверить публикациюИзменить текст и аудиториюОтозвать обращение\nИстория обращения",
+      "server": null
+    },
+    {
+      "step": "received",
+      "role": "B",
+      "visible_help": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно.\n\nСтатус: PUBLISHED · Версия 4\n\nПредложить помощь\nИстория обращения",
+      "server": {
+        "id": "a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+        "text": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно.",
+        "state": "PUBLISHED",
+        "version": 4,
+        "owner": false,
+        "offers": [],
+        "owner_confirmed": false,
+        "helper_confirmed": false,
+        "audience": [],
+        "events": [
+          {
+            "version": 1,
+            "action": "draft",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 2,
+            "action": "begin_edit",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 3,
+            "action": "revise",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 4,
+            "action": "publish",
+            "role": "owner",
+            "state": "PUBLISHED"
+          }
+        ]
+      }
+    },
+    {
+      "step": "outside",
+      "role": "C",
+      "visible_help": "",
+      "server": {
+        "GET": 404,
+        "feed": []
+      }
+    },
+    {
+      "step": "completed",
+      "role": "A",
+      "visible_help": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно.\n\nСтатус: COMPLETED · Версия 8\n\nОтозвать обращение\n\nМогу добровольно помочь с этой потребностью. · ACCEPTED · 6d5c1ba5\n\nСообщить о споре\nИстория обращения",
+      "server": {
+        "id": "a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+        "text": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно.",
+        "state": "COMPLETED",
+        "version": 8,
+        "owner": true,
+        "offers": [
+          {
+            "id": "84acdd8f-e93c-4a38-98c0-a043d1178551",
+            "status": "ACCEPTED",
+            "note": "Могу добровольно помочь с этой потребностью.",
+            "mine": false,
+            "participant": "6d5c1ba5872896d3850dee095c61351a89f64d127cad70598f5f0acbcced01a4"
+          }
+        ],
+        "owner_confirmed": true,
+        "helper_confirmed": true,
+        "audience": [
+          "6d5c1ba5872896d3850dee095c61351a89f64d127cad70598f5f0acbcced01a4"
+        ],
+        "events": [
+          {
+            "version": 1,
+            "action": "draft",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 2,
+            "action": "begin_edit",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 3,
+            "action": "revise",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 4,
+            "action": "publish",
+            "role": "owner",
+            "state": "PUBLISHED"
+          },
+          {
+            "version": 5,
+            "action": "offer",
+            "role": "helper",
+            "state": "OFFERED"
+          },
+          {
+            "version": 6,
+            "action": "accept",
+            "role": "owner",
+            "state": "ACCEPTED"
+          },
+          {
+            "version": 7,
+            "action": "confirm",
+            "role": "owner",
+            "state": "AWAITING_CONFIRMATION"
+          },
+          {
+            "version": 8,
+            "action": "confirm",
+            "role": "helper",
+            "state": "COMPLETED"
+          }
+        ]
+      }
+    },
+    {
+      "step": "completed",
+      "role": "B",
+      "visible_help": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно.\n\nСтатус: COMPLETED · Версия 8\n\nМогу добровольно помочь с этой потребностью. · ACCEPTED\n\nСообщить о споре\nИстория обращения",
+      "server": {
+        "id": "a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+        "text": "Ищу соседа, который покажет, как поправить цепь детского велосипеда. Время согласуем отдельно.",
+        "state": "COMPLETED",
+        "version": 8,
+        "owner": false,
+        "offers": [
+          {
+            "id": "84acdd8f-e93c-4a38-98c0-a043d1178551",
+            "status": "ACCEPTED",
+            "note": "Могу добровольно помочь с этой потребностью.",
+            "mine": true,
+            "participant": ""
+          }
+        ],
+        "owner_confirmed": true,
+        "helper_confirmed": true,
+        "audience": [],
+        "events": [
+          {
+            "version": 1,
+            "action": "draft",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 2,
+            "action": "begin_edit",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 3,
+            "action": "revise",
+            "role": "owner",
+            "state": "DRAFT"
+          },
+          {
+            "version": 4,
+            "action": "publish",
+            "role": "owner",
+            "state": "PUBLISHED"
+          },
+          {
+            "version": 5,
+            "action": "offer",
+            "role": "helper",
+            "state": "OFFERED"
+          },
+          {
+            "version": 6,
+            "action": "accept",
+            "role": "owner",
+            "state": "ACCEPTED"
+          },
+          {
+            "version": 7,
+            "action": "confirm",
+            "role": "owner",
+            "state": "AWAITING_CONFIRMATION"
+          },
+          {
+            "version": 8,
+            "action": "confirm",
+            "role": "helper",
+            "state": "COMPLETED"
+          }
+        ]
+      }
+    }
+  ],
+  "network_metadata": [
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/register",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/pilot/invitation",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/register",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/register",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/biography/confirm",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/memory",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/drafts",
+      "method": "POST",
+      "status": 201,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/begin-edit",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 503,
+      "content_type": "application/json"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/prepare",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/commit",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests/a4d17aa3-ee20-52df-b7fd-3509ff20a20e",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/memory",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/logout",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/memory",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/logout",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/memory",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/logout",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/auth/capabilities",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/requests",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "C",
+      "path": "/api/v1/help/code",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/memory",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "A",
+      "path": "/api/v1/chat/messages",
+      "method": "POST",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/memory",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "role": "B",
+      "path": "/api/v1/me",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8"
+    }
+  ],
+  "live_model": {
+    "status": "NOT EXECUTED",
+    "blocker": "Dedicated BLAGO_TEST_HF_TOKEN and synthetic approval absent; scripted responses are not model evidence"
+  },
+  "physical_Android_iPhone": "NOT EXECUTED",
+  "HF_iframe": "NOT EXECUTED",
+  "positive_mutations": "browser buttons only; operator A seed invitation read from NEW local state; A hands same code to B/C through UI",
+  "separate_HTTP_probes": "read-only visibility; stale 409; idempotent committed publish replay"
+}

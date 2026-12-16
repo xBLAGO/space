@@ -1,0 +1,22 @@
+[
+  {
+    "run": 49888803762,
+    "selected": [
+      "tests\tBlock unverified pilot SQLite\t2026-12-16T19:48:30.9552445Z   \"wal_reset_fix_verified\": true,",
+      "tests\tRun tests\t2026-12-16T19:50:15.1213748Z Ran 597 tests in 103.256s",
+      "docker\tBuild Docker image\t2026-12-16T19:48:44.1826775Z #16 0.190   \"wal_reset_fix_verified\": true,",
+      "docker\tVerify actual Docker Python SQLite\t2026-12-16T19:48:50.7762183Z   \"wal_reset_fix_verified\": true,"
+    ]
+  },
+  {
+    "run": 49888803672,
+    "selected": [
+      "browser-and-image\tPreserve both races and interrupted background-read proof\t2026-12-16T19:49:21.0715210Z {\"source_sha\": \"09f4ff11a1db65ad409c3991bb87808d74d53d54\", \"baseline\": \"006c655d2f5e25c5a254b756c00feb50e5b78bb3\", \"baseline_product_unchanged\": false, \"python\": \"3.12.16\", \"cases\": {\"same_version\": \"PASS\", \"new_draft\": \"PASS\", \"published\": \"PASS\"}, \"status\": \"PASS\"}",
+      "browser-and-image\tPinned Docker candidate (no publication)\t2026-12-16T19:49:29.2706381Z   \"source_sha\": \"09f4ff11a1db65ad409c3991bb87808d74d53d54\",",
+      "browser-and-image\tPinned Docker candidate (no publication)\t2026-12-16T19:50:15.9104701Z #16 0.192   \"wal_reset_fix_verified\": true,",
+      "browser-and-image\tPinned Docker candidate (no publication)\t2026-12-16T19:50:22.2609720Z   \"wal_reset_fix_verified\": true,",
+      "browser-and-image\tActual image synthetic startup and local HTTP\t2026-12-16T19:50:22.9128697Z ^[[36;1m        print(json.dumps({\"actual_image_startup\":\"PASS\",\"source_sha\":value[\"source_sha\"],\"external_delivery\":False}))^[[0m",
+      "browser-and-image\tActual image synthetic startup and local HTTP\t2026-12-16T19:50:23.6824190Z {\"actual_image_startup\": \"PASS\", \"source_sha\": \"09f4ff11a1db65ad409c3991bb87808d74d53d54\", \"external_delivery\": false}"
+    ]
+  }
+]

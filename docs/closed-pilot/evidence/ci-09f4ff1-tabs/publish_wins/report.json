@@ -1,0 +1,59 @@
+{
+  "case": "publish_wins",
+  "checks": [
+    {
+      "check": "inflight_fields_locked",
+      "status": "PASS",
+      "actual": "Возврат к редактированию ещё не завершён: ждём подтверждения сервера."
+    },
+    {
+      "check": "publish_wins_edit409",
+      "status": "PASS",
+      "actual": {
+        "edit_status": 409,
+        "state": {
+          "id": "e2986e42-2f3a-54d0-aa55-9df7b5dd4a09",
+          "text": "Ищу человека, который покажет основы пайки",
+          "state": "PUBLISHED",
+          "version": 2,
+          "owner": true,
+          "offers": [],
+          "owner_confirmed": false,
+          "helper_confirmed": false,
+          "audience": [
+            "3ad08f1a3ca85b52d5a5b1f0a1493e7159d4744c746dab7615977cf782772c4c"
+          ],
+          "events": [
+            {
+              "version": 1,
+              "action": "draft",
+              "role": "owner",
+              "state": "DRAFT"
+            },
+            {
+              "version": 2,
+              "action": "publish",
+              "role": "owner",
+              "state": "PUBLISHED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "check": "both_tabs_actual_and_locked",
+      "status": "PASS",
+      "actual": {
+        "tab1": "Фактическое состояние: PUBLISHED · версия 2. Публикация/изменение уже зафиксированы. Локальные правки не отправлены.",
+        "tab2": "Фактическое состояние: PUBLISHED · версия 2."
+      }
+    },
+    {
+      "check": "only_one_request",
+      "status": "PASS",
+      "actual": "one published request"
+    }
+  ],
+  "status": "PASS",
+  "mode": "controlled synthetic localhost; not HF/live model"
+}

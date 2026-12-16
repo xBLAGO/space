@@ -1,0 +1,96 @@
+{
+  "format": "blago-closed-help-pilot-1",
+  "runtime_source_sha": "09f4ff11a1db65ad409c3991bb87808d74d53d54",
+  "base_sha": "293fec22b75d804a31b035b59559afee931bb797",
+  "local_entry": "http://192.168.0.193:8766/pilot/acceptance",
+  "provider": "SCRIPTED NOT LIVE",
+  "verdict": {
+    "isolated_synthetic": "GO",
+    "real_acquaintance": "NO-GO",
+    "main_merge": "NO-GO",
+    "production_deployment": "NO-GO"
+  },
+  "checks": {
+    "complete_UI_cycle": {
+      "status": "PASS",
+      "checks": 30,
+      "evidence": "evidence/ci-09f4ff1-browser/report.json",
+      "scope": "three independent mobile Chrome contexts, not physical phones"
+    },
+    "full_regression": {
+      "status": "PASS",
+      "tests": 597,
+      "seconds": 103.256,
+      "ci": "https://github.com/xBLAGO/space/actions/runs/49888803762"
+    },
+    "local_previous_full_regression": {
+      "status": "PASS",
+      "tests": 596,
+      "source_sha": "4c47e3eccbf4fecbc3d40db510232ec5777aef02",
+      "evidence": "evidence/local-full-596.log",
+      "scope": "before final redaction regression; exact latest full proof is CI"
+    },
+    "targeted_privacy": {
+      "status": "PASS",
+      "tests": 11,
+      "evidence": "evidence/targeted-privacy-11.log"
+    },
+    "polling_three_cases": {
+      "status": "PASS",
+      "evidence": "evidence/ci-09f4ff1-polling/manifest.json"
+    },
+    "both_tab_outcomes": {
+      "status": "PASS",
+      "evidence": "evidence/ci-09f4ff1-tabs/report.json"
+    },
+    "Docker_build_SQLite_manifest": {
+      "status": "PASS",
+      "ci": "https://github.com/xBLAGO/space/actions/runs/49888803672"
+    },
+    "Docker_actual_startup_and_HTTP": {
+      "status": "PASS",
+      "evidence": "evidence/ci-09f4ff1-proof.json"
+    },
+    "default_OFF": {
+      "status": "PASS",
+      "ci": "https://github.com/xBLAGO/space/actions/runs/49888803672"
+    },
+    "G09_retention_recovery_migrations": {
+      "status": "PASS",
+      "ci": "https://github.com/xBLAGO/space/actions/runs/49888803762",
+      "scope": "existing synthetic suite; no global release gate promotion"
+    },
+    "legacy_sources_and_checksums": {
+      "status": "PASS",
+      "scope": "src/, dependencies and base Dockerfile byte identical to #57; no new migrations"
+    },
+    "manual_link_and_seeded_A_after_restart": {
+      "status": "PASS",
+      "evidence": "evidence/manual-09f4ff1/report.json"
+    },
+    "live_Qwen": {
+      "status": "BLOCKED",
+      "reason": "No BLAGO_TEST_HF_TOKEN with explicit synthetic approval available; no production credential inspected"
+    },
+    "physical_Android_iPhone": {
+      "status": "NOT EXECUTED",
+      "reason": "Roman must perform physical-device acceptance"
+    },
+    "new_candidate_HF_iframe": {
+      "status": "NOT EXECUTED",
+      "reason": "Not deployed; existing Space unchanged"
+    },
+    "production_durability": {
+      "status": "UNKNOWN",
+      "reason": "Process restart on local disk tested, not loss of disk or approved persistent hosting"
+    },
+    "release40_controls": {
+      "status": "BLOCKED",
+      "source_pr58": "45ba58ab4a626b2954e44f7f01e98b497da8f176",
+      "reason": "Owner confirmations and independent review remain prerequisites; no settings changed"
+    }
+  },
+  "initial_negative_results_preserved": true,
+  "existing_HF_space_changed": false,
+  "real_participants_invited": false
+}

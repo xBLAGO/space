@@ -62,3 +62,16 @@ Docker по умолчанию отказывает без flag; SPACE_ID все
 Ctrl+C останавливает только новый сервер. Повторять тот же запуск на той же папке для process restart; старый Space не трогать. Старт сверяет lineage, origin и schema controls. Не удалять SQLite/WAL/journal/witness, не вызывать повторную инициализацию поверх существующего состояния.
 
 Для возврата к прежнему кандидату остановить эксперимент и сохранить весь его каталог отдельно. Не направлять старую версию на новую БД. Для чистого повторения использовать новую папку. Ни один rollback к старому backup не означает возврат удалённых фактов/отозванных grants. Backup/restore — существующие privacy runbooks; без независимых journal/witness доказательств — fail-closed. Полная потеря диска/всех копий не покрыта process restart.
+
+## Уже подготовленный стенд для Романа
+
+Сейчас запущен source `09f4ff11a1db65ad409c3991bb87808d74d53d54`. Одна ссылка: http://192.168.0.193:8766/pilot/acceptance. А уже существует; имя и пароль находятся только в локальном `operator-private.json` в указанной ниже manual-папке. Б создаёт отдельный вымышленный аккаунт по приглашению А.
+
+Команда восстановления **после остановки** этого сервера (не запускать второй экземпляр на занятом порту):
+
+```sh
+cd '/Users/roman/Documents/xBLAGObot/.local-artifacts/closed-help-pilot-09f4ff1/context'
+BLAGO_CLOSED_HELP_PILOT=synthetic-only PYTHONPATH=/tmp/blago-closed-pilot-cpython-driver:.:src /tmp/blago-closed-pilot-venv/bin/python -u -m tools.closed_pilot --root '/Users/roman/Documents/xBLAGObot/.local-artifacts/closed-help-pilot-56f5bad/manual/state' --port 8766 --bind 0.0.0.0 --allow-lan --origin http://192.168.0.193:8766
+```
+
+Папка56f5bad хранит созданную ранее новую тестовую lineage и А; это не прежний HF Space и не имя текущего runtime. Контекст09f4ff1 содержит проверенный код и PILOT_BUILD.json. При смене Wi-Fi проверить IP (`ipconfig getifaddr en0`) и использовать одинаковый новый origin для всех телефонов.

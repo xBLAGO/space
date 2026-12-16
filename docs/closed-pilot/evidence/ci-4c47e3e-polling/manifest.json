@@ -1,0 +1,12 @@
+{
+  "source_sha": "4c47e3eccbf4fecbc3d40db510232ec5777aef02",
+  "baseline": "006c655d2f5e25c5a254b756c00feb50e5b78bb3",
+  "baseline_product_unchanged": false,
+  "python": "3.12.16",
+  "cases": {
+    "same_version": "PASS",
+    "new_draft": "PASS",
+    "published": "PASS"
+  },
+  "status": "PASS"
+}
