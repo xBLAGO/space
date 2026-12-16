@@ -17,6 +17,7 @@ from tools import staging_help as bridge
 from xblago.core.config import LlmConfig
 from xblago.core.context_fencing import Generation
 from xblago.core.messages import ConversationTurn,UserMessage
+from xblago.agents.personal_assistant import _safe_history_text
 from xblago.integrations.web import ApiError
 
 FLAG='BLAGO_CLOSED_HELP_PILOT'
@@ -65,7 +66,7 @@ class PilotApp(staging.web.WebApp):
                 # The UI consent route is the only additive write in this launcher.
                 g.memory.operations=[op for op in g.memory.operations if op not in additions]
                 reply='Из этого сообщения ничего не записано в долговременную память: запись ещё не подтверждена. Сформулируй отдельный факт о себе, чтобы выбрать его для сохранения.'
-                g.record((ConversationTurn('user',text),ConversationTurn('assistant',reply)))
+                g.record((ConversationTurn('user',_safe_history_text(text)),ConversationTurn('assistant',reply)))
             g.commit();return reply
         except BaseException:g.reject();raise
 

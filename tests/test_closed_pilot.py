@@ -42,6 +42,19 @@ class PilotMemoryTests(unittest.TestCase):
         with self.enabled():reply=app.chat(self.uid,'Я живу в Туле',self.token)
         self.assertEqual(self.app.store.all_memory(self.uid),{})
         self.assertIn('не подтверждена',reply)
+    def test_rejected_auto_memory_history_keeps_existing_secret_redaction(self):
+        from xblago.core.messages import AgentResponse
+        app=pilot.PilotApp(self.app.store);app.provider=pilot.SyntheticProvider()
+        class ForcedExtractor:
+            def __init__(agent,g):agent.g=g
+            def respond(agent,message):
+                agent.g.memory.set('city','Туле')
+                return AgentResponse('Неподтверждённое сохранение')
+        with self.enabled(),patch.object(pilot.Generation,'agent',lambda g,provider:ForcedExtractor(g)):
+            app.chat(self.uid,'Мой пароль: synthetic-secret-control-123',self.token)
+        self.assertNotIn('synthetic-secret-control-123',str(app.history(self.uid)))
+        self.assertEqual(app.store.all_memory(self.uid),{})
+
     def test_invitation_requires_session_and_reuses_current_model(self):
         with self.enabled():
             with self.assertRaises(ApiError):pilot.invitation(self.app,'invalid-token')
