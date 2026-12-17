@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "runtime_source_sha": "e0b79112be51247d324e5e7b2e3c646b1b03308e",
+  "url": "http://192.168.0.193:8766/app",
+  "existing_A_login": "PASS",
+  "HTTP_crypto": {
+    "secure": false,
+    "uuid": "undefined",
+    "random": "function"
+  },
+  "save_private_draft_button_enabled": true,
+  "user_drafts_or_memory_modified": false,
+  "physical_phone": "NOT EXECUTED"
+}

@@ -1,0 +1,27 @@
+test_existing_domain_private_draft_duplicate_publish_and_full_cycle (tests.test_staging_help.HelpBridgeStateTests.test_existing_domain_private_draft_duplicate_publish_and_full_cycle) ... ok
+test_proposal_has_no_help_side_effect_and_no_city (tests.test_staging_help.HelpBridgeStateTests.test_proposal_has_no_help_side_effect_and_no_city) ... ok
+test_flag_off_and_existing_ui_contract (tests.test_staging_help.HelpIntentTests.test_flag_off_and_existing_ui_contract) ... ok
+test_mode_change_cannot_silently_restore_old_identity_memory (tests.test_staging_help.HelpIntentTests.test_mode_change_cannot_silently_restore_old_identity_memory) ... ok
+test_request_vs_advice (tests.test_staging_help.HelpIntentTests.test_request_vs_advice) ... ok
+test_audience_only_boundary (tests.test_staging_help_edit.EditConsentTests.test_audience_only_boundary) ... ok
+test_concurrent_independent_stores_one_serialized_outcome (tests.test_staging_help_edit.EditConsentTests.test_concurrent_independent_stores_one_serialized_outcome) ... ok
+test_failed_atomic_transition_does_not_grant_edit (tests.test_staging_help_edit.EditConsentTests.test_failed_atomic_transition_does_not_grant_edit) ... ok
+test_idempotent_ack_and_late_retry_cannot_unlock_new_preview (tests.test_staging_help_edit.EditConsentTests.test_idempotent_ack_and_late_retry_cannot_unlock_new_preview) ... ok
+test_publish_first_prevents_edit_grant (tests.test_staging_help_edit.EditConsentTests.test_publish_first_prevents_edit_grant) ... ok
+test_text_boundary (tests.test_staging_help_edit.EditConsentTests.test_text_boundary) ... ok
+test_bicycle_intent_and_no_implicit_publication (tests.test_closed_pilot.PilotBoundaryTests.test_bicycle_intent_and_no_implicit_publication) ... ok
+test_flag_off_and_HF_refused (tests.test_closed_pilot.PilotBoundaryTests.test_flag_off_and_HF_refused) ... ok
+test_page_reuses_canonical_consent_and_no_URL_token (tests.test_closed_pilot.PilotBoundaryTests.test_page_reuses_canonical_consent_and_no_URL_token) ... ok
+test_Help_freshness_is_preserved_and_real_login_restores_access (tests.test_closed_pilot.PilotMemoryTests.test_Help_freshness_is_preserved_and_real_login_restores_access) ... ok
+test_do_not_remember_never_creates_consent_draft (tests.test_closed_pilot.PilotMemoryTests.test_do_not_remember_never_creates_consent_draft) ... ok
+test_fenced_chat_rejects_answer_after_parallel_deletion (tests.test_closed_pilot.PilotMemoryTests.test_fenced_chat_rejects_answer_after_parallel_deletion) ... ok
+test_invitation_HTTP_origin_CSRF_session_and_role_spoofing (tests.test_closed_pilot.PilotMemoryTests.test_invitation_HTTP_origin_CSRF_session_and_role_spoofing) ... ok
+test_invitation_requires_session_and_reuses_current_model (tests.test_closed_pilot.PilotMemoryTests.test_invitation_requires_session_and_reuses_current_model) ... ok
+test_rejected_auto_memory_history_keeps_existing_secret_redaction (tests.test_closed_pilot.PilotMemoryTests.test_rejected_auto_memory_history_keeps_existing_secret_redaction) ... ok
+test_single_fact_waits_for_explicit_consent (tests.test_closed_pilot.PilotMemoryTests.test_single_fact_waits_for_explicit_consent) ... ok
+test_unconfirmed_auto_extraction_is_not_persisted (tests.test_closed_pilot.PilotMemoryTests.test_unconfirmed_auto_extraction_is_not_persisted) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 30.109s
+
+OK
