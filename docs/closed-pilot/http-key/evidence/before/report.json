@@ -1,0 +1,173 @@
+{
+  "status": "REPRODUCED",
+  "source_sha": "50067e49ea77ca2de9a8c4a0e94e5a5032ec19bb",
+  "checks": [
+    {
+      "check": "actual_non_secure_HTTP_without_randomUUID",
+      "status": "PASS",
+      "actual": {
+        "secure": false,
+        "uuid": "undefined",
+        "random": "function"
+      }
+    },
+    {
+      "check": "baseline_second_attempt_sends_invalid_key",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "key_type": "None"
+      }
+    },
+    {
+      "check": "baseline_no_draft_created",
+      "status": "PASS",
+      "actual": true
+    }
+  ],
+  "network_metadata": [
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/drafts",
+      "status": 400,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    }
+  ],
+  "baseline": true,
+  "scope": "isolated synthetic Chrome, genuine non-secure HTTP origin; not physical phone",
+  "tokens_cookies_passwords_in_report": false
+}

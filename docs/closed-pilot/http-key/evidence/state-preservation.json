@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "tables_compared": 58,
+  "accounts_before": 3,
+  "accounts_after": 3,
+  "different_tables": [],
+  "scope": "Same local synthetic SQLite, canonical row hashes before/after restart; no row values disclosed",
+  "runtime_source_sha": "e0b79112be51247d324e5e7b2e3c646b1b03308e"
+}

@@ -1,0 +1,66 @@
+name: Closed Help candidate (synthetic only)
+on:
+  push:
+    branches: [integration/closed-help-pilot]
+permissions:
+  contents: read
+jobs:
+  browser-and-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r requirements-integration.lock playwright==1.66.0
+          python tools/build_sqlite.py --prefix "$RUNNER_TEMP/sqlite"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/sqlite" >> "$GITHUB_ENV"
+          echo "LD_PRELOAD=$RUNNER_TEMP/sqlite/libsqlite3.so.0" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=.:src" >> "$GITHUB_ENV"
+      - name: Three mobile browser contexts and real local process restart
+        run: python -m tools.closed_pilot_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/closed-pilot-browser"
+      - name: Real insecure HTTP keys, lost responses and double clicks
+        run: python -m tools.staging_help_key_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/http-key"
+      - name: Preserve both races and interrupted background-read proof
+        run: |
+          python -m tools.staging_help_polling_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/poll-recovery"
+          python -m tools.staging_help_edit_tabs --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/edit-tabs"
+      - name: Pinned Docker candidate (no publication)
+        run: |
+          python -m tools.closed_pilot_bundle --source "$GITHUB_SHA" --output "$RUNNER_TEMP/context"
+          docker build --tag blago-closed-help:synthetic "$RUNNER_TEMP/context"
+          docker run --rm --entrypoint python blago-closed-help:synthetic -m xblago.core.sqlite_safety --require-safe
+          docker run --rm --entrypoint python blago-closed-help:synthetic -c 'from tools.closed_pilot import identity; print(identity())'
+      - name: Actual image synthetic startup and local HTTP
+        run: |
+          docker run --rm -e BLAGO_CLOSED_HELP_PILOT=synthetic-only --entrypoint python blago-closed-help:synthetic -c '
+          import json,tempfile,threading,urllib.request
+          from pathlib import Path
+          from tools.closed_pilot import make_server,SyntheticProvider
+          with tempfile.TemporaryDirectory() as root:
+              server=make_server(Path(root)/"new","http://127.0.0.1:7860","synthetic-image-invite-123456789",SyntheticProvider())
+              thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+              try:
+                  with urllib.request.urlopen("http://127.0.0.1:"+str(server.server_port)+"/staging/version") as response:
+                      value=json.load(response);assert value["provider"]=="scripted" and value["worktree_dirty"] is False
+                  print(json.dumps({"actual_image_startup":"PASS","source_sha":value["source_sha"],"external_delivery":False}))
+              finally:server.shutdown();server.server_close();thread.join()
+          '
+      - name: Default OFF must refuse launch
+        run: |
+          if docker run --rm blago-closed-help:synthetic; then
+            echo 'Unexpected activation'; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: closed-help-candidate-evidence
+          path: |
+            ${{ runner.temp }}/closed-pilot-browser
+            ${{ runner.temp }}/http-key
+            ${{ runner.temp }}/poll-recovery
+            ${{ runner.temp }}/edit-tabs
+            ${{ runner.temp }}/context/PILOT_BUILD.json

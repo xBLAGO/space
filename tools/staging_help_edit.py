@@ -47,7 +47,7 @@ async function helpReturnToEdit(){
  if(helpEditMode==='editing')return true;
  if(!helpEditTarget||helpEditTarget.state!=='DRAFT')return false;
  const target={id:helpEditTarget.id,version:helpEditTarget.version};
- helpEditKey=helpEditKey||crypto.randomUUID();const key=helpEditKey;
+ try{if(!helpEditKey){const generated=helpOperationKey();helpEditKey=generated}}catch{helpEditStatus.textContent='Не удалось создать ключ для возврата к редактированию. Повтори действие.';return false}const key=helpEditKey;
  helpEditMode='waiting';helpLockFields(true);helpEditBack.hidden=false;helpEditBack.disabled=true;$('help-confirm').disabled=true;
  helpEditStatus.textContent='Возврат к редактированию ещё не завершён: ждём подтверждения сервера.';
  helpEditFlight=(async()=>{try{

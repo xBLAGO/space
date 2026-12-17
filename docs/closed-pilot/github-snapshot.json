@@ -1,0 +1,102 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "pr": 40,
+      "head": "5ff156dd1c68195162d32e52c0df6f6778c7f96d",
+      "runs": [
+        {
+          "id": 44390742657,
+          "name": "Safe CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/xBLAGO/space/actions/runs/44390742657"
+        },
+        {
+          "id": 44390729688,
+          "name": "Safe CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/xBLAGO/space/actions/runs/44390729688"
+        }
+      ]
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "pr": 53,
+      "head": "006c655d2f5e25c5a254b756c00feb50e5b78bb3",
+      "runs": [
+        {
+          "id": 47702391483,
+          "name": "Private staging build only",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/xBLAGO/space/actions/runs/47702391483"
+        },
+        {
+          "id": 47702391287,
+          "name": "Tests",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/xBLAGO/space/actions/runs/47702391287"
+        }
+      ]
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "pr": 57,
+      "head": "293fec22b75d804a31b035b59559afee931bb797",
+      "runs": [
+        {
+          "id": 48799709038,
+          "name": "Tests",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/xBLAGO/space/actions/runs/48799709038"
+        },
+        {
+          "id": 48799706136,
+          "name": "Help editing read recovery (synthetic Chrome, no deployment)",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/xBLAGO/space/actions/runs/48799706136"
+        },
+        {
+          "id": 48799706401,
+          "name": "Private staging build only",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/xBLAGO/space/actions/runs/48799706401"
+        }
+      ]
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "pr": 58,
+      "head": "45ba58ab4a626b2954e44f7f01e98b497da8f176",
+      "runs": [
+        {
+          "id": 48801516392,
+          "name": "Release coordination evidence consistency (NO DEPLOYMENT)",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/xBLAGO/space/actions/runs/48801516392"
+        }
+      ]
+    }
+  }
+]

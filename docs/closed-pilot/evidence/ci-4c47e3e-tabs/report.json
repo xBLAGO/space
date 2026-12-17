@@ -1,0 +1,142 @@
+{
+  "source_sha": "4c47e3eccbf4fecbc3d40db510232ec5777aef02",
+  "cases": [
+    {
+      "case": "lost_ack",
+      "checks": [
+        {
+          "check": "lost_ack_does_not_unlock",
+          "status": "PASS",
+          "actual": {
+            "text_editable": false,
+            "state": {
+              "id": "e0bd0807-3a7d-5008-980a-bb2a9b57707f",
+              "text": "Ищу человека, который покажет основы пайки",
+              "state": "DRAFT",
+              "version": 2,
+              "owner": true,
+              "offers": [],
+              "owner_confirmed": false,
+              "helper_confirmed": false,
+              "audience": [
+                "9b0bd72b0dd8a562e418a98ce71d0ac6f840addd6b0dc82fa64040d98e8c6f6d"
+              ],
+              "events": [
+                {
+                  "version": 1,
+                  "action": "draft",
+                  "role": "owner",
+                  "state": "DRAFT"
+                },
+                {
+                  "version": 2,
+                  "action": "begin_edit",
+                  "role": "owner",
+                  "state": "DRAFT"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "check": "retry_same_key_one_transition",
+          "status": "PASS",
+          "actual": {
+            "id": "e0bd0807-3a7d-5008-980a-bb2a9b57707f",
+            "text": "Ищу человека, который покажет основы пайки",
+            "state": "DRAFT",
+            "version": 2,
+            "owner": true,
+            "offers": [],
+            "owner_confirmed": false,
+            "helper_confirmed": false,
+            "audience": [
+              "9b0bd72b0dd8a562e418a98ce71d0ac6f840addd6b0dc82fa64040d98e8c6f6d"
+            ],
+            "events": [
+              {
+                "version": 1,
+                "action": "draft",
+                "role": "owner",
+                "state": "DRAFT"
+              },
+              {
+                "version": 2,
+                "action": "begin_edit",
+                "role": "owner",
+                "state": "DRAFT"
+              }
+            ]
+          }
+        },
+        {
+          "check": "recipient_still_private",
+          "status": "PASS",
+          "actual": "GET404"
+        }
+      ],
+      "status": "PASS",
+      "mode": "controlled synthetic localhost; not HF/live model"
+    },
+    {
+      "case": "publish_wins",
+      "checks": [
+        {
+          "check": "inflight_fields_locked",
+          "status": "PASS",
+          "actual": "Возврат к редактированию ещё не завершён: ждём подтверждения сервера."
+        },
+        {
+          "check": "publish_wins_edit409",
+          "status": "PASS",
+          "actual": {
+            "edit_status": 409,
+            "state": {
+              "id": "986a6272-c1bc-5c21-90f7-bd14b08b3951",
+              "text": "Ищу человека, который покажет основы пайки",
+              "state": "PUBLISHED",
+              "version": 2,
+              "owner": true,
+              "offers": [],
+              "owner_confirmed": false,
+              "helper_confirmed": false,
+              "audience": [
+                "20b3127ebc79ae15f5c0021b58e2582e2a786e7575fe34e2a912c412147a3b5d"
+              ],
+              "events": [
+                {
+                  "version": 1,
+                  "action": "draft",
+                  "role": "owner",
+                  "state": "DRAFT"
+                },
+                {
+                  "version": 2,
+                  "action": "publish",
+                  "role": "owner",
+                  "state": "PUBLISHED"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "check": "both_tabs_actual_and_locked",
+          "status": "PASS",
+          "actual": {
+            "tab1": "Фактическое состояние: PUBLISHED · версия 2. Публикация/изменение уже зафиксированы. Локальные правки не отправлены.",
+            "tab2": "Фактическое состояние: PUBLISHED · версия 2."
+          }
+        },
+        {
+          "check": "only_one_request",
+          "status": "PASS",
+          "actual": "one published request"
+        }
+      ],
+      "status": "PASS",
+      "mode": "controlled synthetic localhost; not HF/live model"
+    }
+  ],
+  "status": "PASS"
+}

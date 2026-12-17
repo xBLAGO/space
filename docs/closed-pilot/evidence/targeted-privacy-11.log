@@ -1,0 +1,16 @@
+test_bicycle_intent_and_no_implicit_publication (tests.test_closed_pilot.PilotBoundaryTests.test_bicycle_intent_and_no_implicit_publication) ... ok
+test_flag_off_and_HF_refused (tests.test_closed_pilot.PilotBoundaryTests.test_flag_off_and_HF_refused) ... ok
+test_page_reuses_canonical_consent_and_no_URL_token (tests.test_closed_pilot.PilotBoundaryTests.test_page_reuses_canonical_consent_and_no_URL_token) ... ok
+test_Help_freshness_is_preserved_and_real_login_restores_access (tests.test_closed_pilot.PilotMemoryTests.test_Help_freshness_is_preserved_and_real_login_restores_access) ... ok
+test_do_not_remember_never_creates_consent_draft (tests.test_closed_pilot.PilotMemoryTests.test_do_not_remember_never_creates_consent_draft) ... ok
+test_fenced_chat_rejects_answer_after_parallel_deletion (tests.test_closed_pilot.PilotMemoryTests.test_fenced_chat_rejects_answer_after_parallel_deletion) ... ok
+test_invitation_HTTP_origin_CSRF_session_and_role_spoofing (tests.test_closed_pilot.PilotMemoryTests.test_invitation_HTTP_origin_CSRF_session_and_role_spoofing) ... ok
+test_invitation_requires_session_and_reuses_current_model (tests.test_closed_pilot.PilotMemoryTests.test_invitation_requires_session_and_reuses_current_model) ... ok
+test_rejected_auto_memory_history_keeps_existing_secret_redaction (tests.test_closed_pilot.PilotMemoryTests.test_rejected_auto_memory_history_keeps_existing_secret_redaction) ... ok
+test_single_fact_waits_for_explicit_consent (tests.test_closed_pilot.PilotMemoryTests.test_single_fact_waits_for_explicit_consent) ... ok
+test_unconfirmed_auto_extraction_is_not_persisted (tests.test_closed_pilot.PilotMemoryTests.test_unconfirmed_auto_extraction_is_not_persisted) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 9.398s
+
+OK

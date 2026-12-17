@@ -1,0 +1,492 @@
+{
+  "status": "PASS",
+  "source_sha": "e0b79112be51247d324e5e7b2e3c646b1b03308e",
+  "worktree_dirty": false,
+  "checks": [
+    {
+      "check": "actual_non_secure_HTTP_without_randomUUID",
+      "status": "PASS",
+      "actual": {
+        "secure": false,
+        "uuid": "undefined",
+        "random": "function"
+      }
+    },
+    {
+      "check": "failed_key_generation_sends_nothing",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "check": "text_and_audience_preserved_after_entropy_failure",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "check": "create_double_click_one_inflight",
+      "status": "PASS",
+      "actual": {
+        "requests": 1
+      }
+    },
+    {
+      "check": "first_create_committed_once_despite_lost_response",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "check": "retry_double_click_one_inflight",
+      "status": "PASS",
+      "actual": 1
+    },
+    {
+      "check": "same_create_text_and_key_after_unknown_result",
+      "status": "PASS",
+      "actual": {
+        "first": {
+          "key_type": "str",
+          "key_sha256": "06d3155fc3e4b4546bd6a00ec45afd48d192a6aaa154de9d19d76fac08a28c24",
+          "text": "Синтетическая просьба: помочь поправить цепь велосипеда.",
+          "version": null
+        },
+        "retry": {
+          "key_type": "str",
+          "key_sha256": "06d3155fc3e4b4546bd6a00ec45afd48d192a6aaa154de9d19d76fac08a28c24",
+          "text": "Синтетическая просьба: помочь поправить цепь велосипеда.",
+          "version": null
+        }
+      }
+    },
+    {
+      "check": "one_draft_one_event",
+      "status": "PASS",
+      "actual": [
+        {
+          "version": 1,
+          "action": "draft",
+          "role": "owner",
+          "state": "DRAFT"
+        }
+      ]
+    },
+    {
+      "check": "failed_edit_key_never_unlocks",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "check": "begin_edit_double_click_one_inflight",
+      "status": "PASS",
+      "actual": 1
+    },
+    {
+      "check": "unknown_edit_stays_locked",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "check": "edit_retry_one_inflight",
+      "status": "PASS",
+      "actual": 1
+    },
+    {
+      "check": "same_edit_target_version_and_key",
+      "status": "PASS",
+      "actual": {
+        "first": {
+          "key_type": "str",
+          "key_sha256": "bf7155ed9158ce921e98799ae4b1a4581ef8ebae65170484bf0883c7ff00f6cb",
+          "text": null,
+          "version": 1
+        },
+        "retry": {
+          "key_type": "str",
+          "key_sha256": "bf7155ed9158ce921e98799ae4b1a4581ef8ebae65170484bf0883c7ff00f6cb",
+          "text": null,
+          "version": 1
+        }
+      }
+    },
+    {
+      "check": "one_begin_edit_transition",
+      "status": "PASS",
+      "actual": [
+        {
+          "version": 1,
+          "action": "draft",
+          "role": "owner",
+          "state": "DRAFT"
+        },
+        {
+          "version": 2,
+          "action": "begin_edit",
+          "role": "owner",
+          "state": "DRAFT"
+        }
+      ]
+    },
+    {
+      "check": "separate_stale_confirmation_probe_409",
+      "status": "PASS",
+      "actual": 409
+    },
+    {
+      "check": "revise_double_click_one_inflight",
+      "status": "PASS",
+      "actual": 1
+    },
+    {
+      "check": "publish_double_click_one_inflight",
+      "status": "PASS",
+      "actual": 1
+    },
+    {
+      "check": "edit_and_publish_exact_text_no_duplicates",
+      "status": "PASS",
+      "actual": {
+        "approved": "Синтетическая просьба: помочь поправить цепь велосипеда. Время согласуем отдельно.",
+        "recipient": "Синтетическая просьба: помочь поправить цепь велосипеда. Время согласуем отдельно."
+      }
+    }
+  ],
+  "network_metadata": [
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/register",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/chat/messages",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/drafts",
+      "status": 503,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/drafts",
+      "status": 201,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/begin-edit",
+      "status": 503,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/begin-edit",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/commit",
+      "status": 409,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/prepare",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/commit",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/code",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests/7141f510-cd75-5400-a984-f3a3d6de4d39",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/help/requests",
+      "status": 200,
+      "method": "GET"
+    }
+  ],
+  "baseline": false,
+  "scope": "isolated synthetic Chrome, genuine non-secure HTTP origin; not physical phone",
+  "tokens_cookies_passwords_in_report": false
+}
