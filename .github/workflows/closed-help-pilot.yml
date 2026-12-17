@@ -22,6 +22,8 @@ jobs:
           echo "PYTHONPATH=.:src" >> "$GITHUB_ENV"
       - name: Three mobile browser contexts and real local process restart
         run: python -m tools.closed_pilot_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/closed-pilot-browser"
+      - name: Real insecure HTTP keys, lost responses and double clicks
+        run: python -m tools.staging_help_key_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/http-key"
       - name: Preserve both races and interrupted background-read proof
         run: |
           python -m tools.staging_help_polling_check --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/poll-recovery"
@@ -58,6 +60,7 @@ jobs:
           name: closed-help-candidate-evidence
           path: |
             ${{ runner.temp }}/closed-pilot-browser
+            ${{ runner.temp }}/http-key
             ${{ runner.temp }}/poll-recovery
             ${{ runner.temp }}/edit-tabs
             ${{ runner.temp }}/context/PILOT_BUILD.json
