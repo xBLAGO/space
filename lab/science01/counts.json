@@ -1,0 +1,23 @@
+{
+  "any_loss_with_gain": 4744,
+  "equal": 26619,
+  "first_moves_0": 38722,
+  "first_moves_1": 20564,
+  "first_moves_2": 5802,
+  "first_moves_3": 448,
+  "gain_0": 26619,
+  "gain_1": 27744,
+  "gain_2": 10228,
+  "gain_3": 896,
+  "gain_4": 49,
+  "matrices": 65536,
+  "min_moves_0": 42786,
+  "min_moves_1": 19832,
+  "min_moves_2": 2662,
+  "min_moves_3": 256,
+  "more": 38917,
+  "moves_needed_for_every_start": 22750,
+  "naive_lost": 5151,
+  "naive_lost_with_gain": 1480,
+  "starting_plans": 112896
+}

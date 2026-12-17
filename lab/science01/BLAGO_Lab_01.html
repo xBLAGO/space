@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>Четвёртое место · BLAGO</title>
+<style>
+:root{--paper:#f6f5f0;--card:#fffefa;--ink:#142d29;--sub:#52645f;--line:#d9dfd8;--green:#09654d;--mint:#e4f2e9;--orange:#a1381d;--light:#ffeddf;--chart:#185d4e;--indigo:#475893}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0;-webkit-font-smoothing:antialiased}
+main,header,footer{max-width:1144px;width:92%;margin:auto}
+header,footer,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0 17px;border-bottom:1px solid #ccd6cc}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:2.3px}
+.brand svg{width:34px;height:34px}
+.over{font-weight:650;text-transform:uppercase;font-size:11px;letter-spacing:1.75px;color:var(--sub)}
+h1,h2,.num{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.04em;margin:0;line-height:1.08}
+h1{font-size:clamp(42px,6.5vw,78px);margin-bottom:12px}h2{font-size:clamp(32px,4vw,47px);margin-bottom:12px}
+h3{line-height:1.26;font-size:21px;margin:0;letter-spacing:-.4px}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+a{color:var(--green);text-underline-offset:3px}button,input{font:inherit;color:inherit}button,summary,input[type=checkbox]{cursor:pointer}button{border:0;background:transparent}
+:focus-visible{outline:3px solid #8c5700;outline-offset:3px}
+.intro{padding:35px 0 24px;display:flex;gap:28px;align-items:center;justify-content:space-between}
+.intro p{font-size:clamp(17px,2vw,20px);max-width:730px;line-height:1.43;color:#354d46}
+.ill{width:202px;height:117px;flex-shrink:0;color:var(--green)}
+nav{display:flex;gap:24px;border-bottom:1px solid #c4cfc8;margin-bottom:19px}
+nav button{font-weight:600;padding:12px 2px;border-bottom:3px solid transparent;color:var(--sub);line-height:1.3}
+nav button[aria-pressed=true]{border-color:var(--green);color:var(--green)}nav span{font-size:11px;margin-right:6px;font-weight:500}
+nav button:hover,.link:hover{color:var(--orange)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.lab{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.36fr);gap:18px;align-items:stretch}
+.card{border:1px solid var(--line);background:var(--card);border-radius:19px;min-width:0;padding:clamp(18px,2.3vw,29px)}
+.small,small{color:var(--sub);font-size:14px;line-height:1.47}
+.small{margin-top:8px}
+.link{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--green);padding:6px 1px}
+.options{margin-top:12px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.3}
+.switch b{display:block;font-size:16px;font-weight:600}
+.switch small{display:block;margin-top:2px}
+.switch input{appearance:none;-webkit-appearance:none;margin:0;border:1px solid #909c94;border-radius:40px;width:43px;height:25px;flex-shrink:0;background:#e2e6e2}
+.switch input:checked{background:var(--green);border-color:var(--green)}
+.switch input::after{content:"";display:block;background:white;border-radius:100%;width:17px;height:17px;margin:3px;box-shadow:0 1px 2px #0003}
+.switch input:checked:after{transform:translateX(18px)}
+.key{padding:15px;margin-top:17px;border:1px solid #dedac5;border-radius:12px;background:#f8f5e7}.key b{color:#71501b}.key small{color:#5f573f}
+.key input:checked{background:#86561a;border-color:#86561a}
+.stats{display:grid;grid-template-columns:1.35fr 1fr 1fr;margin:0 0 15px;gap:9px}
+.stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:3px}
+.stats dt{font-size:13px;color:var(--sub)}
+.stats dd{margin:0;font-size:clamp(33px,4vw,48px);color:var(--green);font-family:Georgia,serif;line-height:1.1;letter-spacing:-1.4px;font-variant-numeric:lining-nums}
+.stats .loss{color:var(--orange)}.old{color:var(--sub)}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:15px;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);padding:11px 4px;vertical-align:middle}
+th{font-weight:500;color:var(--sub);font-size:13px}
+td:first-child,th:first-child{padding-left:0}
+td:first-child{font-weight:600}td:last-child{font-weight:600}
+tr:last-child td{border-bottom:none}
+.positive{color:var(--green)}.negative{color:var(--orange)}
+.chip{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:4px 8px;border-radius:6px;font-size:14px}
+.chip:before{content:"";width:7px;height:7px;background:currentColor;display:inline-block;flex-shrink:0}
+.n{background:#e8edfa;color:#33487f}.s{background:#edf0dd;color:#465d1a}.s:before{border-radius:100%}
+.none{color:var(--sub);font-size:14px;font-weight:400}
+.removed{color:var(--orange);font-weight:600}
+.report{margin-top:13px;background:var(--mint);color:#174737;padding:16px 18px;border-radius:12px;font-size:15px;line-height:1.5}
+.report strong{display:block;margin-bottom:4px;font-size:17px;letter-spacing:-.15px}
+.report.warn{background:var(--light);color:#85351c}.report.neutral{background:#eef0ea;color:#354741}
+.hint{font-size:14px;color:var(--sub);max-width:880px;margin:14px 0 0}
+[hidden]{display:none!important}
+.segment{display:flex;gap:3px;margin-top:20px;border-radius:12px;background:#edf0ea;padding:4px}
+.segment button{flex:1;border-radius:9px;font-size:14px;font-weight:550;padding:10px 4px}.segment button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #0002;color:var(--green)}
+#risk p{margin:15px 0}.quote{font:22px/1.35 Georgia,serif;padding:18px 0 16px;border-top:1px solid var(--line);color:#744729}
+.matrix th,.matrix td{text-align:center;padding:5px 0}.matrix td:first-child,.matrix th:first-child{width:26%;text-align:left}
+.matrix label{display:grid;place-items:center;height:41px;cursor:pointer;border-radius:6px}.matrix label:hover{background:var(--mint)}.matrix input{width:23px;height:23px;accent-color:var(--green);margin:0}
+.matrix{margin-top:8px}.tinycode{font:14px ui-monospace,monospace;letter-spacing:1px;color:var(--sub)}
+.matrixActions{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.outline,.primary{border-radius:10px;padding:12px 18px;border:1px solid #abbcb0;font-weight:600;font-size:14px;line-height:1.3}
+.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#094936}.outline:hover{background:var(--mint)}
+button:disabled{opacity:.6;cursor:wait}
+.section{border-top:1px solid #ccd6cc;margin-top:38px;padding-top:32px}
+.section>.over{margin-bottom:12px}.section>p{max-width:830px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:25px 40px;margin:23px 0}
+.track{position:relative;display:flex;height:18px;border-radius:6px;overflow:hidden;background:#c6d1c9;margin:12px 0}
+.track span{background:var(--chart);width:59.3826%}
+.legend{display:flex;justify-content:space-between;gap:15px;color:var(--sub);font-size:14px}
+.legend b{display:block;font:32px Georgia,serif;color:var(--ink);line-height:1.18}
+.legend div:last-child{text-align:right}.legend div:first-child b{color:var(--green)}
+.results p{font-size:15px}.results h3{margin:0 0 12px}
+.proof{background:#ebeee7;border-radius:14px;padding:21px 23px}
+.proof p{max-width:680px;margin:0}
+details{border-bottom:1px solid var(--line)}summary{font-weight:620;padding:20px 0}details p{font-size:15px;max-width:860px;color:#354741}
+details[open]{padding-bottom:20px}
+code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;word-break:break-word;max-height:380px;overflow:auto;background:#173a31;color:#f5f9f4;padding:18px;border-radius:10px;font-size:13px}
+#verified{padding-top:9px;font-size:14px;font-weight:550;width:100%;overflow-wrap:anywhere}
+footer{padding:25px 0 38px;color:var(--sub);font-size:13px}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px}.card{padding:17px}.ill{width:136px}.stats dt{font-size:12px}.intro{padding:24px 0 13px}.chip{padding:4px;font-size:13px}.switch{gap:9px}.switch small{font-size:13px}}
+@media(max-width:735px){.lab,.results{grid-template-columns:1fr}.ill{display:none}.brand{font-size:16px}.brand svg{width:28px;height:28px}header{padding:14px 0}nav{gap:14px}nav button{font-size:14px}nav span{display:none}.stats{grid-template-columns:1.4fr 1fr 1fr}.stats dd{font-size:38px}.intro p{font-size:16px}.switch{padding:10px 0}.key{padding:12px}.report{padding:13px 15px}.results{gap:20px}.over{letter-spacing:1px;font-size:10px}.proof{padding:17px}.section{margin-top:24px;padding-top:23px}}
+@media(max-width:390px){nav{gap:9px}nav button{font-size:13px}.stats dd{font-size:32px}.stats dt{font-size:11px}.card{padding:14px}h3{font-size:19px}.none,th{font-size:12px}.brand{font-size:15px;gap:6px}header .over{letter-spacing:.6px}.chip{gap:4px}.quote{font-size:19px}}
+@media print{body{background:white}nav,button,pre{display:none!important}.lab,.results{display:block}.card{break-inside:avoid;border:0;padding:14px 0}.section{break-before:page}details{break-inside:avoid}}
+</style></head><body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#09654d" stroke-width="2.9"><path d="M20 4 Q38 4 36 20 Q38 36 20 36 Q2 36 4 20 Q2 4 20 4Z"/><path d="M20 4L36 20 20 36 4 20Z"/><circle cx="20" cy="20" r="4" fill="#09654d"/></svg>BLAGO</div>
+<div class="over">Лаборатория &nbsp; / &nbsp; Опыт 01</div>
+</header>
+<main>
+<div class="intro"><div><h1>Четвёртое место</h1>
+<p>В двух веломастерских четыре места. Три человека уже записаны. Можно ли принять ещё одного и сдержать все обещания?</p></div>
+<svg class="ill" viewBox="0 0 220 126" fill="none" aria-hidden="true">
+<g stroke="#b5c4b8" stroke-width="1.2"><path d="M10 110H212M14 18H42M179 18H212"/><circle cx="51" cy="73" r="31"/><circle cx="169" cy="73" r="31"/></g>
+<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="3"><circle cx="51" cy="73" r="36"/><circle cx="169" cy="73" r="36"/></g><g stroke-width="4"><path d="M51 73L86 32 148 32 103 73H51M82 20L103 73M169 73L139 14H158Q168 14 164 24M70 19H91"/></g><g stroke-width="2.5"><circle cx="103" cy="73" r="9"/><path d="M103 73L114 83H121M93 63L103 73"/></g></g>
+<circle cx="51" cy="73" r="4" fill="#92631b"/><circle cx="169" cy="73" r="4" fill="#92631b"/></svg>
+</div>
+<noscript>Для интерактивной части откройте этот файл в браузере с JavaScript. Результат расчёта и методика приведены ниже.</noscript>
+<nav aria-label="Выбрать опыт">
+<button data-mode="chain" aria-pressed="true"><span>01</span>Мастерские</button>
+<button data-mode="risk" aria-pressed="false"><span>02</span>Скрытая потеря</button>
+<button data-mode="custom" aria-pressed="false"><span>03</span>Свой пример</button>
+</nav>
+<div class="lab">
+<div class="card">
+<section id="chain">
+<div class="between"><h3>Кто готов к переносу?</h3><button class="link" id="reset">Сбросить</button></div>
+<p class="small">Глебу подходит только «Север 1». Снимите любое согласие и посмотрите, останется ли место для Глеба.</p>
+<div class="options">
+<label class="switch"><span><b>Анна</b><small>Север 1 → Юг 1</small></span><input type="checkbox" role="switch" id="anna" checked></label>
+<label class="switch"><span><b>Борис</b><small>Север 2 → Юг 2</small></span><input type="checkbox" role="switch" id="boris" checked></label>
+<label class="switch"><span><b>Вера</b><small>Юг 1 → Север 2</small></span><input type="checkbox" role="switch" id="vera" checked></label>
+<label class="switch key"><span><b>Ключ доставлен на Юг</b><small>Допустим, Глебу не хватало только инструмента. Теперь ему подходит и «Юг 2». Все стороны согласны.</small></span><input type="checkbox" role="switch" id="key"></label>
+</div></section>
+<section id="risk" hidden>
+<h3>Два плана с одинаковым итогом</h3>
+<p>Борис и Вера уже записаны. Глеб может прийти на свободное место. Анне подходит только время Веры.</p>
+<p class="quote">Если считать только записи, можно не заметить, что Веру вычеркнули.</p>
+<p class="small">Переключите правило. Оба варианта дают три записи, но у них разные последствия.</p>
+<div class="segment" aria-label="Правило выбора"><button data-naive="yes" aria-pressed="true">Только число</button><button data-naive="no" aria-pressed="false">Сберечь места</button></div>
+</section>
+<section id="custom" hidden>
+<div class="between"><h3>Какие места подходят?</h3><span class="tinycode" id="caseID"></span></div>
+<p class="small">Отметьте равноценные варианты с согласием обеих сторон. Анна и Борис с Севера, Вера и Глеб с Юга. Каждый щелчок создаёт новый исходный пример.</p>
+<table class="matrix"><thead><tr><th>Места</th><th>Сев. 1</th><th>Сев. 2</th><th>Юг 1</th><th>Юг 2</th></tr></thead><tbody id="grid"></tbody></table>
+<div class="matrixActions"><button id="clear" class="link">Очистить</button><button id="another" class="outline">Другой пример</button></div>
+<div class="segment" aria-label="Правило для своего примера"><button data-naive="yes" aria-pressed="false">Только число</button><button data-naive="no" aria-pressed="true">Сберечь места</button></div>
+</section>
+</div>
+<section class="card" aria-label="Результат сравнения" aria-live="polite" aria-atomic="true">
+<dl class="stats">
+<div><dt>Записаны</dt><dd id="count">3 → 4</dd></div>
+<div><dt>Переносы</dt><dd id="moves">3</dd></div>
+<div><dt>Лишились места</dt><dd id="loss">0</dd></div>
+</dl>
+<table aria-label="Места участников до и после"><thead><tr><th>Участник</th><th>Было</th><th>Новый план</th></tr></thead><tbody id="plans"></tbody></table>
+<div class="report" id="outcome"><strong id="headline"></strong><span id="explain"></span></div>
+</section>
+</div>
+<p class="hint">Все ситуации вымышлены. Здесь вычисляется возможное расписание. В жизни участники и мастерские должны подтвердить точные изменения. Запись ещё не означает, что велосипед починен.</p>
+<section class="section">
+<div class="over">Проверка &nbsp; / &nbsp; 4 человека × 4 места</div>
+<h2>А если проверить все варианты?</h2>
+<p>Для каждой из 16 пар «человек и место» есть два варианта. Место подходит обеим сторонам либо недоступно. Это даёт 65 536 разных схем, включая пустую.</p>
+<div class="results"><div>
+<h3>Когда помогает общая сеть</h3>
+<div class="track" aria-hidden="true"><span id="bar"></span></div>
+<div class="legend"><div><b>38 917</b>Больше записей</div><div><b>26 619</b>Столько же</div></div>
+<p class="small" style="margin-top:14px">В 22 750 схемах для достижения максимума потребовался хотя бы один перенос при любом начальном оптимальном расписании.</p>
+</div><div>
+<h3>Что удалось сохранить</h3>
+<p>Для всех <b>112 896</b> сочетаний схемы и её лучшего местного расписания нашёлся общий план с максимальным числом записей, где все ранее записанные сохранили место.</p>
+<p class="small">Счёт относится к этой модели. Он не предсказывает частоту успеха в реальном обществе и не измеряет пользу ИИ.</p>
+</div></div>
+<div class="proof between"><p><b>Независимая проверка в браузере</b><br><span class="small">Расчёт выполняется на устройстве. Данные никуда не отправляются.</span></p>
+<button id="run" class="primary">Повторить перебор</button><div id="verified" role="status" hidden></div></div>
+<details><summary>Почему старые записи можно сохранить</summary>
+<p>Представьте цепочку от человека без места до свободного времени в мастерской. Человек занимает доступное ему место, его прежний обладатель переходит на другое согласованное место, и так до свободного. После одновременного изменения у всех в цепочке есть запись. Если кто-то запретил перенос, для него оставляют только исходный вариант.</p>
+<p>По теореме Бержа, пока число записей меньше достижимого максимума в заданной схеме, существует такая цепочка. Это утверждение верно при любом конечном размере двудольного графа, если один человек занимает одно место и исходные договорённости сохраняют силу. При недостатке мест не все получат помощь. Вопросы справедливости очереди, времени, качества и затрат требуют отдельного решения.</p>
+<p><a href="https://doi.org/10.1073/pnas.43.9.842" target="_blank" rel="noopener noreferrer">Работа Клода Бержа</a> · <a href="https://math.mit.edu/~goemans/18433S13/matching-notes.pdf" target="_blank" rel="noopener noreferrer">Конспект MIT, теорема 1.2</a></p>
+</details>
+<details><summary>Как считаются переносы и потери</summary>
+<p>Каждое сообщество сначала находит максимум записей у себя. Затем сеть рассматривает все допустимые пары, включая связи между сообществами. Переносом считается смена места ранее записанного человека. Потеря означает, что он остался без записи. Новый участник в число переносов не входит.</p>
+<p>Правило «Сберечь места» сохраняет всех записанных, ищет наибольшее число мест и затем минимизирует переносы. «Только число» выбирает первый план с максимумом мест. При равенстве просматриваем людей в порядке таблицы, для каждого — «Север 1», «Север 2», «Юг 1», «Юг 2», «нет». Такой порядок нужен только для воспроизведения примера.</p>
+<p>При фиксированном первом местном плане в 4 744 схемах существовал вариант увеличить итог до максимума и при этом оставить кого-то из записанных без места. В 1 480 схемах правило «Только число» именно так и поступило. От выбранного порядка при равенстве зависит, кто окажется в проигрыше.</p>
+<p>В первом опыте ключ доставлен после первоначальной записи. Если он был на Юге с самого начала и все согласны, местные мастерские сами запишут четверых. Стоимость доставки и доступность ключа для других людей здесь не исследуются.</p>
+</details>
+<details><summary>Код и независимое воспроизведение</summary>
+<p>В браузере перебираются 209 расписаний, в том числе частичные. Проверочный скрипт на Python дополнительно строит увеличивающие пути для каждого исходного плана. Сохраните его и запустите <code>python3 blago_lab_01.py</code>. Нужен Python 3.10 или новее без дополнительных пакетов.</p>
+<p>Для одного примера добавьте код схемы, например <code>python3 blago_lab_01.py 16a5</code>. Во вкладке «Свой пример» код появляется над таблицей. Для сценария со скрытой потерей используйте <code>1424</code>.</p>
+<button class="outline" id="download">Сохранить скрипт Python</button>
+<pre id="python">#!/usr/bin/env python3
+"""BLAGO 01. Независимая проверка. Python 3.10+, только стандартная библиотека.
+Запуск полного перебора: python3 blago_lab_01.py
+Одна матрица: python3 blago_lab_01.py 16a5
+Шестнадцатеричный код читается справа налево от Анны к Глебу.
+Биты каждой цифры: Север 1 = 1, Север 2 = 2, Юг 1 = 4, Юг 2 = 8.
+4 в кортеже плана означает отсутствие места. 0, 1, 2, 3 обозначают места.
+Все данные вымышлены. Сетевых запросов и операций с данными людей нет.
+"""
+import json
+import sys
+from collections import Counter
+from itertools import product
+
+EMPTY, LOCAL = 4, 0xCC33
+
+def require(condition, label):
+    if not condition:
+        raise AssertionError(label)
+
+def edge_mask(plan):
+    return sum(1 &lt;&lt; (4*i+j) for i, j in enumerate(plan) if j != EMPTY)
+
+def people(plan):
+    return sum(1 &lt;&lt; i for i, j in enumerate(plan) if j != EMPTY)
+
+def pack(plan):
+    return (plan.count(EMPTY), plan, edge_mask(plan), people(plan))
+
+# Упорядочение по убыванию числа записей, затем лексикографически.
+PLANS = sorted(pack(p) for p in product(range(5), repeat=4)
+               if len(set(p) - {EMPTY}) == 4-p.count(EMPTY))
+require(len(PLANS) == 209, 'Число возможных расписаний')
+
+def maxima(mask):
+    best = 5
+    for empty, p, edges, covered in PLANS:
+        if empty &gt; best:
+            break
+        if (edges &amp; mask) == edges:
+            best = empty
+            yield p, covered
+
+def moved(a, b):
+    return sum(x != EMPTY and x != y for x, y in zip(a,b))
+
+def chains(mask, start):
+    """Второй метод. Ищем увеличивающие пути из ещё свободных вершин."""
+    plan = list(start)
+    used = {s:i for i,s in enumerate(plan) if s != EMPTY}
+    def extend(i, visited):
+        for s in range(4):
+            if s not in visited and mask &amp; (1 &lt;&lt; (4*i+s)):
+                visited.add(s)
+                if s not in used or extend(used[s], visited):
+                    used[s] = i
+                    plan[i] = s
+                    return True
+        return False
+    for i in range(4):
+        if plan[i] == EMPTY:
+            extend(i, set())
+    return tuple(plan)
+
+def study(mask, initial_mask=None):
+    overall = list(maxima(mask))
+    size = overall[0][1].bit_count()
+    # Изменение оснащения мастерской происходит ПОСЛЕ исходной записи.
+    base = mask if initial_mask is None else initial_mask
+    require((base &amp; LOCAL &amp; mask)==(base &amp; LOCAL), 'Прежние локальные места должны оставаться доступны')
+    starts = list(maxima(base &amp; LOCAL))
+    results = []
+    for old,h in starts:
+        # Независимая сверка полного перебора и достраивания цепочками.
+        alt = chains(mask,old)
+        require(people(alt) &amp; h == h and people(alt).bit_count()==size
+                and edge_mask(alt)&amp;mask==edge_mask(alt)
+                and len(set(alt)-{EMPTY})==size, ('Путь',mask,old,alt))
+        options = [(moved(old,p),p) for p,cover in overall if (cover &amp; h)==h]
+        require(options, ('Максимум с сохранением людей не найден',mask,old))
+        edits, best = min(options)
+        results.append((edits, old, best))
+    first = starts[0][1]
+    return {
+        'matrix': format(mask,'04x'),
+        'local': first.bit_count(), 'network': size,
+        'naive': overall[0][0],
+        'naive_lost': bool(first &amp; ~overall[0][1]),
+        'loss_possible': any(first &amp; ~q for p,q in overall),
+        'start_count': len(results),
+        'initial': results[0][1], 'protected': results[0][2],
+        'moves': results[0][0], 'min_moves_over_starts': min(r[0] for r in results),
+        'max_moves_over_starts': max(r[0] for r in results)
+    }
+
+def check_examples():
+    for edits in range(8):
+        # Анна, Борис и Вера могут по отдельности снять свой вариант.
+        mask = 0x1421 | sum(bit for i,bit in enumerate((4,128,512)) if edits&amp;(1&lt;&lt;i))
+        for key in (False,True):
+            r=study(mask | (0x8000 if key else 0), initial_mask=0x16a5)
+            require(r['initial']==(0,1,2,4) and r['network']==3+int(key or edits==7)
+                    and r['moves']==(3 if edits==7 and not key else 0),
+                    ('Цепочка', edits,key,r))
+    require(study(0x96A5)['local']==4, 'С инструментом на месте сеть уже не нужна')
+    r=study(0x1424)
+    require(r['naive']==(2,1,4,0) and r['protected']==(4,1,2,0)
+            and r['naive_lost'], 'Вытеснение')
+    require(study(0)['network']==0 and study(65535)['moves']==0, 'Границы')
+
+def census():
+    counts = Counter()
+    for mask in range(2**16):
+        r = study(mask)
+        gain = r['network'] - r['local']
+        require(gain&gt;=0, ('Потеря суммарного числа', mask))
+        counts['matrices'] += 1
+        counts['starting_plans'] += r['start_count']
+        counts['gain_'+str(gain)] += 1
+        counts['more'] += int(gain&gt;0)
+        counts['equal'] += int(gain==0)
+        counts['naive_lost'] += int(r['naive_lost'])
+        counts['naive_lost_with_gain'] += int(gain&gt;0 and r['naive_lost'])
+        counts['any_loss_with_gain'] += int(gain&gt;0 and r['loss_possible'])
+        counts['moves_needed_for_every_start'] += int(r['min_moves_over_starts']&gt;0)
+        counts['min_moves_'+str(r['min_moves_over_starts'])] += 1
+        counts['first_moves_'+str(r['moves'])] += 1
+    return dict(counts)
+
+if __name__=='__main__':
+    check_examples()
+    if len(sys.argv)&gt;1:
+        x=int(sys.argv[1],16)
+        require(0&lt;=x&lt;=65535, 'Диапазон 0000..ffff')
+        answer=study(x)
+    else:
+        answer=census()
+    print(json.dumps(answer, ensure_ascii=False, indent=2, sort_keys=True))
+</pre>
+</details>
+</section>
+<footer><span>BLAGO · Исследовательская программа 0.1</span><span>17 декабря 2026</span></footer>
+</main>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const names=["Анна","Борис","Вера","Глеб"], seats=["Север 1","Север 2","Юг 1","Юг 2"];
+const plans=[], local=0xcc33, NONE=4, reference={
+  "any_loss_with_gain": 4744,
+  "equal": 26619,
+  "first_moves_0": 38722,
+  "first_moves_1": 20564,
+  "first_moves_2": 5802,
+  "first_moves_3": 448,
+  "gain_0": 26619,
+  "gain_1": 27744,
+  "gain_2": 10228,
+  "gain_3": 896,
+  "gain_4": 49,
+  "matrices": 65536,
+  "min_moves_0": 42786,
+  "min_moves_1": 19832,
+  "min_moves_2": 2662,
+  "min_moves_3": 256,
+  "more": 38917,
+  "moves_needed_for_every_start": 22750,
+  "naive_lost": 5151,
+  "naive_lost_with_gain": 1480,
+  "starting_plans": 112896
+};
+function expand(order,used,mask,holders,n){
+  let i=order.length;
+  if(i===4){
+    plans.push({order,mask,holders,n,idx:plans.length});
+    return;
+  }
+  for(let j=0;j<=4;j++){
+    if(j===4){expand([...order,j],used,mask,holders,n);continue}
+    if(used&(1<<j)) continue;
+    expand([...order,j], used|(1<<j),mask|(1<<(4*i+j)),holders|(1<<i),n+1);
+  }
+}
+expand([],0,0,0,0);
+plans.sort((a,b)=>b.n-a.n||a.idx-b.idx);
+function maximum(m){
+  const r=[];
+  for(const p of plans){
+    if(r.length && p.n<r[0].n) break;
+    if((p.mask&m)===p.mask)r.push(p);
+  }
+  return r;
+}
+function moves(a,b){
+  let n=0;
+  for(let i=0;i<4;i++)if(a.order[i]!==4 && b.order[i]!==4 && a.order[i]!==b.order[i])n++;
+  return n;
+}
+function preserve(a,options){
+  let first=null, cost=5;
+  for(const b of options){
+    if(a.holders&~b.holders)continue;
+    const c=moves(a,b);
+    if(c<cost){first=b;cost=c}
+    if(cost===0)break;
+  }
+  if(!first)throw Error("Не найдено допустимое продолжение");
+  return first;
+}
+function lost(a,b){return a.order.reduce((n,s,i)=>n+Number(s!==4&&b.order[i]===4),0)}
+function showSlot(j,dropped=false){
+  if(j===NONE)return '<span class="'+(dropped?'removed':'none')+'">'+(dropped?'Потеряно':'Без места')+'</span>';
+  return '<span class="chip '+(j<2?'n':'s')+'">'+seats[j]+'</span>';
+}
+let mode='chain',customMask=0x16a5,free={risk:true,custom:false};
+let toggles=["anna","boris","vera","key"];
+function matrix(){
+  const root=$("grid");root.replaceChildren();
+  for(let i=0;i<4;i++){
+    const tr=root.insertRow();tr.insertCell().textContent=names[i];
+    for(let j=0;j<4;j++){
+      const label=document.createElement("label"),box=document.createElement("input"),bit=1<<(4*i+j);
+      box.type="checkbox";box.setAttribute("aria-label",names[i]+" · "+seats[j]);
+      box.checked=!!(customMask&bit);
+      box.addEventListener('change',()=>{customMask=box.checked?customMask|bit:customMask&~bit;render()});
+      label.appendChild(box);tr.insertCell().appendChild(label);
+    }
+  }
+}
+function result(title,body,skin=''){
+  $("headline").textContent=title;$("explain").textContent=body;
+  $("outcome").className='report '+skin;
+}
+function render(){
+  const flags=toggles.map(x=>$(x).checked);
+  const mask=mode==='custom'?customMask:mode==='risk'?0x1424:0x1421|(flags[0]?4:0)|(flags[1]?128:0)|(flags[2]?512:0)|(flags[3]?0x8000:0);
+  const old=maximum((mode==='chain'?0x16a5:mask)&local)[0];
+  const opts=maximum(mask),safe=preserve(old,opts),plan=free[mode]?opts[0]:safe;
+  const changed=moves(old,plan),removed=lost(old,plan);
+  $('caseID').textContent=customMask.toString(16).padStart(4,'0').toUpperCase();
+  $('count').innerHTML='<span class="old">'+old.n+' → </span>'+plan.n;
+  $('moves').textContent=changed;$('loss').textContent=removed;
+  $('loss').className=removed?'loss':'';
+  $('plans').innerHTML=names.map((n,i)=>'<tr><td>'+n+'</td><td>'+showSlot(old.order[i])+'</td><td>'+showSlot(plan.order[i],old.order[i]!==4)+'</td></tr>').join('');
+  document.querySelectorAll('[data-naive]').forEach(b=>{
+    b.setAttribute('aria-pressed',String((b.dataset.naive==='yes')===free[b.closest('section').id]));
+  });
+  if(mode==='chain'){
+    if(flags[3])result("Четыре записи без переносов","Глеб может занять свободное место «Юг 2». Все три прежние записи сохранены. Остаётся проверить затраты на доставку и кому ещё нужен ключ.");
+    else if(plan.n===4)result("Место для Глеба найдено","Борису подходит свободное место. Вера может занять его прежнее время, Анна — время Веры, а Глеб — время Анны. Все три переноса зависят друг от друга.");
+    else result("Сохраняем три записи","Без общего согласия эта цепочка не сработает. Просьба Глеба остаётся открытой. Попробуйте изменить условия в мастерской с помощью ключа.",'neutral');
+  } else if(mode==='risk'){
+    if(removed)result("Вера потеряла запись","Её место получила Анна. Глеб тоже записан. Рост с двух до трёх скрывает потерю Веры. Включите «Сберечь места».",'warn');
+    else result("Вера сохранила запись","Глеб занял свободное время. Итог тот же, обещание Вере сдержано. Для Анны по-прежнему требуется решение.");
+  } else if(removed){
+    const displaced=names.filter((_,i)=>old.order[i]!==4&&plan.order[i]===4);
+    result("Кто остался без обещанного места?","Потеря у следующих участников — "+displaced.join(", ")+". Столько же записей возможно с сохранением всех прежних участников.",'warn');
+  } else if(plan.n>old.n){
+    result("Общая сеть расширила выбор",changed?"Разрешённые переносы учтены. Сравните оба правила и посмотрите, кому достались новые места.":"Дополнительные записи поместились в свободные часы. Прежние места сохранены.");
+  } else {
+    result("Число записей не выросло",plan.n===4?"Все четверо уже имели местную запись. Сравните, сохранилось ли у каждого его время.":"Связей между группами недостаточно для ещё одной записи. Измените один доступный вариант и проверьте результат.",'neutral');
+  }
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  mode=b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(el=>{const active=el===b;el.setAttribute('aria-pressed',String(active));$(el.dataset.mode).hidden=!active});
+  render();
+}));
+document.querySelectorAll('[data-naive]').forEach(b=>b.addEventListener('click',()=>{free[mode]=b.dataset.naive==='yes';render()}));
+toggles.forEach(x=>$(x).addEventListener('change',render));
+$('reset').addEventListener('click',()=>{toggles.forEach((x,i)=>$(x).checked=i<3);render()});
+$('clear').addEventListener('click',()=>{customMask=0;matrix();render()});
+$('another').addEventListener('click',()=>{customMask=(customMask+1+Math.floor(Math.random()*65535))&65535;matrix();render()});
+function census(){
+  const c=Object.fromEntries(Object.keys(reference).map(k=>[k,0]));
+  if(plans.length!==209)throw new Error('Неполный набор расписаний');
+  const cache=new Map();
+  for(let m=0;m<65536;m++){
+    const l=m&local;
+    if(!cache.has(l))cache.set(l,maximum(l));
+    const origins=cache.get(l),all=maximum(m),base=origins[0],best=all[0],gain=best.n-base.n;
+    c.matrices++; c.starting_plans+=origins.length;
+    c[gain?'more':'equal']++;c['gain_'+gain]++;
+    if(lost(base,best)){
+      c.naive_lost++;if(gain)c.naive_lost_with_gain++;
+    }
+    if(gain&&all.some(b=>lost(base,b)>0))c.any_loss_with_gain++;
+    let min=5;
+    for(const start of origins){
+      const chosen=preserve(start,all),edit=moves(start,chosen);
+      if(start===base)c['first_moves_'+edit]++;
+      if(chosen.n!==best.n||lost(start,chosen))throw Error('Нарушение при схеме '+m);
+      min=Math.min(edit,min);
+    }
+    if(min)c.moves_needed_for_every_start++;
+    c['min_moves_'+min]++;
+  }
+  return c;
+}
+$('run').addEventListener('click',async ()=>{
+  const status=$('verified');status.hidden=false;status.className='';
+  status.textContent='Проверяем все допустимые расписания…';$('run').disabled=true;
+  await new Promise(r=>setTimeout(r,60));
+  try{
+    const c=census();
+    const errors=Array.from(new Set([...Object.keys(reference),...Object.keys(c)])).filter(k=>reference[k]!==c[k]);
+    if(errors.length)throw Error('Расхождения по полям '+errors.join(', '));
+    status.className='positive';status.textContent='Расчёт совпал с проверкой на Python. Проверено '+c.matrices.toLocaleString('ru-RU')+' схем и '+c.starting_plans.toLocaleString('ru-RU')+' исходных расписаний. Во всех случаях нашёлся максимум без потери записи.';
+  }catch(err){status.className='negative';status.textContent='Не удалось подтвердить расчёт. '+err.message}
+  $('run').disabled=false;
+});
+$('download').addEventListener('click',()=>{
+  const url=URL.createObjectURL(new Blob([$('python').textContent],{type:"text/plain;charset=utf-8"}));
+  const el=document.createElement('a');el.download='blago_lab_01.py';el.href=url;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+$('bar').style.width=100*reference.more/reference.matrices+'%';
+matrix();render();
+</script></body></html>

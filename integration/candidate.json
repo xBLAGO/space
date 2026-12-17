@@ -185,6 +185,7 @@
     "tests/test_pilot_safety.py": "ed2bcd4564420ecd8551fa1cae6ee94c75778f6c12ab5b42377ebce74a782ab6",
     "tests/test_privacy.py": "1a0a27faf7b8e9a30a237277fc4f4f6c096317354ba36023d207b640301cfc4f",
     "tests/test_retention_ops.py": "460fd15ef335a08410df703d52de35c40c6961ad7a65d92412541f2afd789a47",
+    "tests/test_science_lab_01.py": "649ad1098fe0e7750482171b7ee9b6959c96a93d7e129093f0a3fd3d570d83aa",
     "tests/test_semantic_memory.py": "9e2dcd81af9e8b78a94e7bc52c9816ff52e4ab2d70e7910daf4d37f006a374e3",
     "tests/test_telegram.py": "c59af54115d2c75a6b85794b8c2b23e28ab51b3caa7ce52b708cd2f7f14eb4ee",
     "tests/test_uel_checkpoint.py": "40e3b9e685555b35fe967ff3bf18a737ce97c56bf98f437d1589f4da3f5e687b",
