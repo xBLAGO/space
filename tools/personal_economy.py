@@ -1,4 +1,4 @@
-"""Read-only, single-currency projection for one personal case."""
+"""Offline, single-currency projection for one synthetic personal case."""
 from dataclasses import dataclass
 from decimal import Decimal
 

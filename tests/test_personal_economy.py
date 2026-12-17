@@ -3,7 +3,7 @@ from decimal import Decimal
 
 from tools.personal_economy_lab import repair_example
 from xblago.domain.collective_calculator import AccountingError, OfflineRateProvider, Quote, ValueEngine
-from xblago.domain.personal_economy import SourcedAmount, estimate_case
+from tools.personal_economy import SourcedAmount, estimate_case
 
 
 def rub(ref, amount):

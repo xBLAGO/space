@@ -4,7 +4,7 @@ from dataclasses import asdict
 import json
 
 from xblago.domain.collective_calculator import AccountingError, OfflineRateProvider, Quote, ValueEngine
-from xblago.domain.personal_economy import SourcedAmount, estimate_case
+from tools.personal_economy import SourcedAmount, estimate_case
 
 
 def repair_example(budget_rub=None):
