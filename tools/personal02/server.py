@@ -42,6 +42,7 @@ def handler(app):
                     app.web.session(self.token());return self.send(200,app.teaching_example())
                 self.send(404,{'error':'Not found'})
             except ApiError as e:self.send(e.status,{'error':str(e)})
+            except Rejected as e:self.send(503,{'error':str(e)})
         def do_POST(self):
             try:
                 host=self.headers.get('Host','')

@@ -11,7 +11,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.341696,
+      "wall_seconds": 0.344051,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -35,7 +35,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.392094,
+      "wall_seconds": 0.235667,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -59,7 +59,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.363417,
+      "wall_seconds": 0.224595,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -83,7 +83,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.337178,
+      "wall_seconds": 0.211313,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -107,7 +107,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.262407,
+      "wall_seconds": 0.232843,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -131,7 +131,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.294988,
+      "wall_seconds": 0.23228,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -155,7 +155,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.313056,
+      "wall_seconds": 0.25298,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -179,7 +179,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.516865,
+      "wall_seconds": 0.252863,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -203,7 +203,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.459603,
+      "wall_seconds": 0.276049,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -227,7 +227,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.389195,
+      "wall_seconds": 0.283788,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -251,7 +251,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.353624,
+      "wall_seconds": 0.292595,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -275,7 +275,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.396815,
+      "wall_seconds": 0.553426,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -299,7 +299,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.399693,
+      "wall_seconds": 0.318151,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -323,7 +323,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.40496,
+      "wall_seconds": 0.335917,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -347,7 +347,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.412237,
+      "wall_seconds": 0.33895,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -371,7 +371,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.505309,
+      "wall_seconds": 0.367537,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -395,7 +395,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.569404,
+      "wall_seconds": 0.389203,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -419,7 +419,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.530429,
+      "wall_seconds": 0.398353,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -443,7 +443,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.503317,
+      "wall_seconds": 0.391891,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -467,7 +467,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.531627,
+      "wall_seconds": 0.416517,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -491,7 +491,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.500862,
+      "wall_seconds": 0.454714,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -515,7 +515,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.528499,
+      "wall_seconds": 0.445866,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -539,7 +539,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.564155,
+      "wall_seconds": 0.452139,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",
@@ -563,7 +563,7 @@
         "explicit_confirmation": true,
         "withdrawal": true
       },
-      "wall_seconds": 0.549603,
+      "wall_seconds": 0.461633,
       "clarifications": 0,
       "external_provider_calls": 0,
       "external_provider_cost_rub": "0",

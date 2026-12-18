@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from threading import RLock
 
 from xblago.core.messages import ConversationTurn
+from xblago.core.memory import is_sensitive_memory
 from tools.personal_economy_lab import repair_example
 from tools.personal_economy import SourcedAmount, estimate_case
 
@@ -35,12 +36,31 @@ class PersonalRuntime:
         row = db.execute('SELECT revision,epoch FROM context_versions WHERE blago_user_id=?', (uid,)).fetchone()
         return tuple(row) if row else None
 
+    def _cases(self, uid):
+        cases={k[len(PREFIX):]:v for k,v in self.store.all_memory(uid).items() if k.startswith(PREFIX)}
+        with self.store._connect() as db:
+            for value in cases.values():
+                source=db.execute('SELECT text FROM dialogue_turns WHERE id=? AND blago_user_id=?',(value.get('source_turn_id'),uid)).fetchone()
+                if not source or source[0]!=value.get('source_text'):
+                    value.update(source_state='UNKNOWN',source_turn_id=None,source_text=None)
+            rows=db.execute("SELECT u.id,u.text,a.text AS receipt FROM lifecycle_history_pairs p JOIN dialogue_turns u ON u.id=p.user_turn JOIN dialogue_turns a ON a.id=p.assistant_turn WHERE u.blago_user_id=? AND a.blago_user_id=? AND a.text LIKE 'PERSONAL02_DIARY %' ORDER BY u.id",(uid,uid)).fetchall()
+        for row in rows:
+            try:
+                value=json.loads(row['receipt'][len('PERSONAL02_DIARY '):])
+                if value['kind']!='diary' or value['source_turn_id']!=row['id']:raise ValueError()
+                if value['id'] in cases and cases[value['id']]['kind']!='diary':raise ValueError()
+                value.update(text=row['text'],source_text=row['text'])
+                if value['version']>cases.get(value['id'],{}).get('version',0):cases[value['id']]=value
+            except (ValueError,TypeError,KeyError) as exc:
+                raise Rejected('UNKNOWN_RECOVERY: исходная запись дневника недоступна') from exc
+        return cases
+
     def today(self, token):
-        uid = self._identity(token)
-        values = self.store.all_memory(uid)
-        return {'mode': 'SYNTHETIC · LOCAL · NO EXTERNAL PROVIDER',
-                'cases': [v for k,v in values.items() if k.startswith(PREFIX)],
-                'provider': 'LOCAL_RULES_NOT_LIVE_LLM'}
+        with self.store._locked_transaction():
+            uid = self._identity(token)
+            return {'mode': 'SYNTHETIC · LOCAL · NO EXTERNAL PROVIDER',
+                    'cases': list(self._cases(uid).values()),
+                    'provider': 'LOCAL_RULES_NOT_LIVE_LLM'}
 
     def prepare(self, token, text, choice, case_id=None, expected_version=None, economics=None):
         uid = self._identity(token)
@@ -79,9 +99,11 @@ class PersonalRuntime:
             raise Rejected('Выберите способ обработки')
         with self.store._locked_transaction() as db:
             fence = self._version(db, uid)
-            current = self.store.all_memory(uid).get(PREFIX + str(case_id)) if case_id else None
+            current = self._cases(uid).get(str(case_id)) if case_id else None
             if case_id and (not current or current['version'] != expected_version):
                 raise Rejected('409: версия изменилась; обновите Сегодня')
+        if current and ((choice=='diary') != (current['kind']=='diary')):
+            raise Rejected('Переход между дневником и памятью требует отдельного согласия')
         if choice == 'result' and not current:
             raise Rejected('Результат требует существующего плана')
         estimate = None
@@ -156,7 +178,7 @@ class PersonalRuntime:
                 raise Rejected('409: предпросмотр недоступен')
             key = PREFIX + draft['case_id']
             with self.store._locked_transaction() as db:
-                current = self.store.all_memory(uid).get(key)
+                current = self._cases(uid).get(draft['case_id'])
                 # A committed operation may be retried; never duplicate costs/history.
                 if current and current.get('operation') == preview_id:
                     return current
@@ -171,6 +193,8 @@ class PersonalRuntime:
                              status='done' if draft['choice']=='result' else 'open',
                              provenance='SELF_DECLARED', audience='private')
                 if draft['choice']=='result':value['economics']=draft['economics']
+                if draft['choice']=='diary' and is_sensitive_memory('diary',draft['text']):
+                    raise Rejected('Не сохранено: действующая политика отклонила содержимое')
                 before = db.execute('SELECT COALESCE(MAX(id),0) FROM dialogue_turns').fetchone()[0]
                 self.store.append_exchange(uid, (ConversationTurn(role='user',text=draft['text']),
                     ConversationTurn(role='assistant',text='Подтверждено участником: '+draft['reply'])), channel='web')
@@ -181,8 +205,13 @@ class PersonalRuntime:
                 if draft['choice'] != 'diary':
                     db.execute("INSERT INTO blago_needs VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET description=excluded.description,status=excluded.status",
                         (value['id'],uid,'Личное дело',draft['text'],'private',value['status'],value['updated_at']))
-                try:self.store.set_memory(uid,key,value)
-                except ValueError as exc:raise Rejected('Не сохранено: действующая политика памяти отклонила запись') from exc
+                if draft['choice']=='diary':
+                    receipt={k:v for k,v in value.items() if k not in ('text','source_text')}
+                    db.execute('UPDATE dialogue_turns SET text=? WHERE id=? AND blago_user_id=?',
+                        ('PERSONAL02_DIARY '+json.dumps(receipt,ensure_ascii=False),ids[1],uid))
+                else:
+                    try:self.store.set_memory(uid,key,value)
+                    except ValueError as exc:raise Rejected('Не сохранено: действующая политика памяти отклонила запись') from exc
                 db.execute('UPDATE context_versions SET revision=revision+1 WHERE blago_user_id=?',(uid,))
                 self.conversations.pop((uid,token),None)
                 return value
@@ -191,7 +220,7 @@ class PersonalRuntime:
         uid = self._identity(token)
         with self.store._locked_transaction() as db:
             key = PREFIX + case_id
-            value = self.store.all_memory(uid).get(key)
+            value = self._cases(uid).get(case_id)
             if not value or value['version'] != version:
                 raise Rejected('409: версия изменилась')
             for turn_id in value['history_ids']:

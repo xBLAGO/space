@@ -127,3 +127,40 @@ class Personal02Tests(unittest.TestCase):
             self.assertRegex(draft['preview_id'],r'^[a-z]{32}$')
         p=self.draft()
         self.assertEqual(self.app.confirm(self.token,p['preview_id'])['version'],1)
+
+    def test_diary_is_not_semantic_or_legacy_memory_or_need(self):
+        preview=self.draft('SYNTHETIC_DIARY_ONLY_ABC','diary')
+        value=self.app.confirm(self.token,preview['preview_id'])
+        uid=self.web.session(self.token)[0]
+        self.assertEqual(self.web.store.all_memory(uid),{})
+        with self.web.store._connect() as db:
+            self.assertEqual(db.execute('SELECT count(*) FROM blago_needs WHERE blago_user_id=?',(uid,)).fetchone()[0],0)
+        self.assertEqual(PersonalRuntime(self.web).today(self.token)['cases'][0],value)
+        self.assertEqual(self.app.confirm(self.token,preview['preview_id']),value)
+        p=self.draft('Исправленная дневниковая запись','diary',case_id=value['id'],expected_version=1)
+        updated=self.app.confirm(self.token,p['preview_id'])
+        self.assertEqual(updated['version'],2)
+        self.assertEqual(self.web.store.all_memory(uid),{})
+        self.app.withdraw(self.token,value['id'],2)
+        self.assertEqual(self.app.today(self.token)['cases'],[])
+
+    def test_diary_withdrawal_survives_old_backup(self):
+        from xblago.core.privacy_maintenance import restore
+        preview=self.draft('SYNTHETIC_OLD_DIARY_ABC','diary')
+        value=self.app.confirm(self.token,preview['preview_id'])
+        uid=self.web.session(self.token)[0]
+        backup=self.web.store.backup_database()
+        self.app.withdraw(self.token,value['id'],1)
+        recovered=restore(backup,Path(os.environ['XBLAGO_SECURITY_JOURNAL_DIR']))
+        self.assertEqual(recovered.recent_history(uid,100),())
+        self.assertEqual(recovered.all_memory(uid),{})
+
+    def test_missing_original_turn_is_unknown_not_invented_provenance(self):
+        value=self.app.confirm(self.token,self.draft('Хочу починить велосипед')['preview_id'])
+        uid=self.web.session(self.token)[0]
+        self.web.store.clear_history(uid)
+        case=self.app.today(self.token)['cases'][0]
+        self.assertEqual(case['text'],value['text'])
+        self.assertEqual(case['source_state'],'UNKNOWN')
+        self.assertIsNone(case['source_turn_id'])
+        self.assertIsNone(case['source_text'])

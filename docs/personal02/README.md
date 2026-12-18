@@ -31,7 +31,7 @@ export PYTHONPATH=/tmp/blago-closed-pilot-cpython-driver:.:src
 
 ## Архитектура и ограничения
 
-Используются `WebApp.session` / IdentityRuntime, `SQLiteBlagoStore._locked_transaction`, canonical `memory_facts`, `dialogue_turns`, `blago_needs`, `lifecycle_history_pairs`. Таблицы/миграции не добавлены. UEL не расширяется неподдерживаемым типом PERSONAL; события Help/Asset/Capital не подменяются. Это приватный личный план, не новый lifecycle взаимопомощи.
+Используются `WebApp.session` / IdentityRuntime, `SQLiteBlagoStore._locked_transaction`, canonical `memory_facts`, `dialogue_turns`, `blago_needs`, `lifecycle_history_pairs`. Дневник хранится только в canonical dialogue pairs с приватной квитанцией; не попадает в semantic_memory, memory_facts или blago_needs. План сохраняется отдельно по выбору участника. Таблицы/миграции не добавлены. UEL не расширяется неподдерживаемым типом PERSONAL; события Help/Asset/Capital не подменяются. Это приватный личный план, не новый lifecycle взаимопомощи.
 
 Между #61 и #59 общий предок #26 `34ed8a6c47eb7c90f7eaa5a6807bb1eee78f97a8`. Целиком #59 не переносится: там другой набор схем и история записывается до согласия на биографию. #62 читается как исследовательское требование; его лаборатория не становится runtime.
 

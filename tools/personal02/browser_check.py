@@ -47,6 +47,12 @@ def run(url,credentials,output,chrome):
         page.locator('#preview').wait_for(state='visible');page.locator('#confirm').click()
         expect(page.locator('#cases')).to_contain_text('Исправление: результат проверен повторно')
         checks['corrected_source_visible']='Источник: реплика №' in page.locator('#cases').inner_text()
+        page.locator('#message').fill('SYNTHETIC_DIARY_BROWSER_ABC')
+        page.get_by_role('button',name='Оставить в дневнике',exact=True).click()
+        page.locator('#preview').wait_for(state='visible');page.locator('#confirm').click()
+        expect(page.get_by_role('heading',name='Личный дневник',exact=True)).to_be_visible()
+        checks['diary_has_separate_view']='SYNTHETIC_DIARY_BROWSER_ABC' in page.locator('#cases').inner_text()
+        page.set_viewport_size({'width':360,'height':800});page.screenshot(path=str(out/'mobile-diary.png'),full_page=True)
         b=browser.new_context();other=b.new_page();other.goto(url)
         other.locator('#username').fill('fictional_b');other.locator('#password').fill(accounts['fictional_b']);other.locator('#login').click();other.locator('#workspace').wait_for(state='visible')
         checks['other_user_has_no_case']=other.locator('#cases article').count()==0

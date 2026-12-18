@@ -1,10 +1,13 @@
 test_atomic_failure_rolls_back_content (tests.test_personal02.Personal02Tests.test_atomic_failure_rolls_back_content) ... ok
 test_confirm_restart_isolation_and_source (tests.test_personal02.Personal02Tests.test_confirm_restart_isolation_and_source) ... ok
 test_default_off (tests.test_personal02.Personal02Tests.test_default_off) ... ok
+test_diary_is_not_semantic_or_legacy_memory_or_need (tests.test_personal02.Personal02Tests.test_diary_is_not_semantic_or_legacy_memory_or_need) ... ok
+test_diary_withdrawal_survives_old_backup (tests.test_personal02.Personal02Tests.test_diary_withdrawal_survives_old_backup) ... ok
 test_ephemeral_conversation_and_no_model_dependency (tests.test_personal02.Personal02Tests.test_ephemeral_conversation_and_no_model_dependency) ... ok
 test_example_and_unknowns (tests.test_personal02.Personal02Tests.test_example_and_unknowns) ... ok
 test_explicit_text_commands_use_same_consent_gateway (tests.test_personal02.Personal02Tests.test_explicit_text_commands_use_same_consent_gateway) ... ok
 test_metadata_identifiers_never_resemble_payment_or_phone_numbers (tests.test_personal02.Personal02Tests.test_metadata_identifiers_never_resemble_payment_or_phone_numbers) ... ok
+test_missing_original_turn_is_unknown_not_invented_provenance (tests.test_personal02.Personal02Tests.test_missing_original_turn_is_unknown_not_invented_provenance) ... ok
 test_no_content_before_consent_and_restart (tests.test_personal02.Personal02Tests.test_no_content_before_consent_and_restart) ... ok
 test_old_backup_does_not_restore_withdrawn_content (tests.test_personal02.Personal02Tests.test_old_backup_does_not_restore_withdrawn_content) ... ok
 test_sourced_economics_replay_and_unknown_rate (tests.test_personal02.Personal02Tests.test_sourced_economics_replay_and_unknown_rate) ... ok
@@ -12,6 +15,6 @@ test_two_tabs_and_no_double_result (tests.test_personal02.Personal02Tests.test_t
 test_withdraw_removes_case_and_history (tests.test_personal02.Personal02Tests.test_withdraw_removes_case_and_history) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 21.522s
+Ran 15 tests in 28.307s
 
 OK
