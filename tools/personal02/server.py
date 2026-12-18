@@ -19,14 +19,14 @@ from xblago.integrations.web import WebApp, ApiError
 def handler(app):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args): pass  # Never log messages, cookies or credentials.
-        def send(self,status,value,cookie=None,html=False):
+        def send(self,status,value,cookie=None,html=False,content_type=None):
             body=value.encode() if html else json.dumps(value,ensure_ascii=False).encode()
             self.send_response(status)
-            self.send_header('Content-Type','text/html; charset=utf-8' if html else 'application/json; charset=utf-8')
+            self.send_header('Content-Type',content_type or ('text/html; charset=utf-8' if html else 'application/json; charset=utf-8'))
             self.send_header('Content-Length',str(len(body)))
             self.send_header('Cache-Control','no-store')
             self.send_header('X-Content-Type-Options','nosniff')
-            self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+            self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
             if cookie:self.send_header('Set-Cookie',cookie)
             self.end_headers();self.wfile.write(body)
         def token(self):
@@ -35,6 +35,7 @@ def handler(app):
         def do_GET(self):
             try:
                 if self.path=='/':return self.send(200,Path(__file__).with_name('index.html').read_text(),html=True)
+                if self.path=='/ui.js':return self.send(200,Path(__file__).with_name('ui.js').read_text(),html=True,content_type='text/javascript; charset=utf-8')
                 if self.path=='/api/today':return self.send(200,app.today(self.token()))
                 if self.path=='/api/me':
                     _,csrf=app.web.session(self.token());return self.send(200,{'csrf':csrf})
@@ -60,6 +61,9 @@ def handler(app):
                 if not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),csrf):raise ApiError(403,'CSRF rejected')
                 if self.path=='/api/command':result=app.command(token,**data)
                 elif self.path=='/api/prepare':result=app.prepare(token,**data)
+                elif self.path=='/api/cancel':result=app.cancel(token,**data)
+                elif self.path=='/api/preview-status':result=app.preview_status(token,**data)
+                elif self.path=='/api/editor-advance':result=app.advance_editor(token,**data)
                 elif self.path=='/api/confirm':result=app.confirm(token,**data)
                 elif self.path=='/api/withdraw':result=app.withdraw(token,**data)
                 elif self.path=='/api/logout':

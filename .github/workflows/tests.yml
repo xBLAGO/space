@@ -83,6 +83,10 @@ jobs:
         run: python -m compileall -q src tests
       - name: Install browser acceptance tool
         run: python -m pip install playwright==1.64.1
+      - name: Personal MVP 02.1 real HTTP SQLite and mobile Chrome regression
+        run: PYTHONPATH=.:src python -m tools.personal02.check021 --synthetic --new-root "$RUNNER_TEMP/personal021-state" --output "$RUNNER_TEMP/personal021-browser" --chrome "$(command -v google-chrome)"
+      - name: Personal MVP 02.1 cold process restart
+        run: PYTHONPATH=.:src python -m tools.personal02.restart021 --synthetic --new-root "$RUNNER_TEMP/personal021-restart-state" --output "$RUNNER_TEMP/personal021-restart.json"
       - name: Real Chrome WebAuthn UI (virtual CTAP2, synthetic localhost)
         run: python tools/pilot_browser_check.py --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/browser-evidence" --integration
       - name: Help 01 two-person browser cycle
@@ -135,10 +139,13 @@ jobs:
       - name: Integration 02 one-database cross-channel user journey
         run: PYTHONPATH=.:src python -m tools.unified_mvp_check --output "$RUNNER_TEMP/unified-mvp-check.json"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: pilot-browser-evidence
           path: |
             ${{ runner.temp }}/browser-evidence
+            ${{ runner.temp }}/personal021-browser
+            ${{ runner.temp }}/personal021-restart.json
             ${{ runner.temp }}/integration-evidence.json
             ${{ runner.temp }}/help-browser
             ${{ runner.temp }}/help-demo.json
@@ -430,4 +437,4 @@ jobs:
       - name: Docker personal consent, restart and synthetic economics (no network)
         run: |
           docker run --rm --network none -v "$PWD/tools:/app/tools:ro" -v "$PWD/tests:/app/tests:ro" --entrypoint python \
-            xblago-space:${{ github.sha }} -m unittest tests.test_personal02 -v
+            xblago-space:${{ github.sha }} -m unittest tests.test_personal02 tests.test_personal021 -v

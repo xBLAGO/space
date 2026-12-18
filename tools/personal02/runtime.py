@@ -1,6 +1,7 @@
 """Consent gateway over canonical memory, private needs and dialogue pairs.
 No new tables, identity, Help state machine, financial ledger or UEL stream.
 """
+import copy
 import json
 import os
 import secrets
@@ -20,11 +21,14 @@ class Rejected(ValueError):
     pass
 
 class PersonalRuntime:
-    def __init__(self, web):
+    def __init__(self, web, clock=None):
         if os.getenv('BLAGO_PERSONAL02') != 'synthetic-only':
             raise Rejected('Personal MVP is OFF; synthetic-only is required')
         self.web, self.store = web, web.store
         self.pending = {}
+        self.receipts = {}
+        self.editors = {}
+        self.clock = clock
         self.conversations = {}
         self.conversation_times = {}
         self.lock = RLock()
@@ -62,24 +66,117 @@ class PersonalRuntime:
                     'cases': list(self._cases(uid).values()),
                     'provider': 'LOCAL_RULES_NOT_LIVE_LLM'}
 
-    def prepare(self, token, text, choice, case_id=None, expected_version=None, economics=None):
-        uid = self._identity(token)
-        with self.lock:
-            expired=[k for k,t in self.conversation_times.items() if time.monotonic()-t>900]
-            for k in expired:
+    def _now(self):
+        return self.clock() if self.clock else time.monotonic()
+
+    def _finish(self, ident, state):
+        draft=self.pending.pop(ident)
+        self.receipts[ident]={k:draft[k] for k in ('uid','session','case_id','editor_id','editor_revision')}
+        self.receipts[ident]['state']=state
+        while len(self.receipts)>512:self.receipts.pop(next(iter(self.receipts)))
+
+    def _expire(self):
+        now=self._now()
+        for k,t in list(self.conversation_times.items()):
+            if now>=t+900:
                 self.conversation_times.pop(k,None);self.conversations.pop(k,None)
-        if not isinstance(text, str) or not 1 <= len(text.strip()) <= 4000:
+        for ident,draft in list(self.pending.items()):
+            if now>=draft['expires']:self._finish(ident,'EXPIRED')
+
+    def _editor(self, uid, token, editor_id, revision):
+        if editor_id is None:return None
+        if not isinstance(editor_id,str) or not 1<=len(editor_id)<=80:raise Rejected('Некорректный редактор')
+        key=(uid,token,editor_id)
+        if key not in self.editors:
+            if len(self.editors)>=512:raise Rejected('Лимит редакторов')
+            self.editors[key]=0
+        if isinstance(revision,bool) or not isinstance(revision,int) or revision!=self.editors[key]:
+            raise Rejected('409: устаревшая версия редактора')
+        return key
+
+    def _operation(self, uid, token, ident):
+        draft=self.pending.get(ident)
+        receipt=self.receipts.get(ident)
+        item=draft or receipt
+        if item and (item['uid']!=uid or item['session']!=token):raise Rejected('409: предпросмотр недоступен')
+        if draft:return {'state':'ACTIVE','preview_id':ident}
+        if receipt:
+            result={'state':receipt['state'],'preview_id':ident}
+            if receipt['state']=='COMMITTED':
+                current=self._cases(uid).get(receipt['case_id'])
+                if current:result['case']=current
+                else:result['state']='UNAVAILABLE'
+            return result
+        # A committed operation can be checked after process restart without replaying it.
+        for current in self._cases(uid).values():
+            if current.get('operation')==ident:return {'state':'COMMITTED','preview_id':ident,'case':current}
+        raise Rejected('409: предпросмотр недоступен; сверьте Сегодня')
+
+    def preview_status(self, token, preview_id):
+        uid=self._identity(token)
+        with self.lock:
+            self._expire()
+            with self.store._locked_transaction():return self._operation(uid,token,preview_id)
+
+    def cancel(self, token, preview_id):
+        uid=self._identity(token)
+        with self.lock:
+            self._expire()
+            with self.store._locked_transaction():
+                result=self._operation(uid,token,preview_id)
+                if result['state']=='ACTIVE':
+                    self._finish(preview_id,'CANCELED')
+                    return {'state':'CANCELED','preview_id':preview_id}
+                return result
+
+    def advance_editor(self, token, editor_id, editor_revision):
+        uid=self._identity(token)
+        with self.lock:
+            self._expire()
+            existing=self.editors.get((uid,token,editor_id),0)
+            if isinstance(editor_revision,int) and not isinstance(editor_revision,bool) and 0<=editor_revision<existing:
+                return {'editor_revision':editor_revision+1,'invalidated':[],'replayed':True}
+            key=self._editor(uid,token,editor_id,editor_revision)
+            if key is None:raise Rejected('Редактор обязателен')
+            affected=[]
+            for ident,draft in list(self.pending.items()):
+                if (draft['uid'],draft['session'],draft['editor_id'])==key:
+                    self._finish(ident,'SUPERSEDED');affected.append(ident)
+            self.editors[key]+=1
+            return {'editor_revision':self.editors[key],'invalidated':affected}
+
+    @staticmethod
+    def _inputs(current):
+        if not current or not current.get('economics'):return None
+        if current.get('economics_inputs') is not None:return copy.deepcopy(current['economics_inputs'])
+        # Read only the original sourced snapshot from the previous format; no guessed costs.
+        e=current['economics']
+        def line(v):return None if v is None else {'source':v['ref'],'value':v['amount']}
+        return {'alternative':line(e['alternative']),'allocated_budget':line(e['dedicated_budget_before']),
+                'expenses':None if e['expense_lines'] is None else [line(v) for v in e['expense_lines']],
+                'expenses_complete':e['expense_lines'] is not None,'work_minutes':e['work_minutes']}
+
+    def prepare(self, token, text, choice, case_id=None, expected_version=None, economics=None,
+                economics_action='preserve', editor_id=None, editor_revision=None):
+        with self.lock:
+            return self._prepare(token,text,choice,case_id,expected_version,economics,economics_action,editor_id,editor_revision)
+
+    def _prepare(self, token, text, choice, case_id, expected_version, economics, economics_action, editor_id, editor_revision):
+        uid = self._identity(token)
+        self._expire()
+        self._editor(uid,token,editor_id,editor_revision)
+        if choice == 'discard' or (isinstance(text,str) and 'не запоминай' in text.casefold()):
+            self.conversations.pop((uid,token),None);self.conversation_times.pop((uid,token),None)
+            for ident,draft in list(self.pending.items()):
+                if draft['uid']==uid and draft['session']==token:self._finish(ident,'CANCELED')
+            return {'saved':False,'reply':'Не сохраняю. Сообщение не передаётся внешней модели.'}
+        if not isinstance(text,str) or not 1<=len(text.strip())<=4000:
             raise Rejected('Введите от 1 до 4000 символов')
-        if choice == 'discard' or 'не запоминай' in text.casefold():
-            self.conversations.pop((uid,token),None)
-            with self.lock:
-                self.pending = {k:v for k,v in self.pending.items() if v['uid'] != uid}
-            return {'saved': False, 'reply': 'Не сохраняю. Сообщение не передаётся внешней модели.'}
         if choice == 'talk':
             with self.lock:
                 k=(uid,token)
                 if k not in self.conversations and len(self.conversations)>=128:raise Rejected('Лимит временных разговоров')
-                self.conversation_times[k]=time.monotonic()
+                self.conversation_times[k]=self._now()
                 conversation=self.conversations.setdefault(k,[])
                 if sum(map(len,conversation))+len(text)>4000:
                     raise Rejected('Лимит временного разговора; сохраните выбранное или отмените')
@@ -106,30 +203,38 @@ class PersonalRuntime:
             raise Rejected('Переход между дневником и памятью требует отдельного согласия')
         if choice == 'result' and not current:
             raise Rejected('Результат требует существующего плана')
-        estimate = None
-        if economics is not None:
-            if choice != 'result' or not isinstance(economics, dict):
-                raise Rejected('Расчёт доступен только для подтверждаемого результата')
+        if economics_action not in ('preserve','replace','remove'):raise Rejected('Неизвестное действие расчёта')
+        if economics is not None and economics_action=='remove':raise Rejected('Удаление и замена расчёта несовместимы')
+        if economics is not None:economics_action='replace'
+        if economics_action!='preserve' and choice!='result':raise Rejected('Расчёт доступен только для результата')
+        estimate=copy.deepcopy((current or {}).get('economics'))
+        inputs=self._inputs(current)
+        if economics_action=='remove':estimate=None;inputs=None
+        if economics_action=='replace':
+            if not isinstance(economics,dict):raise Rejected('Нужны исходные данные расчёта')
+            inputs=copy.deepcopy(economics)
             def amount(name):
-                item = economics.get(name)
+                item=inputs.get(name)
                 if item is None:return None
-                if not isinstance(item,dict) or set(item) != {'value','source'}:
-                    raise Rejected('Каждая сумма требует значение и источник')
+                if not isinstance(item,dict) or set(item)!={'value','source'}:raise Rejected('Каждая сумма требует значение и источник')
                 return SourcedAmount(item['source'],item['value'],'RUB')
-            expenses = economics.get('expenses')
+            expenses=inputs.get('expenses')
+            complete=inputs.get('expenses_complete',expenses is not None)
+            if not isinstance(complete,bool):raise Rejected('Полнота расходов должна быть явно указана')
             if expenses is not None:
                 if not isinstance(expenses,list) or len(expenses)>30:raise Rejected('Некорректные расходы')
                 expenses=tuple(SourcedAmount(e['source'],e['value'],'RUB') for e in expenses)
+                if not complete:expenses+=(SourcedAmount('UNKNOWN:unreported',None,'RUB'),)
+            inputs['expenses_complete']=complete
             at=int(time.time())
             estimate=json.loads(json.dumps(asdict(estimate_case(currency='RUB',
                 alternative=amount('alternative'),income_lines=None,expense_lines=expenses,
-                dedicated_budget_before=amount('allocated_budget'),work_minutes=economics.get('work_minutes'),
+                dedicated_budget_before=amount('allocated_budget'),work_minutes=inputs.get('work_minutes'),
                 effective_at=at,now=at,rate_engine=None)),default=str))
-            estimate['ai_attributable_saving']='UNKNOWN'
-            estimate['budget_remaining']='UNKNOWN'
-            if estimate['expenses'] is not None and economics.get('allocated_budget'):
+            estimate['ai_attributable_saving']='UNKNOWN';estimate['budget_remaining']='UNKNOWN'
+            if estimate['expenses'] is not None and inputs.get('allocated_budget'):
                 from decimal import Decimal
-                estimate['budget_remaining']=str(Decimal(economics['allocated_budget']['value'])-Decimal(estimate['expenses']))
+                estimate['budget_remaining']=str(Decimal(inputs['allocated_budget']['value'])-Decimal(estimate['expenses']))
         # IDs contain letters only: numeric runs in hex IDs can resemble phone/card numbers
         # to the unchanged canonical sensitive-memory filter. This is metadata, not content.
         ident = ''.join(secrets.choice('abcdefghijklmnopqrstuvwxyz') for _ in range(32))
@@ -141,41 +246,66 @@ class PersonalRuntime:
             advice = 'Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.'
         draft = dict(uid=uid, session=token, text=text, choice=choice, fence=fence,
                      case_id=case_id or ident, expected_version=expected_version,
-                     expires=time.monotonic()+900, reply=advice, economics=estimate)
-        with self.lock:
-            self.pending = {k:v for k,v in self.pending.items() if v['expires'] > time.monotonic()}
-            if len(self.pending) >= 128:
-                raise Rejected('Слишком много черновиков; отмените лишние')
-            self.pending[ident] = draft
-        return {'preview_id': ident, 'text': text, 'reply': advice,
-                'economics': estimate, 'audience': 'Только я', 'provider': 'Не передаётся', 'saved': False,
-                'notice': 'До подтверждения — только оперативная память. После перезапуска черновик исчезнет.'}
+                     expires=self._now()+900, reply=advice, economics=estimate, economics_inputs=inputs,
+                     economics_action=economics_action,editor_id=editor_id,editor_revision=editor_revision)
+        if choice=='plan' and not case_id and (uid,token) in self.conversation_times:
+            draft['expires']=min(draft['expires'],self.conversation_times[(uid,token)]+900)
+        # Replacement within one editor retires the previous authorization, never another tab's.
+        for old,other in list(self.pending.items()):
+            if case_id and (other['uid'],other['session'],other['editor_id'],other['case_id'])==(uid,token,editor_id,case_id):
+                self._finish(old,'SUPERSEDED')
+        if len(self.pending)>=128:raise Rejected('Слишком много черновиков; отмените лишние')
+        self.pending[ident]=draft
+        return self._view(ident,draft)
 
-    def command(self, token, text):
-        """Explicit text commands and buttons converge on the same domain methods."""
+    @staticmethod
+    def _view(ident,draft):
+        return {'preview_id':ident,'text':draft['text'],'reply':draft['reply'],
+                'economics':copy.deepcopy(draft['economics']),'economics_inputs':copy.deepcopy(draft['economics_inputs']),
+                'economics_action':draft['economics_action'],'choice':draft['choice'],
+                'case_id':draft['case_id'],'expected_version':draft['expected_version'],
+                'audience':'Только я','provider':'Не передаётся','saved':False,
+                'notice':'Расчёт сохраняется без изменения.' if draft['economics_action']=='preserve' and draft['economics'] else
+                         'Расчёт будет удалён только после подтверждения.' if draft['economics_action']=='remove' else
+                         'До подтверждения — только оперативная память; срок 15 минут.'}
+
+    def command(self, token, text, editor_id=None):
         uid=self._identity(token)
-        command=text.strip().casefold()
-        if command=='подтверждаю сохранение':
-            with self.lock:
-                drafts=[k for k,v in self.pending.items() if v['uid']==uid and v['session']==token and v['expires']>time.monotonic()]
-            if len(drafts)!=1:raise Rejected('Уточните один действующий предпросмотр')
-            return {'saved':True,'case':self.confirm(token,drafts[0]),'reply':'Сохранено по явной команде'}
-        choices={'не сохранять':'discard','оставить в дневнике':'diary','составить план':'plan'}
-        if command in choices:
-            with self.lock:previous=list(self.conversations.get((uid,token),[]))
-            if not previous and command!='не сохранять':raise Rejected('Сначала сообщите, что хотите сохранить')
-            source='\n'.join(previous) or 'Не сохранять'
-            # prepare(plan) already assembles the current conversation.
-            if command=='составить план' and previous:source=previous[-1]
-            return self.prepare(token,source,choices[command])
-        return self.prepare(token,text,'talk')
+        with self.lock:
+            self._expire()
+            command=text.strip().casefold()
+            if command=='подтверждаю сохранение':
+                drafts=[k for k,v in self.pending.items() if v['uid']==uid and v['session']==token and v['editor_id']==editor_id]
+                if not drafts:raise Rejected('Нет действующего предпросмотра; сверьте Сегодня')
+                if len(drafts)>1:
+                    return {'saved':False,'selection_required':True,'previews':[self._view(k,self.pending[k]) for k in drafts],
+                            'reply':'Выберите один текст и просмотрите его перед подтверждением'}
+                return {'saved':True,'case':self.confirm(token,drafts[0]),'reply':'Сохранено по явной команде'}
+            choices={'не сохранять':'discard','оставить в дневнике':'diary','составить план':'plan'}
+            key=(uid,token,editor_id)
+            revision=self.editors.get(key,0) if editor_id is not None else None
+            if command in choices:
+                previous=list(self.conversations.get((uid,token),[]))
+                if not previous and command!='не сохранять':raise Rejected('Временный текст недоступен; напишите заново')
+                source='\n'.join(previous) or 'Не сохранять'
+                if command=='составить план' and previous:source=previous[-1]
+                result=self.prepare(token,source,choices[command],editor_id=editor_id,editor_revision=revision)
+                if previous and result.get('preview_id'):
+                    self.pending[result['preview_id']]['expires']=min(self.pending[result['preview_id']]['expires'],self.conversation_times[(uid,token)]+900)
+                return result
+            return self.prepare(token,text,'talk',editor_id=editor_id,editor_revision=revision)
 
     def confirm(self, token, preview_id):
         uid = self._identity(token)
         with self.lock:
-            draft = self.pending.get(preview_id)
-            if not draft or draft['uid'] != uid or draft['session'] != token or draft['expires'] < time.monotonic():
+            self._expire()
+            draft=self.pending.get(preview_id)
+            if not draft:
+                with self.store._locked_transaction():result=self._operation(uid,token,preview_id)
+                if result['state']=='COMMITTED':return result['case']
                 raise Rejected('409: предпросмотр недоступен')
+            if draft['uid']!=uid or draft['session']!=token:raise Rejected('409: предпросмотр недоступен')
+            self._editor(uid,token,draft['editor_id'],draft['editor_revision'])
             key = PREFIX + draft['case_id']
             with self.store._locked_transaction() as db:
                 current = self._cases(uid).get(draft['case_id'])
@@ -192,7 +322,9 @@ class PersonalRuntime:
                              updated_at=datetime.now(timezone.utc).isoformat(),
                              status='done' if draft['choice']=='result' else 'open',
                              provenance='SELF_DECLARED', audience='private')
-                if draft['choice']=='result':value['economics']=draft['economics']
+                if draft['choice']=='result':
+                    value['economics']=copy.deepcopy(draft['economics'])
+                    value['economics_inputs']=copy.deepcopy(draft['economics_inputs'])
                 if draft['choice']=='diary' and is_sensitive_memory('diary',draft['text']):
                     raise Rejected('Не сохранено: действующая политика отклонила содержимое')
                 before = db.execute('SELECT COALESCE(MAX(id),0) FROM dialogue_turns').fetchone()[0]
@@ -213,8 +345,11 @@ class PersonalRuntime:
                     try:self.store.set_memory(uid,key,value)
                     except ValueError as exc:raise Rejected('Не сохранено: действующая политика памяти отклонила запись') from exc
                 db.execute('UPDATE context_versions SET revision=revision+1 WHERE blago_user_id=?',(uid,))
-                self.conversations.pop((uid,token),None)
-                return value
+                self.conversations.pop((uid,token),None);self.conversation_times.pop((uid,token),None)
+            self._finish(preview_id,'COMMITTED')
+            for ident,other in list(self.pending.items()):
+                if other['uid']==uid:self._finish(ident,'SUPERSEDED')
+            return value
 
     def withdraw(self, token, case_id, version):
         uid = self._identity(token)
@@ -229,7 +364,8 @@ class PersonalRuntime:
             db.execute('DELETE FROM blago_needs WHERE id=? AND blago_user_id=?',(case_id,uid))
             self.store.delete_memory(uid,key)
         with self.lock:
-            self.pending = {k:v for k,v in self.pending.items() if v['uid'] != uid}
+            for ident,draft in list(self.pending.items()):
+                if draft['uid']==uid:self._finish(ident,'CANCELED')
             self.conversations = {k:v for k,v in self.conversations.items() if k[0] != uid}
         return {'withdrawn': True}
 

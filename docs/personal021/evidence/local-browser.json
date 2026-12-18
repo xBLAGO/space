@@ -1,0 +1,303 @@
+{
+  "format": "personal021-browser-1",
+  "sha": "a8cc7d35a6a47c93975760ed40169eb7d2da8889",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "server.py": "a44d2c668c2e237f4ba75f048cf076ab1018d88e077c5ecef6696f6a0819eb24",
+    "ui.js": "d0fbcdebcfbfa7b828a670dad0355e0643050d6a317818951d1e370f0ccfedde",
+    "index.html": "6b1e3703e03c5542898f6a570aab934c16b69252100f2516d4a01165701c151e",
+    "check021.py": "9e115d57c285139e34fce6454895ad2c956a95af9d09d56674b8a2c2cf882920",
+    "__init__.py": "1f68716667ad54e5f9eb64a775dbc3cb905d815ee4c23836dc9387e7b6be7cd5",
+    "runtime.py": "d53b1b1c90e42ec3f4ea8ce0cbbff3cf393d37a7498894d9c2cd5676fcc7ace0",
+    "browser_check.py": "3d5861a6892b0d1613dbadb48fb8e0811c83722478e28191d66ebc42b426e428",
+    "restart021.py": "7b4e7512351a4cfdfd61b692d325caf230f0db2ecdc76d6463349b26270f3148",
+    "study.py": "dffcabd2c501e5fc3fb91a1c5c43387a2e6d404638170a65259d99910e07f58a"
+  },
+  "synthetic": true,
+  "physical_devices": "NOT EXECUTED",
+  "results": [
+    {
+      "width": 360,
+      "checks": [
+        {
+          "case": "cancel-diary",
+          "status": "PASS",
+          "unchanged_snapshot": "9977f70486e83219e74d25f31df4c895723b8891e4d3e92680166b7a14131ce3"
+        },
+        {
+          "case": "cancel-plan",
+          "status": "PASS",
+          "unchanged_snapshot": "4d4e5deb2a1e894d28b8acc8ddcc516e8511aa6d932ae8218b28e92964e4c89d"
+        },
+        {
+          "case": "cancel-result",
+          "status": "PASS",
+          "unchanged_snapshot": "d27dac2c6c9e53d49b52322e4a65470ec47db6b109da095c0d479064cf4eb437"
+        },
+        {
+          "case": "two-diary-saves",
+          "status": "PASS"
+        },
+        {
+          "case": "expiry-899-900-901",
+          "status": "PASS"
+        },
+        {
+          "case": "text-only-economics",
+          "status": "PASS",
+          "economics": {
+            "currency": "RUB",
+            "effective_at": 1797606657,
+            "assessed_at": 1797606657,
+            "alternative": {
+              "ref": "fictional-quote",
+              "amount": "3000",
+              "currency": "RUB"
+            },
+            "income_lines": null,
+            "expense_lines": [
+              {
+                "ref": "fictional-part",
+                "amount": "400",
+                "currency": "RUB"
+              },
+              {
+                "ref": "fictional-model",
+                "amount": "20",
+                "currency": "RUB"
+              }
+            ],
+            "dedicated_budget_before": {
+              "ref": "fictional-allocation",
+              "amount": "1000",
+              "currency": "RUB"
+            },
+            "work_minutes": 40,
+            "income": null,
+            "expenses": "420",
+            "cash_change": null,
+            "estimated_saving": "2580",
+            "saving_available_from_budget": "580",
+            "saving_sats": null,
+            "magnitude_valuation": null,
+            "valuation_issue": "NO_HISTORICAL_RATE",
+            "ai_attributable_saving": "UNKNOWN",
+            "budget_remaining": "580"
+          }
+        },
+        {
+          "case": "price-change",
+          "status": "PASS",
+          "economics": {
+            "currency": "RUB",
+            "effective_at": 1797606658,
+            "assessed_at": 1797606658,
+            "alternative": {
+              "ref": "fictional-quote",
+              "amount": "3000",
+              "currency": "RUB"
+            },
+            "income_lines": null,
+            "expense_lines": [
+              {
+                "ref": "fictional-part",
+                "amount": "500",
+                "currency": "RUB"
+              },
+              {
+                "ref": "fictional-model",
+                "amount": "20",
+                "currency": "RUB"
+              }
+            ],
+            "dedicated_budget_before": {
+              "ref": "fictional-allocation",
+              "amount": "1000",
+              "currency": "RUB"
+            },
+            "work_minutes": 40,
+            "income": null,
+            "expenses": "520",
+            "cash_change": null,
+            "estimated_saving": "2480",
+            "saving_available_from_budget": "480",
+            "saving_sats": null,
+            "magnitude_valuation": null,
+            "valuation_issue": "NO_HISTORICAL_RATE",
+            "ai_attributable_saving": "UNKNOWN",
+            "budget_remaining": "480"
+          }
+        },
+        {
+          "case": "case-form-isolation",
+          "status": "PASS"
+        },
+        {
+          "case": "lost-cancel-response",
+          "status": "PASS"
+        },
+        {
+          "case": "lost-confirm-response",
+          "status": "PASS"
+        },
+        {
+          "case": "two-tabs-cas",
+          "status": "PASS"
+        },
+        {
+          "case": "late-calculation-response",
+          "status": "PASS",
+          "late_expenses": "420",
+          "current_expenses": "520"
+        },
+        {
+          "case": "logout-other-profile",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "width": 1280,
+      "checks": [
+        {
+          "case": "cancel-diary",
+          "status": "PASS",
+          "unchanged_snapshot": "15c042af4cb002ad62d5d5c7006f7a031ef2432e905d5d3c19fa05a522734caf"
+        },
+        {
+          "case": "cancel-plan",
+          "status": "PASS",
+          "unchanged_snapshot": "5e1b875a704312a9ccca9add5f4ede2db7b7b606137f35805c0237b680bde5f9"
+        },
+        {
+          "case": "cancel-result",
+          "status": "PASS",
+          "unchanged_snapshot": "b0072840dd6c10cce4a1479a4a6faafebfe7dbf031ebc5c63678a349a57a1a1f"
+        },
+        {
+          "case": "two-diary-saves",
+          "status": "PASS"
+        },
+        {
+          "case": "expiry-899-900-901",
+          "status": "PASS"
+        },
+        {
+          "case": "text-only-economics",
+          "status": "PASS",
+          "economics": {
+            "currency": "RUB",
+            "effective_at": 1797606685,
+            "assessed_at": 1797606685,
+            "alternative": {
+              "ref": "fictional-quote",
+              "amount": "3000",
+              "currency": "RUB"
+            },
+            "income_lines": null,
+            "expense_lines": [
+              {
+                "ref": "fictional-part",
+                "amount": "400",
+                "currency": "RUB"
+              },
+              {
+                "ref": "fictional-model",
+                "amount": "20",
+                "currency": "RUB"
+              }
+            ],
+            "dedicated_budget_before": {
+              "ref": "fictional-allocation",
+              "amount": "1000",
+              "currency": "RUB"
+            },
+            "work_minutes": 40,
+            "income": null,
+            "expenses": "420",
+            "cash_change": null,
+            "estimated_saving": "2580",
+            "saving_available_from_budget": "580",
+            "saving_sats": null,
+            "magnitude_valuation": null,
+            "valuation_issue": "NO_HISTORICAL_RATE",
+            "ai_attributable_saving": "UNKNOWN",
+            "budget_remaining": "580"
+          }
+        },
+        {
+          "case": "price-change",
+          "status": "PASS",
+          "economics": {
+            "currency": "RUB",
+            "effective_at": 1797606687,
+            "assessed_at": 1797606687,
+            "alternative": {
+              "ref": "fictional-quote",
+              "amount": "3000",
+              "currency": "RUB"
+            },
+            "income_lines": null,
+            "expense_lines": [
+              {
+                "ref": "fictional-part",
+                "amount": "500",
+                "currency": "RUB"
+              },
+              {
+                "ref": "fictional-model",
+                "amount": "20",
+                "currency": "RUB"
+              }
+            ],
+            "dedicated_budget_before": {
+              "ref": "fictional-allocation",
+              "amount": "1000",
+              "currency": "RUB"
+            },
+            "work_minutes": 40,
+            "income": null,
+            "expenses": "520",
+            "cash_change": null,
+            "estimated_saving": "2480",
+            "saving_available_from_budget": "480",
+            "saving_sats": null,
+            "magnitude_valuation": null,
+            "valuation_issue": "NO_HISTORICAL_RATE",
+            "ai_attributable_saving": "UNKNOWN",
+            "budget_remaining": "480"
+          }
+        },
+        {
+          "case": "case-form-isolation",
+          "status": "PASS"
+        },
+        {
+          "case": "lost-cancel-response",
+          "status": "PASS"
+        },
+        {
+          "case": "lost-confirm-response",
+          "status": "PASS"
+        },
+        {
+          "case": "two-tabs-cas",
+          "status": "PASS"
+        },
+        {
+          "case": "late-calculation-response",
+          "status": "PASS",
+          "late_expenses": "420",
+          "current_expenses": "520"
+        },
+        {
+          "case": "logout-other-profile",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

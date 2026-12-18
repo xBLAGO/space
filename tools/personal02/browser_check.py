@@ -34,18 +34,21 @@ def run(url,credentials,output,chrome):
         page.once('dialog',lambda d:d.accept('Велосипед починен; оцениваю результат как полезный'))
         page.get_by_role('button',name='Подтвердить результат',exact=True).click()
         page.locator('#resultFields').wait_for(state='visible')
+        page.locator('#editEconomics').click();expect(page.locator('#part')).to_be_enabled()
         for name,value in [('alternative','3000'),('alternativeSource','fictional-quote'),('budget','1000'),('budgetSource','fictional-allocation'),('part','400'),('partSource','fictional-part'),('modelCost','20'),('modelSource','fictional-model'),('minutes','40')]:
             page.locator('#'+name).fill(value)
         page.locator('#allExpenses').check();page.locator('#calculate').click()
         expect(page.locator('#resultEstimate')).to_contain_text('2580')
         page.locator('#confirm').click()
         expect(page.locator('#cases')).to_contain_text('Результат выполненного дела')
-        checks['sourced_result_420_2580_580']=all(t in page.locator('#cases').inner_text() for t in ('420','2580','580'))
+        original=page.request.get(url+'api/today').json()['cases'][0]['economics']
+        checks['sourced_result_420_2580_580']=all(original[k]==v and page.locator(f'[data-field="{k}"]').inner_text()==v for k,v in {'expenses':'420','estimated_saving':'2580','budget_remaining':'580'}.items())
         page.screenshot(path=str(out/'desktop-result.png'),full_page=True)
         page.once('dialog',lambda d:d.accept('Исправление: результат проверен повторно'))
         page.get_by_role('button',name='Исправить',exact=True).click()
         page.locator('#preview').wait_for(state='visible');page.locator('#confirm').click()
         expect(page.locator('#cases')).to_contain_text('Исправление: результат проверен повторно')
+        checks['text_correction_keeps_economics']=page.request.get(url+'api/today').json()['cases'][0]['economics']==original
         checks['corrected_source_visible']='Источник: реплика №' in page.locator('#cases').inner_text()
         page.locator('#message').fill('SYNTHETIC_DIARY_BROWSER_ABC')
         page.get_by_role('button',name='Оставить в дневнике',exact=True).click()
