@@ -1,0 +1,19 @@
+{
+  "format": "personal02-browser-1",
+  "scope": "LOCAL_SYNTHETIC_CHROME_EMULATION_NOT_PHYSICAL_PHONE",
+  "checks": {
+    "no_case_before_confirmation": true,
+    "unknown_not_fabricated": true,
+    "one_plan_after_double_click": true,
+    "exact_source": true,
+    "reload_retains_plan": true,
+    "no_horizontal_overflow": true,
+    "sourced_result_420_2580_580": true,
+    "corrected_source_visible": true,
+    "other_user_has_no_case": true,
+    "other_user_network_has_no_case": true,
+    "refusal_clears_input": true,
+    "refusal_not_in_readmodel": true
+  },
+  "status": "PASS"
+}

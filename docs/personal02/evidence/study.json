@@ -1,0 +1,584 @@
+{
+  "format": "personal02-study-1",
+  "synthetic": true,
+  "records": [
+    {
+      "case": "D1",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.341696,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "D1",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "D2",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.392094,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "D2",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "D3",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.363417,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "D3",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "D4",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.337178,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "D4",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "N1",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.262407,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "N1",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "N2",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.294988,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "N2",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "N3",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.313056,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "N3",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "N4",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.516865,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "N4",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "U1",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.459603,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "U1",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "U2",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.389195,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "U2",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "U3",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.353624,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "U3",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "U4",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.396815,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "U4",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "W1",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.399693,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "W1",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "W2",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.40496,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "W2",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "W3",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.412237,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "W3",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "W4",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.505309,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "W4",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "R1",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.569404,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "R1",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "R2",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.530429,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "R2",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "R3",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.503317,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "R3",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "R4",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.531627,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "R4",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "S1",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.500862,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "S1",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "S2",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.528499,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "S2",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "S3",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.564155,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "S3",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    },
+    {
+      "case": "S4",
+      "arm": "fixed_questions",
+      "scope": "CONSENT_GATEWAY_ONLY",
+      "checks": {
+        "no_early_write": true,
+        "explicit_confirmation": true,
+        "withdrawal": true
+      },
+      "wall_seconds": 0.549603,
+      "clarifications": 0,
+      "external_provider_calls": 0,
+      "external_provider_cost_rub": "0",
+      "total_compute_cost": "UNKNOWN",
+      "human_result": "NOT EXECUTED",
+      "task_solution_success": "NOT EVALUATED",
+      "consent_violations": 0
+    },
+    {
+      "case": "S4",
+      "arm": "live_ai",
+      "status": "NOT EXECUTED",
+      "reason": "No separately approved live-model environment; no model called"
+    }
+  ],
+  "comparison_effect": "UNKNOWN",
+  "claim": "Consent gateway exercise, not evidence of AI benefit"
+}

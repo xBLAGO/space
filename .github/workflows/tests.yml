@@ -426,3 +426,8 @@ jobs:
 
       - name: Docker three-node custody rehearsal (local only, no network)
         run: docker run --rm --network none -v "$PWD/tools:/app/tools:ro" -v "$PWD/experiments:/app/experiments:ro" --entrypoint python xblago-space:${{ github.sha }} -m tools.capital_custody_lab --output /tmp/custody093.json
+
+      - name: Docker personal consent, restart and synthetic economics (no network)
+        run: |
+          docker run --rm --network none -v "$PWD/tools:/app/tools:ro" -v "$PWD/tests:/app/tests:ro" --entrypoint python \
+            xblago-space:${{ github.sha }} -m unittest tests.test_personal02 -v
