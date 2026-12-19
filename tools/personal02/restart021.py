@@ -11,6 +11,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from tools.personal02.provenance import repository_status
 
 
 def run(root):
@@ -52,12 +53,19 @@ def run(root):
         p=api('prepare',{'text':'Ремонт выполнен','choice':'result','case_id':c['id'],'expected_version':1,'economics':e});c=api('confirm',{'preview_id':p['preview_id']});before=c['economics']
         p=api('prepare',{'text':'Исправлен только текст','choice':'result','case_id':c['id'],'expected_version':2});c=api('confirm',{'preview_id':p['preview_id']})
         assert c['economics']==before
+        p=api('prepare',{'text':'Неподтверждённая новая цена','choice':'result','case_id':c['id'],'expected_version':c['version'],
+                         'economics':dict(e,expenses=[{'value':'500','source':'fictional-part'},{'value':'20','source':'fictional-model'}]),
+                         'editor_id':'restart-editor','editor_revision':0})
+        work=api('begin-edit',{'preview_id':p['preview_id']})
+        p=api('preview-edit',{'edit_id':work['edit_id'],'editor_revision':work['editor_revision'],'text':'Новая цена и описание'})
+        c=api('confirm',{'preview_id':p['preview_id']});before=c['economics']
+        assert (before['expenses'],before['estimated_saving'],before['budget_remaining'])==('520','2480','480')
         stop();start(False);login()
         saved=api('today')['cases'];assert len(saved)==1 and saved[0]==c
         assert api('confirm',{'preview_id':p['preview_id']})==c
         assert len(api('today')['cases'])==1
         return {'format':'personal021-cold-restart-1','sha':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
-                'working_tree_dirty':bool(subprocess.check_output(['git','status','--porcelain'],text=True).strip()),
+                'repository_status':repository_status(), 'working_tree_dirty':bool(subprocess.check_output(['git','status','--porcelain'],text=True).strip()),
                 'status':'PASS','distinct_processes':pids[0]!=pids[1],'same_database':True,
                 'record_version':c['version'],'economics_unchanged':True,'economics':before,'duplicate_replay_created_record':False,
                 'live_model':'NOT EXECUTED','physical_device':'NOT EXECUTED'}

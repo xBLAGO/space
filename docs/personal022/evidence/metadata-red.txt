@@ -1,0 +1,27 @@
+test_random_metadata_prefix_cannot_be_mistaken_for_secret_label (tests.test_personal022.Personal022Tests.test_random_metadata_prefix_cannot_be_mistaken_for_secret_label) ... ERROR
+
+======================================================================
+ERROR: test_random_metadata_prefix_cannot_be_mistaken_for_secret_label (tests.test_personal022.Personal022Tests.test_random_metadata_prefix_cannot_be_mistaken_for_secret_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py", line 411, in confirm
+    try:self.store.set_memory(uid,key,value)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/blago-personal-mvp-021/src/xblago/core/storage.py", line 335, in set_memory
+    raise ValueError("Sensitive memory is not supported")
+ValueError: Sensitive memory is not supported
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-021/tests/test_personal022.py", line 133, in test_random_metadata_prefix_cannot_be_mistaken_for_secret_label
+    self.app.confirm(self.token,p['preview_id'])
+  File "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py", line 412, in confirm
+    except ValueError as exc:raise Rejected('Не сохранено: действующая политика памяти отклонила запись') from exc
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools.personal02.runtime.Rejected: Не сохранено: действующая политика памяти отклонила запись
+
+----------------------------------------------------------------------
+Ran 1 test in 1.967s
+
+FAILED (errors=1)

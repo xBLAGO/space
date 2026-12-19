@@ -1,0 +1,74 @@
+test_A_repriced_unconfirmed_economics_survives_text_edit (tests.test_personal022.Personal022Tests.test_A_repriced_unconfirmed_economics_survives_text_edit) ... ERROR
+test_B_first_unconfirmed_calculation_survives_text_edit (tests.test_personal022.Personal022Tests.test_B_first_unconfirmed_calculation_survives_text_edit) ... ERROR
+test_C_remove_intent_survives_text_edit (tests.test_personal022.Personal022Tests.test_C_remove_intent_survives_text_edit) ... ERROR
+test_exact_plan_replacement_does_not_recompose_conversation (tests.test_personal022.Personal022Tests.test_exact_plan_replacement_does_not_recompose_conversation) ... ERROR
+test_missing_source_is_not_fabricated_for_known_amount (tests.test_personal022.Personal022Tests.test_missing_source_is_not_fabricated_for_known_amount) ... ok
+test_unknown_amount_known_source_matrix (tests.test_personal022.Personal022Tests.test_unknown_amount_known_source_matrix) ... ERROR
+
+======================================================================
+ERROR: test_A_repriced_unconfirmed_economics_survives_text_edit (tests.test_personal022.Personal022Tests.test_A_repriced_unconfirmed_economics_survives_text_edit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-021/tests/test_personal022.py", line 23, in test_A_repriced_unconfirmed_economics_survives_text_edit
+    original=copy.deepcopy(p['economics']);p=self.text(p,'Новое описание')
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/blago-personal-mvp-021/tests/test_personal022.py", line 18, in text
+    r=self.app.begin_edit(self.token,p['preview_id'])
+      ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PersonalRuntime' object has no attribute 'begin_edit'
+
+======================================================================
+ERROR: test_B_first_unconfirmed_calculation_survives_text_edit (tests.test_personal022.Personal022Tests.test_B_first_unconfirmed_calculation_survives_text_edit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-021/tests/test_personal022.py", line 28, in test_B_first_unconfirmed_calculation_survives_text_edit
+    p=self.seed(False);original=copy.deepcopy(p['economics']);p=self.text(p,'Первое описание')
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/blago-personal-mvp-021/tests/test_personal022.py", line 18, in text
+    r=self.app.begin_edit(self.token,p['preview_id'])
+      ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PersonalRuntime' object has no attribute 'begin_edit'
+
+======================================================================
+ERROR: test_C_remove_intent_survives_text_edit (tests.test_personal022.Personal022Tests.test_C_remove_intent_survives_text_edit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-021/tests/test_personal022.py", line 33, in test_C_remove_intent_survives_text_edit
+    p=self.text(p,'Новое описание без расчёта');self.assertEqual(p['economics_action'],'remove');self.assertIsNone(p['economics'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/blago-personal-mvp-021/tests/test_personal022.py", line 18, in text
+    r=self.app.begin_edit(self.token,p['preview_id'])
+      ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PersonalRuntime' object has no attribute 'begin_edit'
+
+======================================================================
+ERROR: test_exact_plan_replacement_does_not_recompose_conversation (tests.test_personal022.Personal022Tests.test_exact_plan_replacement_does_not_recompose_conversation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-021/tests/test_personal022.py", line 39, in test_exact_plan_replacement_does_not_recompose_conversation
+    p=self.text(p,text);self.assertEqual(p['text'],text)
+      ^^^^^^^^^^^^^^^^^
+  File "/private/tmp/blago-personal-mvp-021/tests/test_personal022.py", line 18, in text
+    r=self.app.begin_edit(self.token,p['preview_id'])
+      ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PersonalRuntime' object has no attribute 'begin_edit'
+
+======================================================================
+ERROR: test_unknown_amount_known_source_matrix (tests.test_personal022.Personal022Tests.test_unknown_amount_known_source_matrix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-021/tests/test_personal022.py", line 47, in test_unknown_amount_known_source_matrix
+    p=self.app.prepare(self.token,'Неизвестная сумма','result',c['id'],2,economics=data)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py", line 162, in prepare
+    return self._prepare(token,text,choice,case_id,expected_version,economics,economics_action,editor_id,editor_revision)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py", line 237, in _prepare
+    estimate['budget_remaining']=str(Decimal(inputs['allocated_budget']['value'])-Decimal(estimate['expenses']))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: conversion from NoneType to Decimal is not supported
+
+----------------------------------------------------------------------
+Ran 6 tests in 13.792s
+
+FAILED (errors=5)

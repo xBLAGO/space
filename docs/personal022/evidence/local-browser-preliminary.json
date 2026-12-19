@@ -1,0 +1,335 @@
+{
+  "format": "personal022-browser-1",
+  "sha": "df66847859f8051d55307e6af33cea4c0a27d7dc",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "server.py": "bb73c4fa2055eb45440f924f67a0dad0d5619d967901d56ebe00afc4fdd91697",
+    "ui.js": "4856583045f708e2bfad8e56ec2e8e0bce18839ebdcc8c43b38158d5937a3ab6",
+    "index.html": "6b1e3703e03c5542898f6a570aab934c16b69252100f2516d4a01165701c151e",
+    "check021.py": "157e5eab42dc23104ddef0ae53a84cf53b7dad1fe777eb87556b0c9d19bd67e1",
+    "__init__.py": "1f68716667ad54e5f9eb64a775dbc3cb905d815ee4c23836dc9387e7b6be7cd5",
+    "runtime.py": "d015eaf779a7f4e9fef93217be6a95b935200c83e57ba99c26763c6af764adcf",
+    "browser_check.py": "3d5861a6892b0d1613dbadb48fb8e0811c83722478e28191d66ebc42b426e428",
+    "restart021.py": "8999c76b57b2feb30313b31980079a55a9eeff45745fd0c0d36a33bd8178b951",
+    "check022.py": "221240c0748f7ff04eb9b0466bbdf4fcfd099e49eb28210602e5a36ccc6e8ec2",
+    "provenance.py": "600f4e83af39ce9c76cc0e97087f28e7714a3f22898e8663676fb1244605f26c",
+    "study.py": "dffcabd2c501e5fc3fb91a1c5c43387a2e6d404638170a65259d99910e07f58a"
+  },
+  "repository_before": {
+    "working_tree_dirty": true,
+    "paths": [
+      {
+        "status": " M",
+        "path": ".github/workflows/tests.yml"
+      },
+      {
+        "status": " M",
+        "path": "integration/candidate.json"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/check021.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/restart021.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/runtime.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/server.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/ui.js"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/REPORT.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/1280-A.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/1280-E.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/360-A.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/360-E.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/before-browser.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/before-tests.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/local-browser-preliminary.json"
+      },
+      {
+        "status": "??",
+        "path": "tests/test_personal022.py"
+      },
+      {
+        "status": "??",
+        "path": "tools/personal02/check022.py"
+      },
+      {
+        "status": "??",
+        "path": "tools/personal02/provenance.py"
+      }
+    ],
+    "untracked_package_metadata_only": false
+  },
+  "mode": "ACCEPTANCE",
+  "results": [
+    {
+      "width": 360,
+      "checks": [
+        {
+          "case": "A-repriced-then-text",
+          "status": "PASS",
+          "observed": {
+            "expenses": "520",
+            "estimated_saving": "2480",
+            "budget_remaining": "480",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "A-saved-state",
+          "status": "PASS",
+          "observed": {
+            "expenses": "520",
+            "estimated_saving": "2480",
+            "budget_remaining": "480",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "B-first-calculation-then-text",
+          "status": "PASS",
+          "observed": {
+            "expenses": "420",
+            "estimated_saving": "2580",
+            "budget_remaining": "580",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "C-remove-then-text",
+          "status": "PASS",
+          "observed": null,
+          "action": "remove"
+        },
+        {
+          "case": "C-saved-removal",
+          "status": "PASS"
+        },
+        {
+          "case": "D-exact-plan-edit",
+          "status": "PASS",
+          "observed": "Проверить велосипед"
+        },
+        {
+          "case": "D-saved-exact-text",
+          "status": "PASS"
+        },
+        {
+          "case": "E-unknown-budget",
+          "status": "PASS",
+          "http_status": 200,
+          "observed": {
+            "expenses": "420",
+            "estimated_saving": "2580",
+            "budget_remaining": "UNKNOWN",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "lost-begin-edit-then-cancel",
+          "status": "PASS"
+        },
+        {
+          "case": "lost-preview-edit-then-cancel",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "width": 1280,
+      "checks": [
+        {
+          "case": "A-repriced-then-text",
+          "status": "PASS",
+          "observed": {
+            "expenses": "520",
+            "estimated_saving": "2480",
+            "budget_remaining": "480",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "A-saved-state",
+          "status": "PASS",
+          "observed": {
+            "expenses": "520",
+            "estimated_saving": "2480",
+            "budget_remaining": "480",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "B-first-calculation-then-text",
+          "status": "PASS",
+          "observed": {
+            "expenses": "420",
+            "estimated_saving": "2580",
+            "budget_remaining": "580",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "C-remove-then-text",
+          "status": "PASS",
+          "observed": null,
+          "action": "remove"
+        },
+        {
+          "case": "C-saved-removal",
+          "status": "PASS"
+        },
+        {
+          "case": "D-exact-plan-edit",
+          "status": "PASS",
+          "observed": "Проверить велосипед"
+        },
+        {
+          "case": "D-saved-exact-text",
+          "status": "PASS"
+        },
+        {
+          "case": "E-unknown-budget",
+          "status": "PASS",
+          "http_status": 200,
+          "observed": {
+            "expenses": "420",
+            "estimated_saving": "2580",
+            "budget_remaining": "UNKNOWN",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "lost-begin-edit-then-cancel",
+          "status": "PASS"
+        },
+        {
+          "case": "lost-preview-edit-then-cancel",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "repository_after": {
+    "working_tree_dirty": true,
+    "paths": [
+      {
+        "status": " M",
+        "path": ".github/workflows/tests.yml"
+      },
+      {
+        "status": " M",
+        "path": "integration/candidate.json"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/check021.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/restart021.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/runtime.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/server.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/ui.js"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/REPORT.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/1280-A.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/1280-E.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/360-A.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/360-E.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/before-browser.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/before-tests.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/local-browser-preliminary.json"
+      },
+      {
+        "status": "??",
+        "path": "tests/test_personal022.py"
+      },
+      {
+        "status": "??",
+        "path": "tools/personal02/check022.py"
+      },
+      {
+        "status": "??",
+        "path": "tools/personal02/provenance.py"
+      }
+    ],
+    "untracked_package_metadata_only": false
+  },
+  "paths_created_or_changed_during_test": []
+}

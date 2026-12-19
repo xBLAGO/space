@@ -61,6 +61,8 @@ def handler(app):
                 if not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),csrf):raise ApiError(403,'CSRF rejected')
                 if self.path=='/api/command':result=app.command(token,**data)
                 elif self.path=='/api/prepare':result=app.prepare(token,**data)
+                elif self.path=='/api/begin-edit':result=app.begin_edit(token,**data)
+                elif self.path=='/api/preview-edit':result=app.preview_edit(token,**data)
                 elif self.path=='/api/cancel':result=app.cancel(token,**data)
                 elif self.path=='/api/preview-status':result=app.preview_status(token,**data)
                 elif self.path=='/api/editor-advance':result=app.advance_editor(token,**data)

@@ -149,13 +149,34 @@ $('#editEconomics').onclick=async()=>{
   if(await retire(true)) { $('#resultEstimate').textContent='Расчёт изменяется. Нужен новый предпросмотр.'; say('Прежнее подтверждение недействительно. Укажите данные и пересчитайте.'); }
 };
 $('#editPreviewText').onclick=async()=>{
-  const context=editor, wasDirty=phase==='editing';
-  if (!context || !await retire(true)) return;
-  const text=prompt('Новая версия записи',context.text);
-  if (!text) { say('Изменение не сохранено. Старое подтверждение уже недействительно.'); return; }
-  editor.text=text; $('#previewText').textContent=text;
-  if(wasDirty && context.choice==='result') { say('Текст изменён. Пересчитайте для нового предпросмотра.'); return; }
-  await prepare(context.choice,text,context.case);
+  const context=editor;
+  if(!context)return;
+  if(phase==='editing') {
+    // Raw, not-yet-calculated inputs belong to this editor and remain untouched.
+    const text=prompt('Новая версия записи',context.text);
+    if(text) { editor.text=text; $('#previewText').textContent=text; say('Текст изменён. Нужен новый предпросмотр расчёта.'); }
+    return;
+  }
+  if(phase!=='preview'||!preview)return;
+  const old=preview.preview_id,seq=++generation;
+  phase='canceling';controls();
+  try {
+    const work=await api('begin-edit',{preview_id:old});
+    if(seq!==generation)return;
+    if(work.state==='COMMITTED') { await committed(work); return; }
+    editorRevision=work.editor_revision;preview=null;phase='editing';controls();
+    const chosen=prompt('Новая версия записи',context.text);
+    // Dismissing the text dialog keeps the entire unconfirmed snapshot, with a new grant.
+    const text=chosen===null||chosen===''?context.text:chosen;
+    phase='calculating';controls();
+    const v=await api('preview-edit',{edit_id:work.edit_id,text,editor_revision:editorRevision});
+    if(seq!==generation)return;
+    if(v.preview_id)render(v);else{clearEditor();say(v.reply);}
+  } catch(e) {
+    if(seq!==generation)return;
+    phase='uncertain';controls();say('Новый предпросмотр не подтверждён. Прежнее разрешение не используется. Повторите отмену или сверьте состояние.');
+    await refresh().catch(()=>{});
+  }
 };
 $('#removeEconomics').onclick=async()=>{
   const context=editor;

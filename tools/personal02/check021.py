@@ -13,6 +13,7 @@ from http.server import ThreadingHTTPServer
 from unittest.mock import patch
 from playwright.async_api import async_playwright, expect
 from tools.integration_fixture import create
+from tools.personal02.provenance import repository_status
 from tools.personal02.runtime import PersonalRuntime
 from tools.personal02.server import handler
 from xblago.core.storage import SQLiteBlagoStore
@@ -189,14 +190,18 @@ async def viewport(width,root,out,chrome):
 
 async def main(args):
     args.output.mkdir(parents=True,exist_ok=True);args.new_root.mkdir(mode=0o700,parents=False,exist_ok=False)
-    report={'format':'personal021-browser-1','sha':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(), 'working_tree_dirty':bool(subprocess.check_output(['git','status','--porcelain'],text=True).strip()), 'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest()for p in Path(__file__).parent.iterdir()if p.is_file()},'synthetic':True,'physical_devices':'NOT EXECUTED','results':[]}
+    report={'format':'personal021-browser-1','sha':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(), 'working_tree_dirty':bool(subprocess.check_output(['git','status','--porcelain'],text=True).strip()), 'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest()for p in Path(__file__).parent.iterdir()if p.is_file()},'synthetic':True,'repository_before':repository_status(),'physical_devices':'NOT EXECUTED','results':[]}
     try:
         for width in (360,1280):report['results'].append(await viewport(width,args.new_root/str(width),args.output,args.chrome))
         report['status']='PASS'
     except Exception as e:
         report['status']='FAIL';report['error_type']=type(e).__name__
+        import traceback
+        report['error_frames']=[{'function':f.name,'line':f.lineno}for f in traceback.extract_tb(e.__traceback__)]
         # Do not publish a Playwright call log that could contain a credential input.
-    finally:(args.output/'results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    finally:
+        report['repository_after']=repository_status()
+        (args.output/'results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     if report['status']!='PASS':raise SystemExit(1)
 
 if __name__=='__main__':

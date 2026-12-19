@@ -26,6 +26,7 @@ class PersonalRuntime:
             raise Rejected('Personal MVP is OFF; synthetic-only is required')
         self.web, self.store = web, web.store
         self.pending = {}
+        self.editing = {}
         self.receipts = {}
         self.editors = {}
         self.clock = clock
@@ -71,6 +72,8 @@ class PersonalRuntime:
 
     def _finish(self, ident, state):
         draft=self.pending.pop(ident)
+        for key,work in list(self.editing.items()):
+            if work.get('published_id')==ident:self.editing.pop(key,None)
         self.receipts[ident]={k:draft[k] for k in ('uid','session','case_id','editor_id','editor_revision')}
         self.receipts[ident]['state']=state
         while len(self.receipts)>512:self.receipts.pop(next(iter(self.receipts)))
@@ -82,6 +85,8 @@ class PersonalRuntime:
                 self.conversation_times.pop(k,None);self.conversations.pop(k,None)
         for ident,draft in list(self.pending.items()):
             if now>=draft['expires']:self._finish(ident,'EXPIRED')
+        for key,work in list(self.editing.items()):
+            if now>=work['draft']['expires']:self.editing.pop(key,None)
 
     def _editor(self, uid, token, editor_id, revision):
         if editor_id is None:return None
@@ -127,6 +132,12 @@ class PersonalRuntime:
                 if result['state']=='ACTIVE':
                     self._finish(preview_id,'CANCELED')
                     return {'state':'CANCELED','preview_id':preview_id}
+                if result['state']=='SUPERSEDED':
+                    # A lost begin-edit reply leaves no new grant, but its private
+                    # snapshot must also be retired by cancellation of the source.
+                    for key,work in list(self.editing.items()):
+                        if key[:2]==(uid,token) and work['source_preview_id']==preview_id and not work.get('published_id'):
+                            self.editing.pop(key,None)
                 return result
 
     def advance_editor(self, token, editor_id, editor_revision):
@@ -142,8 +153,59 @@ class PersonalRuntime:
             for ident,draft in list(self.pending.items()):
                 if (draft['uid'],draft['session'],draft['editor_id'])==key:
                     self._finish(ident,'SUPERSEDED');affected.append(ident)
+            self.editing.pop(key,None)
             self.editors[key]+=1
             return {'editor_revision':self.editors[key],'invalidated':affected}
+
+    def begin_edit(self, token, preview_id):
+        """Retire the grant but retain its complete private working snapshot, with the same TTL."""
+        uid=self._identity(token)
+        with self.lock:
+            self._expire()
+            for key,work in self.editing.items():
+                if key[:2]==(uid,token) and work['source_preview_id']==preview_id and not work.get('published_id'):
+                    return {'state':'EDITING','edit_id':work['edit_id'],'editor_revision':self.editors[key]}
+            draft=self.pending.get(preview_id)
+            if not draft:
+                with self.store._locked_transaction():result=self._operation(uid,token,preview_id)
+                if result['state']=='COMMITTED':return result
+                raise Rejected('409: предпросмотр недоступен')
+            if draft['uid']!=uid or draft['session']!=token:raise Rejected('409: предпросмотр недоступен')
+            if draft['editor_id'] is None:raise Rejected('Для правки черновика нужен редактор')
+            key=self._editor(uid,token,draft['editor_id'],draft['editor_revision'])
+            snapshot=copy.deepcopy(draft)
+            revision=self.advance_editor(token,draft['editor_id'],draft['editor_revision'])['editor_revision']
+            snapshot['editor_revision']=revision
+            ident='z'+''.join(secrets.choice('abcdefghijklmnopqrstuvwxyz') for _ in range(31))
+            self.editing[key]={'edit_id':ident,'draft':snapshot,'source_preview_id':preview_id}
+            return {'state':'EDITING','edit_id':ident,'editor_revision':revision}
+
+    def preview_edit(self, token, edit_id, text, editor_revision):
+        """Exact text replacement of an existing working snapshot, never initial composition."""
+        uid=self._identity(token)
+        with self.lock:
+            self._expire()
+            matches=[(k,w) for k,w in self.editing.items() if k[:2]==(uid,token) and w['edit_id']==edit_id]
+            if len(matches)!=1:raise Rejected('409: редактируемый черновик недоступен')
+            key,work=matches[0];draft=work['draft']
+            self._editor(uid,token,key[2],editor_revision)
+            if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise Rejected('Введите от 1 до 4000 символов')
+            if 'не запоминай' in text.casefold():
+                return self.prepare(token,text,'discard',editor_id=key[2],editor_revision=editor_revision)
+            if work.get('published_id'):
+                ident=work['published_id']
+                if work['submitted_text']==text and ident in self.pending:return self._view(ident,self.pending[ident])
+                raise Rejected('409: нужен новый переход к редактированию')
+            with self.store._locked_transaction() as db:
+                if self._version(db,uid)!=draft['fence']:raise Rejected('409: контекст изменился; обновите Сегодня')
+                current=self._cases(uid).get(draft['case_id'])
+                if draft['expected_version'] is not None and (not current or current['version']!=draft['expected_version']):
+                    raise Rejected('409: версия дела изменилась')
+            ident='z'+''.join(secrets.choice('abcdefghijklmnopqrstuvwxyz') for _ in range(31))
+            revised=copy.deepcopy(draft);revised['text']=text
+            self.pending[ident]=revised
+            work.update(published_id=ident,submitted_text=text)
+            return self._view(ident,revised)
 
     @staticmethod
     def _inputs(current):
@@ -167,6 +229,8 @@ class PersonalRuntime:
         self._editor(uid,token,editor_id,editor_revision)
         if choice == 'discard' or (isinstance(text,str) and 'не запоминай' in text.casefold()):
             self.conversations.pop((uid,token),None);self.conversation_times.pop((uid,token),None)
+            for key in list(self.editing):
+                if key[:2]==(uid,token):self.editing.pop(key,None)
             for ident,draft in list(self.pending.items()):
                 if draft['uid']==uid and draft['session']==token:self._finish(ident,'CANCELED')
             return {'saved':False,'reply':'Не сохраняю. Сообщение не передаётся внешней модели.'}
@@ -232,12 +296,15 @@ class PersonalRuntime:
                 dedicated_budget_before=amount('allocated_budget'),work_minutes=inputs.get('work_minutes'),
                 effective_at=at,now=at,rate_engine=None)),default=str))
             estimate['ai_attributable_saving']='UNKNOWN';estimate['budget_remaining']='UNKNOWN'
-            if estimate['expenses'] is not None and inputs.get('allocated_budget'):
+            budget=amount('allocated_budget')
+            budget_value=budget.value('RUB') if budget is not None else None
+            if estimate['expenses'] is not None and budget_value is not None:
                 from decimal import Decimal
-                estimate['budget_remaining']=str(Decimal(inputs['allocated_budget']['value'])-Decimal(estimate['expenses']))
-        # IDs contain letters only: numeric runs in hex IDs can resemble phone/card numbers
+                estimate['budget_remaining']=str(budget_value-Decimal(estimate['expenses']))
+        # IDs are non-secret references; a safe prefix also prevents random label prefixes.
+        # Numeric runs in hex IDs can resemble phone/card numbers
         # to the unchanged canonical sensitive-memory filter. This is metadata, not content.
-        ident = ''.join(secrets.choice('abcdefghijklmnopqrstuvwxyz') for _ in range(32))
+        ident = 'z'+''.join(secrets.choice('abcdefghijklmnopqrstuvwxyz') for _ in range(31))
         advice = ('Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? '
                   'После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. '
                   'Цена деталей, наличие инструментов и срок работ: UNKNOWN. '
@@ -263,7 +330,7 @@ class PersonalRuntime:
         return {'preview_id':ident,'text':draft['text'],'reply':draft['reply'],
                 'economics':copy.deepcopy(draft['economics']),'economics_inputs':copy.deepcopy(draft['economics_inputs']),
                 'economics_action':draft['economics_action'],'choice':draft['choice'],
-                'case_id':draft['case_id'],'expected_version':draft['expected_version'],
+                'case_id':draft['case_id'],'expected_version':draft['expected_version'],'editor_revision':draft['editor_revision'],
                 'audience':'Только я','provider':'Не передаётся','saved':False,
                 'notice':'Расчёт сохраняется без изменения.' if draft['economics_action']=='preserve' and draft['economics'] else
                          'Расчёт будет удалён только после подтверждения.' if draft['economics_action']=='remove' else
@@ -367,6 +434,7 @@ class PersonalRuntime:
             for ident,draft in list(self.pending.items()):
                 if draft['uid']==uid:self._finish(ident,'CANCELED')
             self.conversations = {k:v for k,v in self.conversations.items() if k[0] != uid}
+            self.editing = {k:v for k,v in self.editing.items() if k[0] != uid}
         return {'withdrawn': True}
 
     @staticmethod
