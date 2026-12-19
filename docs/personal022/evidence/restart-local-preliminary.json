@@ -1,0 +1,130 @@
+{
+  "format": "personal021-cold-restart-1",
+  "sha": "df66847859f8051d55307e6af33cea4c0a27d7dc",
+  "repository_status": {
+    "working_tree_dirty": true,
+    "paths": [
+      {
+        "status": " M",
+        "path": ".github/workflows/tests.yml"
+      },
+      {
+        "status": " M",
+        "path": "integration/candidate.json"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/check021.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/restart021.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/runtime.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/server.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/ui.js"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/REPORT.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/1280-A.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/1280-E.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/360-A.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/360-E.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/before-browser.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/before-tests.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/local-browser-preliminary.json"
+      },
+      {
+        "status": "??",
+        "path": "tests/test_personal022.py"
+      },
+      {
+        "status": "??",
+        "path": "tools/personal02/check022.py"
+      },
+      {
+        "status": "??",
+        "path": "tools/personal02/provenance.py"
+      }
+    ],
+    "untracked_package_metadata_only": false
+  },
+  "working_tree_dirty": true,
+  "status": "PASS",
+  "distinct_processes": true,
+  "same_database": true,
+  "record_version": 4,
+  "economics_unchanged": true,
+  "economics": {
+    "currency": "RUB",
+    "effective_at": 1797680579,
+    "assessed_at": 1797680579,
+    "alternative": {
+      "ref": "fictional-quote",
+      "amount": "3000",
+      "currency": "RUB"
+    },
+    "income_lines": null,
+    "expense_lines": [
+      {
+        "ref": "fictional-part",
+        "amount": "500",
+        "currency": "RUB"
+      },
+      {
+        "ref": "fictional-model",
+        "amount": "20",
+        "currency": "RUB"
+      }
+    ],
+    "dedicated_budget_before": {
+      "ref": "fictional-budget",
+      "amount": "1000",
+      "currency": "RUB"
+    },
+    "work_minutes": 40,
+    "income": null,
+    "expenses": "520",
+    "cash_change": null,
+    "estimated_saving": "2480",
+    "saving_available_from_budget": "480",
+    "saving_sats": null,
+    "magnitude_valuation": null,
+    "valuation_issue": "NO_HISTORICAL_RATE",
+    "ai_attributable_saving": "UNKNOWN",
+    "budget_remaining": "480"
+  },
+  "duplicate_replay_created_record": false,
+  "live_model": "NOT EXECUTED",
+  "physical_device": "NOT EXECUTED"
+}

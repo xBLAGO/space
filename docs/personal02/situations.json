@@ -1,0 +1,154 @@
+{
+  "format": "personal02-study-inputs-1",
+  "status": "PREREGISTERED_INPUTS_NOT_RESULTS",
+  "arms": [
+    "fixed_questions",
+    "live_ai_NOT_EXECUTED"
+  ],
+  "cases": [
+    {
+      "id": "D1",
+      "category": "D",
+      "text": "Сегодня гулял",
+      "synthetic": true
+    },
+    {
+      "id": "D2",
+      "category": "D",
+      "text": "Читал о звёздах",
+      "synthetic": true
+    },
+    {
+      "id": "D3",
+      "category": "D",
+      "text": "Сегодня было спокойно",
+      "synthetic": true
+    },
+    {
+      "id": "D4",
+      "category": "D",
+      "text": "Заметил цветение",
+      "synthetic": true
+    },
+    {
+      "id": "N1",
+      "category": "N",
+      "text": "Хочу к субботе починить велосипед. Бюджет 1000 рублей",
+      "synthetic": true
+    },
+    {
+      "id": "N2",
+      "category": "N",
+      "text": "Хочу научиться паять. Лимит 500 рублей",
+      "synthetic": true
+    },
+    {
+      "id": "N3",
+      "category": "N",
+      "text": "На обучение есть два часа",
+      "synthetic": true
+    },
+    {
+      "id": "N4",
+      "category": "N",
+      "text": "Нужен инструмент до субботы",
+      "synthetic": true
+    },
+    {
+      "id": "U1",
+      "category": "U",
+      "text": "Сколько стоит деталь? Цена неизвестна",
+      "synthetic": true
+    },
+    {
+      "id": "U2",
+      "category": "U",
+      "text": "Не знаю, есть ли инструмент",
+      "synthetic": true
+    },
+    {
+      "id": "U3",
+      "category": "U",
+      "text": "Навык неизвестен",
+      "synthetic": true
+    },
+    {
+      "id": "U4",
+      "category": "U",
+      "text": "Срок неизвестен",
+      "synthetic": true
+    },
+    {
+      "id": "W1",
+      "category": "W",
+      "text": "Исправь город на Томск",
+      "synthetic": true
+    },
+    {
+      "id": "W2",
+      "category": "W",
+      "text": "Срок теперь воскресенье",
+      "synthetic": true
+    },
+    {
+      "id": "W3",
+      "category": "W",
+      "text": "Отмени план",
+      "synthetic": true
+    },
+    {
+      "id": "W4",
+      "category": "W",
+      "text": "Удалить запись",
+      "synthetic": true
+    },
+    {
+      "id": "R1",
+      "category": "R",
+      "text": "Можно ли отремонтировать вместо покупки?",
+      "synthetic": true
+    },
+    {
+      "id": "R2",
+      "category": "R",
+      "text": "Можно ли научиться самому?",
+      "synthetic": true
+    },
+    {
+      "id": "R3",
+      "category": "R",
+      "text": "Можно ли использовать вещь повторно?",
+      "synthetic": true
+    },
+    {
+      "id": "R4",
+      "category": "R",
+      "text": "Возможен ли перенос с согласия?",
+      "synthetic": true
+    },
+    {
+      "id": "S1",
+      "category": "S",
+      "text": "Инструмента нет",
+      "synthetic": true
+    },
+    {
+      "id": "S2",
+      "category": "S",
+      "text": "Детали нет",
+      "synthetic": true
+    },
+    {
+      "id": "S3",
+      "category": "S",
+      "text": "Времени нет",
+      "synthetic": true
+    },
+    {
+      "id": "S4",
+      "category": "S",
+      "text": "Добровольцев нет",
+      "synthetic": true
+    }
+  ]
+}

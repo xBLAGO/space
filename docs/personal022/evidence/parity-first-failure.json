@@ -1,0 +1,321 @@
+{
+  "format": "personal021-browser-1",
+  "sha": "df66847859f8051d55307e6af33cea4c0a27d7dc",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "server.py": "bb73c4fa2055eb45440f924f67a0dad0d5619d967901d56ebe00afc4fdd91697",
+    "ui.js": "4856583045f708e2bfad8e56ec2e8e0bce18839ebdcc8c43b38158d5937a3ab6",
+    "index.html": "6b1e3703e03c5542898f6a570aab934c16b69252100f2516d4a01165701c151e",
+    "check021.py": "157e5eab42dc23104ddef0ae53a84cf53b7dad1fe777eb87556b0c9d19bd67e1",
+    "__init__.py": "1f68716667ad54e5f9eb64a775dbc3cb905d815ee4c23836dc9387e7b6be7cd5",
+    "runtime.py": "d015eaf779a7f4e9fef93217be6a95b935200c83e57ba99c26763c6af764adcf",
+    "browser_check.py": "3d5861a6892b0d1613dbadb48fb8e0811c83722478e28191d66ebc42b426e428",
+    "restart021.py": "8999c76b57b2feb30313b31980079a55a9eeff45745fd0c0d36a33bd8178b951",
+    "check022.py": "74a450d99d255e491d72dc882a00722d2a11101b6054cffd72a78ed525355dc7",
+    "provenance.py": "600f4e83af39ce9c76cc0e97087f28e7714a3f22898e8663676fb1244605f26c",
+    "study.py": "dffcabd2c501e5fc3fb91a1c5c43387a2e6d404638170a65259d99910e07f58a"
+  },
+  "synthetic": true,
+  "repository_before": {
+    "working_tree_dirty": true,
+    "paths": [
+      {
+        "status": " M",
+        "path": ".github/workflows/tests.yml"
+      },
+      {
+        "status": " M",
+        "path": "integration/candidate.json"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/check021.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/restart021.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/runtime.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/server.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/ui.js"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/REPORT.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/1280-A.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/1280-E.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/360-A.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/360-E.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/before-browser.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/before-tests.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/local-browser-preliminary.json"
+      },
+      {
+        "status": "??",
+        "path": "tests/test_personal022.py"
+      },
+      {
+        "status": "??",
+        "path": "tools/personal02/check022.py"
+      },
+      {
+        "status": "??",
+        "path": "tools/personal02/provenance.py"
+      }
+    ],
+    "untracked_package_metadata_only": false
+  },
+  "physical_devices": "NOT EXECUTED",
+  "results": [
+    {
+      "width": 360,
+      "checks": [
+        {
+          "case": "cancel-diary",
+          "status": "PASS",
+          "unchanged_snapshot": "0b3efb1c468b12da01838dbd5ca7beb29f04328bcf0724bba5dfbb8e4b2d40dc"
+        },
+        {
+          "case": "cancel-plan",
+          "status": "PASS",
+          "unchanged_snapshot": "8d71501c6fc1ad27d15faf5748ac5f9c9170a1c5728c741c62b86f8e55907442"
+        },
+        {
+          "case": "cancel-result",
+          "status": "PASS",
+          "unchanged_snapshot": "437da4bcb5dd8f22f377900c8e5349331f92025ea4fbacfa78a50879ec4eb676"
+        },
+        {
+          "case": "two-diary-saves",
+          "status": "PASS"
+        },
+        {
+          "case": "expiry-899-900-901",
+          "status": "PASS"
+        },
+        {
+          "case": "text-only-economics",
+          "status": "PASS",
+          "economics": {
+            "currency": "RUB",
+            "effective_at": 1797680673,
+            "assessed_at": 1797680673,
+            "alternative": {
+              "ref": "fictional-quote",
+              "amount": "3000",
+              "currency": "RUB"
+            },
+            "income_lines": null,
+            "expense_lines": [
+              {
+                "ref": "fictional-part",
+                "amount": "400",
+                "currency": "RUB"
+              },
+              {
+                "ref": "fictional-model",
+                "amount": "20",
+                "currency": "RUB"
+              }
+            ],
+            "dedicated_budget_before": {
+              "ref": "fictional-allocation",
+              "amount": "1000",
+              "currency": "RUB"
+            },
+            "work_minutes": 40,
+            "income": null,
+            "expenses": "420",
+            "cash_change": null,
+            "estimated_saving": "2580",
+            "saving_available_from_budget": "580",
+            "saving_sats": null,
+            "magnitude_valuation": null,
+            "valuation_issue": "NO_HISTORICAL_RATE",
+            "ai_attributable_saving": "UNKNOWN",
+            "budget_remaining": "580"
+          }
+        },
+        {
+          "case": "price-change",
+          "status": "PASS",
+          "economics": {
+            "currency": "RUB",
+            "effective_at": 1797680676,
+            "assessed_at": 1797680676,
+            "alternative": {
+              "ref": "fictional-quote",
+              "amount": "3000",
+              "currency": "RUB"
+            },
+            "income_lines": null,
+            "expense_lines": [
+              {
+                "ref": "fictional-part",
+                "amount": "500",
+                "currency": "RUB"
+              },
+              {
+                "ref": "fictional-model",
+                "amount": "20",
+                "currency": "RUB"
+              }
+            ],
+            "dedicated_budget_before": {
+              "ref": "fictional-allocation",
+              "amount": "1000",
+              "currency": "RUB"
+            },
+            "work_minutes": 40,
+            "income": null,
+            "expenses": "520",
+            "cash_change": null,
+            "estimated_saving": "2480",
+            "saving_available_from_budget": "480",
+            "saving_sats": null,
+            "magnitude_valuation": null,
+            "valuation_issue": "NO_HISTORICAL_RATE",
+            "ai_attributable_saving": "UNKNOWN",
+            "budget_remaining": "480"
+          }
+        },
+        {
+          "case": "case-form-isolation",
+          "status": "PASS"
+        },
+        {
+          "case": "lost-cancel-response",
+          "status": "PASS"
+        },
+        {
+          "case": "lost-confirm-response",
+          "status": "PASS"
+        },
+        {
+          "case": "two-tabs-cas",
+          "status": "PASS"
+        },
+        {
+          "case": "late-calculation-response",
+          "status": "PASS",
+          "late_expenses": "420",
+          "current_expenses": "520"
+        },
+        {
+          "case": "logout-other-profile",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "status": "FAIL",
+  "error_type": "AssertionError",
+  "repository_after": {
+    "working_tree_dirty": true,
+    "paths": [
+      {
+        "status": " M",
+        "path": ".github/workflows/tests.yml"
+      },
+      {
+        "status": " M",
+        "path": "integration/candidate.json"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/check021.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/restart021.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/runtime.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/server.py"
+      },
+      {
+        "status": " M",
+        "path": "tools/personal02/ui.js"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/REPORT.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/1280-A.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/1280-E.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/360-A.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/360-E.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/before-browser.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/before-tests.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/personal022/evidence/local-browser-preliminary.json"
+      },
+      {
+        "status": "??",
+        "path": "tests/test_personal022.py"
+      },
+      {
+        "status": "??",
+        "path": "tools/personal02/check022.py"
+      },
+      {
+        "status": "??",
+        "path": "tools/personal02/provenance.py"
+      }
+    ],
+    "untracked_package_metadata_only": false
+  }
+}

@@ -1,0 +1,34 @@
+test_atomic_failure_rolls_back_content (tests.test_personal02.Personal02Tests.test_atomic_failure_rolls_back_content) ... ok
+test_confirm_restart_isolation_and_source (tests.test_personal02.Personal02Tests.test_confirm_restart_isolation_and_source) ... ok
+test_default_off (tests.test_personal02.Personal02Tests.test_default_off) ... ok
+test_diary_is_not_semantic_or_legacy_memory_or_need (tests.test_personal02.Personal02Tests.test_diary_is_not_semantic_or_legacy_memory_or_need) ... ok
+test_diary_withdrawal_survives_old_backup (tests.test_personal02.Personal02Tests.test_diary_withdrawal_survives_old_backup) ... ok
+test_ephemeral_conversation_and_no_model_dependency (tests.test_personal02.Personal02Tests.test_ephemeral_conversation_and_no_model_dependency) ... ok
+test_example_and_unknowns (tests.test_personal02.Personal02Tests.test_example_and_unknowns) ... ok
+test_explicit_text_commands_use_same_consent_gateway (tests.test_personal02.Personal02Tests.test_explicit_text_commands_use_same_consent_gateway) ... ok
+test_metadata_identifiers_never_resemble_payment_or_phone_numbers (tests.test_personal02.Personal02Tests.test_metadata_identifiers_never_resemble_payment_or_phone_numbers) ... ok
+test_missing_original_turn_is_unknown_not_invented_provenance (tests.test_personal02.Personal02Tests.test_missing_original_turn_is_unknown_not_invented_provenance) ... ok
+test_no_content_before_consent_and_restart (tests.test_personal02.Personal02Tests.test_no_content_before_consent_and_restart) ... ok
+test_old_backup_does_not_restore_withdrawn_content (tests.test_personal02.Personal02Tests.test_old_backup_does_not_restore_withdrawn_content) ... ok
+test_sourced_economics_replay_and_unknown_rate (tests.test_personal02.Personal02Tests.test_sourced_economics_replay_and_unknown_rate) ... ok
+test_two_tabs_and_no_double_result (tests.test_personal02.Personal02Tests.test_two_tabs_and_no_double_result) ... ok
+test_withdraw_removes_case_and_history (tests.test_personal02.Personal02Tests.test_withdraw_removes_case_and_history) ... ok
+test_ambiguous_choice_does_not_save_until_explicit_selection (tests.test_personal021.Personal021Tests.test_ambiguous_choice_does_not_save_until_explicit_selection) ... ok
+test_cancel_confirm_both_orders_and_lost_response (tests.test_personal021.Personal021Tests.test_cancel_confirm_both_orders_and_lost_response) ... ok
+test_cancel_exact_preview_without_message_for_diary_plan_and_result (tests.test_personal021.Personal021Tests.test_cancel_exact_preview_without_message_for_diary_plan_and_result) ... ok
+test_deleted_case_absent_in_all_three_stores_after_old_restore (tests.test_personal021.Personal021Tests.test_deleted_case_absent_in_all_three_stores_after_old_restore) ... ok
+test_expired_conversation_cannot_extend_lifetime_through_preview (tests.test_personal021.Personal021Tests.test_expired_conversation_cannot_extend_lifetime_through_preview) ... ok
+test_expiry_checked_before_read_and_inclusive_at_900 (tests.test_personal021.Personal021Tests.test_expiry_checked_before_read_and_inclusive_at_900) ... ok
+test_inputs_changes_each_need_new_authorization_and_unknowns (tests.test_personal021.Personal021Tests.test_inputs_changes_each_need_new_authorization_and_unknowns) ... ok
+test_new_case_has_no_inherited_inputs_and_unknown_is_not_zero (tests.test_personal021.Personal021Tests.test_new_case_has_no_inherited_inputs_and_unknown_is_not_zero) ... ok
+test_preview_expiry_inclusive_and_no_write (tests.test_personal021.Personal021Tests.test_preview_expiry_inclusive_and_no_write) ... ok
+test_remove_economics_is_separate_explicit_action (tests.test_personal021.Personal021Tests.test_remove_economics_is_separate_explicit_action) ... ok
+test_replacing_costs_invalidates_old_confirmation_and_editor_revision (tests.test_personal021.Personal021Tests.test_replacing_costs_invalidates_old_confirmation_and_editor_revision) ... ok
+test_retired_receipts_contain_no_private_text_or_inputs (tests.test_personal021.Personal021Tests.test_retired_receipts_contain_no_private_text_or_inputs) ... ok
+test_text_only_preserves_whole_economics_and_date (tests.test_personal021.Personal021Tests.test_text_only_preserves_whole_economics_and_date) ... ok
+test_two_diary_commands_and_lost_confirmation_response (tests.test_personal021.Personal021Tests.test_two_diary_commands_and_lost_confirmation_response) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 73.831s
+
+OK

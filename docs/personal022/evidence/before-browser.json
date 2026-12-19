@@ -1,0 +1,149 @@
+{
+  "format": "personal022-browser-1",
+  "sha": "df66847859f8051d55307e6af33cea4c0a27d7dc",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "server.py": "a44d2c668c2e237f4ba75f048cf076ab1018d88e077c5ecef6696f6a0819eb24",
+    "ui.js": "d0fbcdebcfbfa7b828a670dad0355e0643050d6a317818951d1e370f0ccfedde",
+    "index.html": "6b1e3703e03c5542898f6a570aab934c16b69252100f2516d4a01165701c151e",
+    "check021.py": "6988a2052d2db7e31c9b79e5462e8669a2ee1e9ff53be1bb16abd512aecc0c70",
+    "__init__.py": "1f68716667ad54e5f9eb64a775dbc3cb905d815ee4c23836dc9387e7b6be7cd5",
+    "runtime.py": "d53b1b1c90e42ec3f4ea8ce0cbbff3cf393d37a7498894d9c2cd5676fcc7ace0",
+    "browser_check.py": "3d5861a6892b0d1613dbadb48fb8e0811c83722478e28191d66ebc42b426e428",
+    "restart021.py": "7b4e7512351a4cfdfd61b692d325caf230f0db2ecdc76d6463349b26270f3148",
+    "check022.py": "fa997a16042c598c28460fb423793eb62307a35921b147618ade43aee6bc3ec9",
+    "study.py": "dffcabd2c501e5fc3fb91a1c5c43387a2e6d404638170a65259d99910e07f58a"
+  },
+  "mode": "OBSERVATION",
+  "results": [
+    {
+      "width": 360,
+      "checks": [
+        {
+          "case": "A-repriced-then-text",
+          "status": "FAIL",
+          "observed": {
+            "expenses": "420",
+            "estimated_saving": "2580",
+            "budget_remaining": "580",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "A-saved-state",
+          "status": "PASS",
+          "observed": {
+            "expenses": "420",
+            "estimated_saving": "2580",
+            "budget_remaining": "580",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "B-first-calculation-then-text",
+          "status": "FAIL",
+          "observed": null
+        },
+        {
+          "case": "C-remove-then-text",
+          "status": "FAIL",
+          "observed": {
+            "expenses": "420",
+            "estimated_saving": "2580",
+            "budget_remaining": "580",
+            "work_minutes": 40,
+            "currency": "RUB"
+          },
+          "action": "preserve"
+        },
+        {
+          "case": "C-saved-removal",
+          "status": "FAIL"
+        },
+        {
+          "case": "D-exact-plan-edit",
+          "status": "FAIL",
+          "observed": "Ремонт велосипеда\nИнструмент у соседа\nПроверить велосипед"
+        },
+        {
+          "case": "D-saved-exact-text",
+          "status": "FAIL"
+        },
+        {
+          "case": "E-unknown-budget",
+          "status": "FAIL",
+          "http_status": 400,
+          "observed": null
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "width": 1280,
+      "checks": [
+        {
+          "case": "A-repriced-then-text",
+          "status": "FAIL",
+          "observed": {
+            "expenses": "420",
+            "estimated_saving": "2580",
+            "budget_remaining": "580",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "A-saved-state",
+          "status": "PASS",
+          "observed": {
+            "expenses": "420",
+            "estimated_saving": "2580",
+            "budget_remaining": "580",
+            "work_minutes": 40,
+            "currency": "RUB"
+          }
+        },
+        {
+          "case": "B-first-calculation-then-text",
+          "status": "FAIL",
+          "observed": null
+        },
+        {
+          "case": "C-remove-then-text",
+          "status": "FAIL",
+          "observed": {
+            "expenses": "420",
+            "estimated_saving": "2580",
+            "budget_remaining": "580",
+            "work_minutes": 40,
+            "currency": "RUB"
+          },
+          "action": "preserve"
+        },
+        {
+          "case": "C-saved-removal",
+          "status": "FAIL"
+        },
+        {
+          "case": "D-exact-plan-edit",
+          "status": "FAIL",
+          "observed": "Ремонт велосипеда\nИнструмент у соседа\nПроверить велосипед"
+        },
+        {
+          "case": "D-saved-exact-text",
+          "status": "FAIL"
+        },
+        {
+          "case": "E-unknown-budget",
+          "status": "FAIL",
+          "http_status": 400,
+          "observed": null
+        }
+      ],
+      "status": "FAIL"
+    }
+  ],
+  "status": "FAIL"
+}
