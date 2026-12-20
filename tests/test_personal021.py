@@ -47,7 +47,7 @@ class Personal021Tests(unittest.TestCase):
         for text in ('Дневник один','Дневник два'):
             self.app.command(self.token,text)
             p=self.app.command(self.token,'Оставить в дневнике')
-            saved=self.app.command(self.token,'Подтверждаю сохранение')['case']
+            saved=self.app.command(self.token,'Подтверждаю сохранение',preview_id=p['preview_id'])['case']
             self.assertEqual(self.app.confirm(self.token,p['preview_id']),saved)
         self.assertEqual(len(self.app.today(self.token)['cases']),2)
         with self.assertRaises(Rejected):self.app.command(self.token,'Подтверждаю сохранение')

@@ -29,16 +29,22 @@ function resetForm() { inputs.forEach(k => $('#' + k).value = ''); $('#allExpens
 function loadForm(data) {
   resetForm();
   if (!data) return;
-  const put = (value, source, line) => { if (line) { $('#' + value).value = line.value ?? ''; $('#' + source).value = line.source ?? ''; } };
+  const put = (value, source, line) => { if (line) {
+    $('#' + value).value = line.value ?? '';
+    // Internal UNKNOWN markers describe absence, never an author's source.
+    const ref = line.source ?? '';
+    $('#' + source).value = unknownSource(ref) ? '' : ref;
+  } };
   put('alternative','alternativeSource',data.alternative); put('budget','budgetSource',data.allocated_budget);
   const lines = data.expenses || [];
   put('part','partSource',lines[0]); put('modelCost','modelSource',lines[1]);
   $('#minutes').value = data.work_minutes ?? '';
   $('#allExpenses').checked = data.expenses_complete === true;
 }
+function unknownSource(ref) { return !ref.trim() || /^UNKNOWN(?::|$)/i.test(ref.trim()); }
 function formData() {
   const line = (value, source, unknown) => {
-    if ($('#' + value).value && !$('#' + source).value.trim()) throw Error('Укажите источник каждой известной суммы');
+    if ($('#' + value).value && unknownSource($('#' + source).value)) throw Error('Укажите источник каждой известной суммы');
     return {value: $('#' + value).value || null, source: $('#' + source).value || unknown};
   };
   const optional = (value, source) => ($('#' + value).value || $('#' + source).value) ? line(value, source, 'UNKNOWN:source') : null;
@@ -82,6 +88,7 @@ async function refresh() {
   }
 }
 function render(v) {
+  busy = false;
   preview = v;
   editor = {choice:v.choice, text:v.text, case:v.expected_version == null ? null : {id:v.case_id,version:v.expected_version}};
   loadForm(v.economics_inputs); $('#previewText').textContent=v.text;
@@ -138,10 +145,20 @@ async function openCase(c, choice) {
 $('#cancel').onclick=() => retire();
 $('#checkState').onclick=async()=>{
   try {
-    if (!preview) { await retire(); return; }
+    if (!preview) {
+      const r=await api('recover-preview',{editor_id:editorId,editor_revision:editorRevision});
+      if(r.previews.length) { showPreviews(r.previews); say(r.reply); }
+      else { await retire(); say('Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый.'); }
+      return;
+    }
     const r=await api('preview-status',{preview_id:preview.preview_id});
     if(r.state==='COMMITTED') await committed(r);
-    else if(r.state==='ACTIVE') say('Отмена ещё не завершена. Повторите отмену; подтверждение заблокировано.');
+    else if(r.state==='ACTIVE') {
+      const recovered=await api('recover-preview',{editor_id:editorId,editor_revision:editorRevision});
+      const exact=recovered.previews.find(v=>v.preview_id===preview.preview_id);
+      if(!exact)throw Error('Предпросмотр не восстановлен');
+      render(exact);say('Сверен точный предпросмотр. Просмотрите его и подтвердите заново либо отмените.');
+    }
     else await retire();
   } catch(e) { say('Не удалось подтвердить состояние. Обновите Сегодня; старое разрешение не используется.'); await refresh().catch(()=>{}); }
 };
@@ -158,7 +175,7 @@ $('#editPreviewText').onclick=async()=>{
     return;
   }
   if(phase!=='preview'||!preview)return;
-  const old=preview.preview_id,seq=++generation;
+  const old=preview.preview_id,seq=++generation;busy=false;
   phase='canceling';controls();
   try {
     const work=await api('begin-edit',{preview_id:old});
@@ -204,19 +221,37 @@ $('#sendCommand').onclick=async()=>{
   const text=$('#command').value || $('#message').value;
   if(phase!=='idle' && text.trim().toLowerCase()!=='подтверждаю сохранение') { say('Сначала завершите предпросмотр или отмените его.'); return; }
   if(['uncertain','canceling','calculating','editing'].includes(phase))return;
+  // Capture the displayed operation now. A delayed phrase can never select its successor.
+  const confirmation=text.trim().toLowerCase()==='подтверждаю сохранение';
+  const id=confirmation && phase==='preview' && preview ? preview.preview_id : null;
+  if(confirmation&&!id) { say('Нет показанного предпросмотра. Сначала подготовьте и просмотрите точный текст.'); return; }
   const seq=++generation; busy=true; controls();
   try {
-    const v=await api('command',{text,editor_id:editorId}); if(seq!==generation)return;
+    const v=await api('command',{text,editor_id:editorId,editor_revision:editorRevision,...(id?{preview_id:id}:{})}); if(seq!==generation)return;
     if(v.selection_required) {
-      $('#choices').replaceChildren(); $('#preview').hidden=false; preview=null; phase='editing';
-      for(const option of v.previews) { const b=document.createElement('button'); b.textContent=option.text; b.onclick=()=>{ $('#choices').replaceChildren(); render(option); }; $('#choices').append(b); }
+      showPreviews(v.previews);
       say(v.reply);
     } else if(v.preview_id) render(v);
     else if(v.saved) { clearEditor(); $('#message').value=''; await refresh(); say(v.reply); }
     else { clearEditor(); say(v.reply); }
     $('#command').value=''; busy=false; controls();
-  } catch(e) { if(seq!==generation)return; busy=false; phase=preview?'uncertain':'idle'; controls(); say(e.message); await refresh().catch(()=>{}); }
+  } catch(e) {
+    if(seq!==generation)return;busy=false;
+    if(!e.status||preview) {
+      phase='uncertain';$('#preview').hidden=false;
+      if(!preview) { $('#previewText').textContent='Предпросмотр ещё не получен.';$('#guide').textContent='Сохранение заблокировано до восстановления и просмотра точного текста либо отмены.'; }
+      say('Ответ команды не подтверждён. Восстановите точный предпросмотр или сверьте сохранение, либо отмените запрос.');
+    } else { phase='idle';say(e.message); }
+    controls();await refresh().catch(()=>{});
+  }
 };
+function showPreviews(options) {
+  $('#choices').replaceChildren();
+  if(options.length===1) { render(options[0]); return; }
+  $('#preview').hidden=false;preview=null;phase='editing';busy=false;
+  for(const option of options) { const b=document.createElement('button');b.textContent=option.text;b.onclick=()=>{$('#choices').replaceChildren();render(option);};$('#choices').append(b); }
+  controls();
+}
 document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>prepare(b.dataset.choice));
 $('#login').onclick=async()=>{
   try { const v=await api('login',{username:$('#username').value,password:$('#password').value}); csrf=v.csrf;

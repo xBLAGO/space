@@ -65,6 +65,7 @@ def handler(app):
                 elif self.path=='/api/preview-edit':result=app.preview_edit(token,**data)
                 elif self.path=='/api/cancel':result=app.cancel(token,**data)
                 elif self.path=='/api/preview-status':result=app.preview_status(token,**data)
+                elif self.path=='/api/recover-preview':result=app.recover_preview(token,**data)
                 elif self.path=='/api/editor-advance':result=app.advance_editor(token,**data)
                 elif self.path=='/api/confirm':result=app.confirm(token,**data)
                 elif self.path=='/api/withdraw':result=app.withdraw(token,**data)

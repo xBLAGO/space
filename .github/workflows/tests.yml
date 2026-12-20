@@ -87,6 +87,8 @@ jobs:
         run: PYTHONPATH=.:src python -m tools.personal02.check021 --synthetic --new-root "$RUNNER_TEMP/personal021-state" --output "$RUNNER_TEMP/personal021-browser" --chrome "$(command -v google-chrome)"
       - name: Personal MVP 02.2 draft integrity and edit-order browser regression
         run: PYTHONPATH=.:src python -m tools.personal02.check022 --synthetic --new-root "$RUNNER_TEMP/personal022-state" --output "$RUNNER_TEMP/personal022-browser" --chrome "$(command -v google-chrome)"
+      - name: Personal MVP 02.3 exact consent target and response-loss browser regression
+        run: PYTHONPATH=.:src python -m tools.personal02.check023 --synthetic --new-root "$RUNNER_TEMP/personal023-state" --output "$RUNNER_TEMP/personal023-browser" --chrome "$(command -v google-chrome)"
       - name: Personal MVP 02.1 cold process restart
         run: PYTHONPATH=.:src python -m tools.personal02.restart021 --synthetic --new-root "$RUNNER_TEMP/personal021-restart-state" --output "$RUNNER_TEMP/personal021-restart.json"
       - name: Real Chrome WebAuthn UI (virtual CTAP2, synthetic localhost)
@@ -148,6 +150,7 @@ jobs:
             ${{ runner.temp }}/browser-evidence
             ${{ runner.temp }}/personal021-browser
             ${{ runner.temp }}/personal022-browser
+            ${{ runner.temp }}/personal023-browser
             ${{ runner.temp }}/personal021-restart.json
             ${{ runner.temp }}/integration-evidence.json
             ${{ runner.temp }}/help-browser
@@ -440,4 +443,4 @@ jobs:
       - name: Docker personal consent, restart and synthetic economics (no network)
         run: |
           docker run --rm --network none -v "$PWD/tools:/app/tools:ro" -v "$PWD/tests:/app/tests:ro" --entrypoint python \
-            xblago-space:${{ github.sha }} -m unittest tests.test_personal02 tests.test_personal021 tests.test_personal022 -v
+            xblago-space:${{ github.sha }} -m unittest tests.test_personal02 tests.test_personal021 tests.test_personal022 tests.test_personal023 -v

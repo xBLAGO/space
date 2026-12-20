@@ -123,6 +123,28 @@ class PersonalRuntime:
             self._expire()
             with self.store._locked_transaction():return self._operation(uid,token,preview_id)
 
+    def recover_preview(self, token, editor_id, editor_revision):
+        """Read-only recovery for this tab, never authority to confirm a hidden draft.
+
+        The client must display a returned snapshot and capture its exact ID for a
+        subsequent explicit confirmation. No selection of a successor can write.
+        """
+        uid=self._identity(token)
+        with self.lock:
+            self._expire()
+            key=self._editor(uid,token,editor_id,editor_revision)
+            if key is None:raise Rejected('Редактор обязателен')
+            previews=[]
+            with self.store._locked_transaction() as db:
+                fence=self._version(db,uid)
+                for ident,draft in list(self.pending.items()):
+                    if (draft['uid'],draft['session'],draft['editor_id'])!=key:continue
+                    if draft['editor_revision']!=editor_revision or draft['fence']!=fence:
+                        self._finish(ident,'SUPERSEDED')
+                    else:previews.append(self._view(ident,draft))
+            return {'previews':previews,
+                    'saved':False,'reply':'Просмотрите восстановленный текст; сохранение требует нового явного подтверждения.'}
+
     def cancel(self, token, preview_id):
         uid=self._identity(token)
         with self.lock:
@@ -227,8 +249,12 @@ class PersonalRuntime:
         uid = self._identity(token)
         self._expire()
         self._editor(uid,token,editor_id,editor_revision)
+        conversation_key=(uid,token,editor_id)
         if choice == 'discard' or (isinstance(text,str) and 'не запоминай' in text.casefold()):
-            self.conversations.pop((uid,token),None);self.conversation_times.pop((uid,token),None)
+            # A refusal to retain data also clears other temporary tabs of this session.
+            for key in list(self.conversations):
+                if key[:2]==(uid,token):
+                    self.conversations.pop(key,None);self.conversation_times.pop(key,None)
             for key in list(self.editing):
                 if key[:2]==(uid,token):self.editing.pop(key,None)
             for ident,draft in list(self.pending.items()):
@@ -238,7 +264,7 @@ class PersonalRuntime:
             raise Rejected('Введите от 1 до 4000 символов')
         if choice == 'talk':
             with self.lock:
-                k=(uid,token)
+                k=conversation_key
                 if k not in self.conversations and len(self.conversations)>=128:raise Rejected('Лимит временных разговоров')
                 self.conversation_times[k]=self._now()
                 conversation=self.conversations.setdefault(k,[])
@@ -254,7 +280,7 @@ class PersonalRuntime:
                 return {'saved':False,'reply':replies[min(len(conversation)-1,3)]}
         if choice == 'plan' and not case_id:
             with self.lock:
-                previous=self.conversations.get((uid,token),[])
+                previous=self.conversations.get(conversation_key,[])
                 if previous:text='\n'.join(previous+([text] if not previous or text!=previous[-1] else []))
         if choice not in ('diary', 'plan', 'result'):
             raise Rejected('Выберите способ обработки')
@@ -277,17 +303,22 @@ class PersonalRuntime:
         if economics_action=='replace':
             if not isinstance(economics,dict):raise Rejected('Нужны исходные данные расчёта')
             inputs=copy.deepcopy(economics)
-            def amount(name):
-                item=inputs.get(name)
+            def sourced(item):
                 if item is None:return None
                 if not isinstance(item,dict) or set(item)!={'value','source'}:raise Rejected('Каждая сумма требует значение и источник')
+                source=item['source']
+                if item['value'] is not None and (not isinstance(source,str) or not source.strip() or
+                        source.strip().upper()=='UNKNOWN' or source.strip().upper().startswith('UNKNOWN:')):
+                    raise Rejected('Укажите источник каждой известной суммы; UNKNOWN — не подтверждение источника')
                 return SourcedAmount(item['source'],item['value'],'RUB')
+            def amount(name):return sourced(inputs.get(name))
             expenses=inputs.get('expenses')
             complete=inputs.get('expenses_complete',expenses is not None)
             if not isinstance(complete,bool):raise Rejected('Полнота расходов должна быть явно указана')
             if expenses is not None:
                 if not isinstance(expenses,list) or len(expenses)>30:raise Rejected('Некорректные расходы')
-                expenses=tuple(SourcedAmount(e['source'],e['value'],'RUB') for e in expenses)
+                if any(e is None for e in expenses):raise Rejected('Каждый расход требует значение и источник')
+                expenses=tuple(sourced(e) for e in expenses)
                 if not complete:expenses+=(SourcedAmount('UNKNOWN:unreported',None,'RUB'),)
             inputs['expenses_complete']=complete
             at=int(time.time())
@@ -315,8 +346,8 @@ class PersonalRuntime:
                      case_id=case_id or ident, expected_version=expected_version,
                      expires=self._now()+900, reply=advice, economics=estimate, economics_inputs=inputs,
                      economics_action=economics_action,editor_id=editor_id,editor_revision=editor_revision)
-        if choice=='plan' and not case_id and (uid,token) in self.conversation_times:
-            draft['expires']=min(draft['expires'],self.conversation_times[(uid,token)]+900)
+        if choice=='plan' and not case_id and conversation_key in self.conversation_times:
+            draft['expires']=min(draft['expires'],self.conversation_times[conversation_key]+900)
         # Replacement within one editor retires the previous authorization, never another tab's.
         for old,other in list(self.pending.items()):
             if case_id and (other['uid'],other['session'],other['editor_id'],other['case_id'])==(uid,token,editor_id,case_id):
@@ -336,29 +367,33 @@ class PersonalRuntime:
                          'Расчёт будет удалён только после подтверждения.' if draft['economics_action']=='remove' else
                          'До подтверждения — только оперативная память; срок 15 минут.'}
 
-    def command(self, token, text, editor_id=None):
+    def command(self, token, text, editor_id=None, preview_id=None, editor_revision=None):
         uid=self._identity(token)
         with self.lock:
             self._expire()
+            if not isinstance(text,str):raise Rejected('Введите текст команды')
             command=text.strip().casefold()
             if command=='подтверждаю сохранение':
-                drafts=[k for k,v in self.pending.items() if v['uid']==uid and v['session']==token and v['editor_id']==editor_id]
-                if not drafts:raise Rejected('Нет действующего предпросмотра; сверьте Сегодня')
-                if len(drafts)>1:
-                    return {'saved':False,'selection_required':True,'previews':[self._view(k,self.pending[k]) for k in drafts],
-                            'reply':'Выберите один текст и просмотрите его перед подтверждением'}
-                return {'saved':True,'case':self.confirm(token,drafts[0]),'reply':'Сохранено по явной команде'}
+                if not isinstance(preview_id,str) or not preview_id:
+                    drafts=[k for k,v in self.pending.items() if v['uid']==uid and v['session']==token and v['editor_id']==editor_id]
+                    if len(drafts)>1:
+                        return {'saved':False,'selection_required':True,'previews':[self._view(k,self.pending[k]) for k in drafts],
+                                'reply':'Выберите один текст и просмотрите его перед подтверждением'}
+                    raise Rejected('Нет идентификатора показанного предпросмотра; восстановите его или сверьте Сегодня')
+                item=self.pending.get(preview_id) or self.receipts.get(preview_id)
+                if item and item['editor_id']!=editor_id:raise Rejected('409: предпросмотр другого редактора')
+                return {'saved':True,'case':self.confirm(token,preview_id),'reply':'Сохранено по явной команде'}
             choices={'не сохранять':'discard','оставить в дневнике':'diary','составить план':'plan'}
             key=(uid,token,editor_id)
-            revision=self.editors.get(key,0) if editor_id is not None else None
+            revision=editor_revision if editor_revision is not None else self.editors.get(key,0) if editor_id is not None else None
             if command in choices:
-                previous=list(self.conversations.get((uid,token),[]))
+                previous=list(self.conversations.get(key,[]))
                 if not previous and command!='не сохранять':raise Rejected('Временный текст недоступен; напишите заново')
                 source='\n'.join(previous) or 'Не сохранять'
                 if command=='составить план' and previous:source=previous[-1]
                 result=self.prepare(token,source,choices[command],editor_id=editor_id,editor_revision=revision)
                 if previous and result.get('preview_id'):
-                    self.pending[result['preview_id']]['expires']=min(self.pending[result['preview_id']]['expires'],self.conversation_times[(uid,token)]+900)
+                    self.pending[result['preview_id']]['expires']=min(self.pending[result['preview_id']]['expires'],self.conversation_times[key]+900)
                 return result
             return self.prepare(token,text,'talk',editor_id=editor_id,editor_revision=revision)
 
@@ -412,7 +447,8 @@ class PersonalRuntime:
                     try:self.store.set_memory(uid,key,value)
                     except ValueError as exc:raise Rejected('Не сохранено: действующая политика памяти отклонила запись') from exc
                 db.execute('UPDATE context_versions SET revision=revision+1 WHERE blago_user_id=?',(uid,))
-                self.conversations.pop((uid,token),None);self.conversation_times.pop((uid,token),None)
+                conversation_key=(uid,token,draft['editor_id'])
+                self.conversations.pop(conversation_key,None);self.conversation_times.pop(conversation_key,None)
             self._finish(preview_id,'COMMITTED')
             for ident,other in list(self.pending.items()):
                 if other['uid']==uid:self._finish(ident,'SUPERSEDED')

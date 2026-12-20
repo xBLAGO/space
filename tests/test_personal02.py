@@ -114,7 +114,7 @@ class Personal02Tests(unittest.TestCase):
         self.app.command(self.token,'Хочу починить велосипед')
         preview=self.app.command(self.token,'Составить план')
         self.assertFalse(preview['saved'])
-        result=self.app.command(self.token,'Подтверждаю сохранение')
+        result=self.app.command(self.token,'Подтверждаю сохранение',preview_id=preview['preview_id'])
         self.assertTrue(result['saved'])
         self.assertEqual(len(self.app.today(self.token)['cases']),1)
         self.app.command(self.other,'не сохранять')
