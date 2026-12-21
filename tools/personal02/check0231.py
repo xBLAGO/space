@@ -26,7 +26,8 @@ from xblago.integrations.web import WebApp
 
 SCENARIOS = ('saved-button-request', 'saved-button-response', 'saved-command-request', 'saved-command-response',
              'recover-old-snapshot', 'recover-old-empty', 'advance-request-lost', 'advance-response-lost',
-             'competing-recoveries', 'competing-oldest-first', 'old-recovery-error', 'old-committed-status', 'canceled-today-loss')
+             'competing-recoveries', 'competing-oldest-first', 'old-recovery-error', 'old-committed-status', 'canceled-today-loss',
+             'refresh-unknown-commit')
 
 
 async def run_case(width, name, directory, output, chrome, observe):
@@ -231,6 +232,24 @@ async def run_case(width, name, directory, output, chrome, observe):
                     ok = ok and unsent == 'Новая неподанная реплика'
                     evidence.update(saved_a=saved['data'], b=b, before_delayed_status=expected, after_delayed_status=ui)
                     evidence['unsent_command_preserved'] = unsent
+                elif name == 'refresh-unknown-commit':
+                    a = await plan()
+                    async def lost_receipt(route):
+                        r = await route.fetch(); assert r.status == 200
+                        await route.abort()
+                    arm('confirm', lost_receipt)
+                    await p.locator('#confirm').click(); await expect(p.locator('#checkState')).to_be_visible()
+                    saved = (await api('today'))['data']['cases']
+                    assert len(saved) == 1 and saved[0]['operation'] == a['preview_id']
+                    stable = snapshot()
+                    await p.locator('#refresh').click(); await settle()
+                    ui = await state()
+                    ok = 'не сохранялся' not in ui['status'] and 'Сегодня» обновлён' in ui['status']
+                    assert ui['phase'] == 'uncertain' and await p.locator('#confirm').is_disabled()
+                    evidence.update(saved=saved[0], after_list_read=ui)
+                    await p.locator('#checkState').click(); await expect(p.locator('#preview')).to_be_hidden(); await settle()
+                    assert snapshot() == stable
+                    evidence['after_exact_reconciliation'] = await state()
                 elif name == 'canceled-today-loss':
                     a = await plan(); done = asyncio.Event()
                     async def lost(route): await route.fetch(); await route.abort(); done.set()

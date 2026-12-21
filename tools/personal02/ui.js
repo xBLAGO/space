@@ -296,7 +296,7 @@ $('#refresh').onclick=async()=>{
   const seq=generation;
   try {
     const applied=await refresh();
-    if(seq===generation && applied)say('Список «Сегодня» обновлён. Показаны сохранённые записи.'+(preview?' Текущий предпросмотр не сохранялся.':''));
+    if(seq===generation && applied)say('Список «Сегодня» обновлён. Показаны сохранённые записи.'+(preview?' Состояние предпросмотра этим чтением не подтверждается.':''));
   } catch(e) { if(seq===generation)say('Список «Сегодня» не обновлён. Повторите обновление.'); }
 };
 $('#example').onclick=async()=>{
