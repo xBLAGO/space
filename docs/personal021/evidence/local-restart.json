@@ -1,0 +1,52 @@
+{
+  "format": "personal021-cold-restart-1",
+  "sha": "a8cc7d35a6a47c93975760ed40169eb7d2da8889",
+  "working_tree_dirty": true,
+  "status": "PASS",
+  "distinct_processes": true,
+  "same_database": true,
+  "record_version": 3,
+  "economics_unchanged": true,
+  "economics": {
+    "currency": "RUB",
+    "effective_at": 1797604620,
+    "assessed_at": 1797604620,
+    "alternative": {
+      "ref": "fictional-quote",
+      "amount": "3000",
+      "currency": "RUB"
+    },
+    "income_lines": null,
+    "expense_lines": [
+      {
+        "ref": "fictional-part",
+        "amount": "400",
+        "currency": "RUB"
+      },
+      {
+        "ref": "fictional-model",
+        "amount": "20",
+        "currency": "RUB"
+      }
+    ],
+    "dedicated_budget_before": {
+      "ref": "fictional-budget",
+      "amount": "1000",
+      "currency": "RUB"
+    },
+    "work_minutes": 40,
+    "income": null,
+    "expenses": "420",
+    "cash_change": null,
+    "estimated_saving": "2580",
+    "saving_available_from_budget": "580",
+    "saving_sats": null,
+    "magnitude_valuation": null,
+    "valuation_issue": "NO_HISTORICAL_RATE",
+    "ai_attributable_saving": "UNKNOWN",
+    "budget_remaining": "580"
+  },
+  "duplicate_replay_created_record": false,
+  "live_model": "NOT EXECUTED",
+  "physical_device": "NOT EXECUTED"
+}

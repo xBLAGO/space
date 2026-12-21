@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED",
+  "scope": "actual browser hidden/visible transition",
+  "observed": [
+    "headless tabs: visible/visible",
+    "headed new pages and popup: visible/visible",
+    "focus emulation disabled: visible/visible",
+    "test window minimized/restored: visible/visible"
+  ],
+  "cause": "UNKNOWN: local automated Chrome did not expose hidden lifecycle; no BLAGO state was used to fake success",
+  "controlled_visibility_event": "PASS, separate nextday024 report",
+  "physical_phone": "NOT EXECUTED"
+}

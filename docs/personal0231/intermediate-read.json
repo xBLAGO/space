@@ -1,0 +1,178 @@
+{
+  "format": "personal0231-browser-1",
+  "sha": "bbc16afa209652ff8b337bdaa01339c72e2a5661",
+  "mode": "OBSERVATION",
+  "repository_before": {
+    "working_tree_dirty": true,
+    "paths": [
+      {
+        "status": " M",
+        "path": "tools/personal02/check0231.py"
+      }
+    ],
+    "untracked_package_metadata_only": false
+  },
+  "environment": {
+    "sqlite": "3.54.1",
+    "playwright": "1.64.1"
+  },
+  "source_sha256": {
+    "check0231.py": "41e07a4b2ae7f59554257ba498d2ab0b6a3fd5bebb32e1eebc6166fddd05ecae",
+    "server.py": "9609141fcefe153c7fb0c97912cd91214a2724239672b83e99473cf024f9b9fd",
+    "ui.js": "6893d27ac8f887ab3e4cdb1f331fb3758baad24d5ec47e1a2203561cf94d6f12",
+    "index.html": "00a7ae6f9f1c5a8d83e1dd517d2011d4b21baa805d947b82382ba813d7d6fab7",
+    "check021.py": "0d1afc8a62df2ea365d3a685393b6bdb389a4ca4b52c75ef7c89c4d122f2e4bf",
+    "__init__.py": "1f68716667ad54e5f9eb64a775dbc3cb905d815ee4c23836dc9387e7b6be7cd5",
+    "runtime.py": "19d1c776a76672970f8706318842c83bde7ea07cebcdb136d7b4cb8da292a2a5",
+    "check023.py": "19f83bd1a950a45702e12b4b4e76a730ae81966a6db91985a3a57014d95aaa2b",
+    "browser_check.py": "3d5861a6892b0d1613dbadb48fb8e0811c83722478e28191d66ebc42b426e428",
+    "restart021.py": "bb936a37a0dd7296df880975c4f274360cf32da2306448da58b9eb0891f82b7e",
+    "check022.py": "221240c0748f7ff04eb9b0466bbdf4fcfd099e49eb28210602e5a36ccc6e8ec2",
+    "provenance.py": "600f4e83af39ce9c76cc0e97087f28e7714a3f22898e8663676fb1244605f26c",
+    "study.py": "dffcabd2c501e5fc3fb91a1c5c43387a2e6d404638170a65259d99910e07f58a"
+  },
+  "requested_widths": [
+    360,
+    1280
+  ],
+  "requested_scenarios": [
+    "refresh-unknown-commit"
+  ],
+  "results": [
+    {
+      "case": "refresh-unknown-commit",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "saved": {
+        "id": "zawcjxvqgafxppjohoxlvnuzbiqrqcur",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zawcjxvqgafxppjohoxlvnuzbiqrqcur",
+        "updated_at": "2026-12-21T20:09:21.525697+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "after_list_read": {
+        "phase": "uncertain",
+        "revision": 0,
+        "preview_id": "zawcjxvqgafxppjohoxlvnuzbiqrqcur",
+        "text": "А — личный план",
+        "status": "Список «Сегодня» обновлён. Показаны сохранённые записи. Текущий предпросмотр не сохранялся."
+      },
+      "after_exact_reconciliation": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Подтверждение уже состоялось. Обновляется список «Сегодня»."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "3ab775fcb6e45f692e9502366feb665b3e7adb5a37b37bfd690fbf1e29683ee8"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Подтверждение уже состоялось. Показано фактическое состояние: версия 1."
+      }
+    },
+    {
+      "case": "refresh-unknown-commit",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "saved": {
+        "id": "zvakndacmtglgamywqesjciinwwixsys",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zvakndacmtglgamywqesjciinwwixsys",
+        "updated_at": "2026-12-21T20:09:30.581554+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "after_list_read": {
+        "phase": "uncertain",
+        "revision": 0,
+        "preview_id": "zvakndacmtglgamywqesjciinwwixsys",
+        "text": "А — личный план",
+        "status": "Список «Сегодня» обновлён. Показаны сохранённые записи. Текущий предпросмотр не сохранялся."
+      },
+      "after_exact_reconciliation": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Подтверждение уже состоялось. Обновляется список «Сегодня»."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "98aab3c1d5b2201039055953f33875c0cf583662bb9a6f4f13c6cec5c4028a44"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Подтверждение уже состоялось. Показано фактическое состояние: версия 1."
+      }
+    }
+  ],
+  "status": "FAIL",
+  "repository_after": {
+    "working_tree_dirty": true,
+    "paths": [
+      {
+        "status": " M",
+        "path": "tools/personal02/check0231.py"
+      }
+    ],
+    "untracked_package_metadata_only": false
+  }
+}

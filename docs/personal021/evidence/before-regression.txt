@@ -1,0 +1,98 @@
+test_cancel_exact_preview_without_message_for_diary_plan_and_result (tests.test_personal021.Personal021Tests.test_cancel_exact_preview_without_message_for_diary_plan_and_result) ... 
+  test_cancel_exact_preview_without_message_for_diary_plan_and_result (tests.test_personal021.Personal021Tests.test_cancel_exact_preview_without_message_for_diary_plan_and_result) (kind='diary') ... ERROR
+  test_cancel_exact_preview_without_message_for_diary_plan_and_result (tests.test_personal021.Personal021Tests.test_cancel_exact_preview_without_message_for_diary_plan_and_result) (kind='plan') ... ERROR
+  test_cancel_exact_preview_without_message_for_diary_plan_and_result (tests.test_personal021.Personal021Tests.test_cancel_exact_preview_without_message_for_diary_plan_and_result) (kind='result') ... ERROR
+test_expiry_checked_before_read_and_inclusive_at_900 (tests.test_personal021.Personal021Tests.test_expiry_checked_before_read_and_inclusive_at_900) ... FAIL
+test_new_case_has_no_inherited_inputs_and_unknown_is_not_zero (tests.test_personal021.Personal021Tests.test_new_case_has_no_inherited_inputs_and_unknown_is_not_zero) ... ERROR
+test_preview_expiry_inclusive_and_no_write (tests.test_personal021.Personal021Tests.test_preview_expiry_inclusive_and_no_write) ... FAIL
+test_replacing_costs_invalidates_old_confirmation_and_editor_revision (tests.test_personal021.Personal021Tests.test_replacing_costs_invalidates_old_confirmation_and_editor_revision) ... ERROR
+test_text_only_preserves_whole_economics_and_date (tests.test_personal021.Personal021Tests.test_text_only_preserves_whole_economics_and_date) ... FAIL
+test_two_diary_commands_and_lost_confirmation_response (tests.test_personal021.Personal021Tests.test_two_diary_commands_and_lost_confirmation_response) ... ERROR
+
+======================================================================
+ERROR: test_cancel_exact_preview_without_message_for_diary_plan_and_result (tests.test_personal021.Personal021Tests.test_cancel_exact_preview_without_message_for_diary_plan_and_result) (kind='diary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-02/tests/test_personal021.py", line 41, in test_cancel_exact_preview_without_message_for_diary_plan_and_result
+    self.assertEqual(self.app.cancel(self.token,p['preview_id'])['state'],'CANCELED')
+                     ^^^^^^^^^^^^^^^
+AttributeError: 'PersonalRuntime' object has no attribute 'cancel'
+
+======================================================================
+ERROR: test_cancel_exact_preview_without_message_for_diary_plan_and_result (tests.test_personal021.Personal021Tests.test_cancel_exact_preview_without_message_for_diary_plan_and_result) (kind='plan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-02/tests/test_personal021.py", line 41, in test_cancel_exact_preview_without_message_for_diary_plan_and_result
+    self.assertEqual(self.app.cancel(self.token,p['preview_id'])['state'],'CANCELED')
+                     ^^^^^^^^^^^^^^^
+AttributeError: 'PersonalRuntime' object has no attribute 'cancel'
+
+======================================================================
+ERROR: test_cancel_exact_preview_without_message_for_diary_plan_and_result (tests.test_personal021.Personal021Tests.test_cancel_exact_preview_without_message_for_diary_plan_and_result) (kind='result')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-02/tests/test_personal021.py", line 41, in test_cancel_exact_preview_without_message_for_diary_plan_and_result
+    self.assertEqual(self.app.cancel(self.token,p['preview_id'])['state'],'CANCELED')
+                     ^^^^^^^^^^^^^^^
+AttributeError: 'PersonalRuntime' object has no attribute 'cancel'
+
+======================================================================
+ERROR: test_new_case_has_no_inherited_inputs_and_unknown_is_not_zero (tests.test_personal021.Personal021Tests.test_new_case_has_no_inherited_inputs_and_unknown_is_not_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-02/tests/test_personal021.py", line 99, in test_new_case_has_no_inherited_inputs_and_unknown_is_not_zero
+    self.assertIsNone(p['economics_inputs'])
+                      ~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'economics_inputs'
+
+======================================================================
+ERROR: test_replacing_costs_invalidates_old_confirmation_and_editor_revision (tests.test_personal021.Personal021Tests.test_replacing_costs_invalidates_old_confirmation_and_editor_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-02/tests/test_personal021.py", line 84, in test_replacing_costs_invalidates_old_confirmation_and_editor_revision
+    old=self.app.prepare(self.token,'Готово','result',c['id'],1,economics=costs(),editor_id='tab-a',editor_revision=0)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: PersonalRuntime.prepare() got an unexpected keyword argument 'editor_id'
+
+======================================================================
+ERROR: test_two_diary_commands_and_lost_confirmation_response (tests.test_personal021.Personal021Tests.test_two_diary_commands_and_lost_confirmation_response)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-02/tests/test_personal021.py", line 50, in test_two_diary_commands_and_lost_confirmation_response
+    saved=self.app.command(self.token,'Подтверждаю сохранение')['case']
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/blago-personal-mvp-02/tools/personal02/runtime.py", line 161, in command
+    if len(drafts)!=1:raise Rejected('Уточните один действующий предпросмотр')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools.personal02.runtime.Rejected: Уточните один действующий предпросмотр
+
+======================================================================
+FAIL: test_expiry_checked_before_read_and_inclusive_at_900 (tests.test_personal021.Personal021Tests.test_expiry_checked_before_read_and_inclusive_at_900)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-02/tests/test_personal021.py", line 64, in test_expiry_checked_before_read_and_inclusive_at_900
+    with self.assertRaises(Rejected):self.app.command(self.token,command)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_preview_expiry_inclusive_and_no_write (tests.test_personal021.Personal021Tests.test_preview_expiry_inclusive_and_no_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-02/tests/test_personal021.py", line 73, in test_preview_expiry_inclusive_and_no_write
+    with self.assertRaises(Rejected):self.app.confirm(self.token,p['preview_id'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_text_only_preserves_whole_economics_and_date (tests.test_personal021.Personal021Tests.test_text_only_preserves_whole_economics_and_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/blago-personal-mvp-02/tests/test_personal021.py", line 78, in test_text_only_preserves_whole_economics_and_date
+    self.assertEqual(p['economics'],original)
+AssertionError: None != {'currency': 'RUB', 'effective_at': 17976[670 chars]580'}
+
+----------------------------------------------------------------------
+Ran 7 tests in 11.653s
+
+FAILED (failures=3, errors=6)

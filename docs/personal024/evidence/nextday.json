@@ -1,0 +1,777 @@
+{
+  "format": "personal024-nextday-1",
+  "head": "d3bfd1a6ba5a85f4e9f726ea0cbd8cebd0b2517c",
+  "source_hashes": {
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/nextday024.py": "f0aa1ecdfd369311fafdd58da84979cd1898154470768eba6c1f011a6b2ce418",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py": "e6896b63bb0d932fadb464648f69961bc8dfb1720e494968ab37e9d9d53ad6ff",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/ui.js": "b2057487443dc98c735de5f66d9be21e595f24287a0aa6c378a6060582857ad4",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/index.html": "3371bcdf763996d4f162e0ba2fd3e48d733d07d1f152b431fa6d623624acb4c9",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/server.py": "afd1062a9329c647dd077aa3d4e8419d528ee663fbbbcb5e9efdffa1560b4a1e"
+  },
+  "runs": [
+    {
+      "width": 360,
+      "status": "PASS",
+      "distinct_processes": true,
+      "same_database": true,
+      "steps": [
+        {
+          "step": "empty-first",
+          "cases": [],
+          "groups": {
+            "today": [],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T20:58:00+00:00",
+          "status": ""
+        },
+        {
+          "step": "evening-preview",
+          "cases": [],
+          "groups": {
+            "today": [],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T20:58:00+00:00",
+          "status": "Пока не сохранено"
+        },
+        {
+          "step": "evening-saved",
+          "cases": [
+            {
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
+              "version": 1,
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "kind": "plan",
+              "operation": "zbwhijjdqahqbtxzcyhdcpewfmluxpge",
+              "updated_at": "2026-12-21T22:14:53.468116+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 1,
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 1,
+                "snapshot": {
+                  "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2
+              ]
+            }
+          ],
+          "groups": {
+            "today": [],
+            "overdue": [],
+            "future": [
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
+            ],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T20:58:00+00:00",
+          "status": "Сохранено. Показано фактическое состояние: версия 1."
+        },
+        {
+          "step": "morning-first",
+          "cases": [
+            {
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
+              "version": 1,
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "kind": "plan",
+              "operation": "zbwhijjdqahqbtxzcyhdcpewfmluxpge",
+              "updated_at": "2026-12-21T22:14:53.468116+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 1,
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 1,
+                "snapshot": {
+                  "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2
+              ]
+            }
+          ],
+          "groups": {
+            "today": [
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
+            ],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T21:01:00+00:00",
+          "status": ""
+        },
+        {
+          "step": "reschedule-preview",
+          "cases": [
+            {
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
+              "version": 1,
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "kind": "plan",
+              "operation": "zbwhijjdqahqbtxzcyhdcpewfmluxpge",
+              "updated_at": "2026-12-21T22:14:53.468116+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 1,
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 1,
+                "snapshot": {
+                  "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2
+              ]
+            }
+          ],
+          "groups": {
+            "today": [
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
+            ],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T21:01:00+00:00",
+          "status": "Пока не сохранено"
+        },
+        {
+          "step": "result-preview",
+          "cases": [
+            {
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
+              "version": 4,
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "kind": "plan",
+              "operation": "ztlrpxtkiizyyttnvevjpzwnfgsuvpax",
+              "updated_at": "2026-12-21T22:15:01.765552+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Проверить показания счётчика",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 7,
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 7,
+                "snapshot": {
+                  "step": "Проверить показания счётчика",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          ],
+          "groups": {
+            "today": [
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
+            ],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T21:01:00+00:00",
+          "status": "Пока не сохранено"
+        },
+        {
+          "step": "result-corrected",
+          "cases": [
+            {
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
+              "version": 6,
+              "text": "Уточнение результата: проверил показания счётчика.",
+              "kind": "result",
+              "operation": "ztfrsamkivmdinvelqkivotawvhgaqbp",
+              "updated_at": "2026-12-21T22:15:03.533388+00:00",
+              "status": "done",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Проверить показания счётчика",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 11,
+              "source_text": "Уточнение результата: проверил показания счётчика.",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 11,
+                "snapshot": {
+                  "step": "Проверить показания счётчика",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "economics": null,
+              "economics_inputs": null
+            }
+          ],
+          "groups": {
+            "today": [],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
+            ],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T21:01:00+00:00",
+          "status": "Сохранено. Показано фактическое состояние: версия 6."
+        },
+        {
+          "step": "day-three-controls",
+          "cases": [
+            {
+              "id": "zmvabrlfbbthsvngrsmlzlubesqsokam",
+              "version": 1,
+              "kind": "diary",
+              "operation": "zmvabrlfbbthsvngrsmlzlubesqsokam",
+              "updated_at": "2026-12-21T22:15:07.100919+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "source_turn_id": 13,
+              "history_ids": [
+                13,
+                14
+              ],
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему"
+            },
+            {
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
+              "version": 6,
+              "text": "Уточнение результата: проверил показания счётчика.",
+              "kind": "result",
+              "operation": "ztfrsamkivmdinvelqkivotawvhgaqbp",
+              "updated_at": "2026-12-21T22:15:03.533388+00:00",
+              "status": "done",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Проверить показания счётчика",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 11,
+              "source_text": "Уточнение результата: проверил показания счётчика.",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 11,
+                "snapshot": {
+                  "step": "Проверить показания счётчика",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "economics": null,
+              "economics_inputs": null
+            }
+          ],
+          "groups": {
+            "today": [],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
+            ],
+            "diary": [
+              "zmvabrlfbbthsvngrsmlzlubesqsokam"
+            ]
+          },
+          "calendar_now": "2026-12-23T21:01:00+00:00",
+          "status": ""
+        }
+      ],
+      "chrome": "150.0.7871.125"
+    },
+    {
+      "width": 1280,
+      "status": "PASS",
+      "distinct_processes": true,
+      "same_database": true,
+      "steps": [
+        {
+          "step": "empty-first",
+          "cases": [],
+          "groups": {
+            "today": [],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T20:58:00+00:00",
+          "status": ""
+        },
+        {
+          "step": "evening-preview",
+          "cases": [],
+          "groups": {
+            "today": [],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T20:58:00+00:00",
+          "status": "Пока не сохранено"
+        },
+        {
+          "step": "evening-saved",
+          "cases": [
+            {
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
+              "version": 1,
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "kind": "plan",
+              "operation": "zuuyzgwvgkotabwcavekakkprrcvsgfx",
+              "updated_at": "2026-12-21T22:15:24.240665+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 1,
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 1,
+                "snapshot": {
+                  "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2
+              ]
+            }
+          ],
+          "groups": {
+            "today": [],
+            "overdue": [],
+            "future": [
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
+            ],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T20:58:00+00:00",
+          "status": "Сохранено. Показано фактическое состояние: версия 1."
+        },
+        {
+          "step": "morning-first",
+          "cases": [
+            {
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
+              "version": 1,
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "kind": "plan",
+              "operation": "zuuyzgwvgkotabwcavekakkprrcvsgfx",
+              "updated_at": "2026-12-21T22:15:24.240665+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 1,
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 1,
+                "snapshot": {
+                  "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2
+              ]
+            }
+          ],
+          "groups": {
+            "today": [
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
+            ],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T21:01:00+00:00",
+          "status": ""
+        },
+        {
+          "step": "reschedule-preview",
+          "cases": [
+            {
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
+              "version": 1,
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "kind": "plan",
+              "operation": "zuuyzgwvgkotabwcavekakkprrcvsgfx",
+              "updated_at": "2026-12-21T22:15:24.240665+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 1,
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 1,
+                "snapshot": {
+                  "step": "Сравнить расход в кВт·ч за два одинаковых периода",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2
+              ]
+            }
+          ],
+          "groups": {
+            "today": [
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
+            ],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T21:01:00+00:00",
+          "status": "Пока не сохранено"
+        },
+        {
+          "step": "result-preview",
+          "cases": [
+            {
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
+              "version": 4,
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "kind": "plan",
+              "operation": "zkvtwxeaanorycwrayorwhrtrxluewvr",
+              "updated_at": "2026-12-21T22:15:32.873339+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Проверить показания счётчика",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 7,
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 7,
+                "snapshot": {
+                  "step": "Проверить показания счётчика",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          ],
+          "groups": {
+            "today": [
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
+            ],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T21:01:00+00:00",
+          "status": "Пока не сохранено"
+        },
+        {
+          "step": "result-corrected",
+          "cases": [
+            {
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
+              "version": 6,
+              "text": "Уточнение результата: проверил показания счётчика.",
+              "kind": "result",
+              "operation": "zgeacqwubdcvxykujimkonfwqzpbyqlx",
+              "updated_at": "2026-12-21T22:15:35.108556+00:00",
+              "status": "done",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Проверить показания счётчика",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 11,
+              "source_text": "Уточнение результата: проверил показания счётчика.",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 11,
+                "snapshot": {
+                  "step": "Проверить показания счётчика",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "economics": null,
+              "economics_inputs": null
+            }
+          ],
+          "groups": {
+            "today": [],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
+            ],
+            "diary": []
+          },
+          "calendar_now": "2026-12-22T21:01:00+00:00",
+          "status": "Сохранено. Показано фактическое состояние: версия 6."
+        },
+        {
+          "step": "day-three-controls",
+          "cases": [
+            {
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
+              "version": 6,
+              "text": "Уточнение результата: проверил показания счётчика.",
+              "kind": "result",
+              "operation": "zgeacqwubdcvxykujimkonfwqzpbyqlx",
+              "updated_at": "2026-12-21T22:15:35.108556+00:00",
+              "status": "done",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "calendar": {
+                "step": "Проверить показания счётчика",
+                "date": "2026-12-23",
+                "timezone": "Europe/Moscow"
+              },
+              "calendar_format": "personal024-calendar-1",
+              "source_turn_id": 11,
+              "source_text": "Уточнение результата: проверил показания счётчика.",
+              "calendar_source": {
+                "kind": "EXPLICIT_PREVIEW_CONFIRMATION",
+                "turn_id": 11,
+                "snapshot": {
+                  "step": "Проверить показания счётчика",
+                  "date": "2026-12-23",
+                  "timezone": "Europe/Moscow"
+                }
+              },
+              "history_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "economics": null,
+              "economics_inputs": null
+            },
+            {
+              "id": "zvajbhadcmfxxzlmxqovimiqmwwkjfie",
+              "version": 1,
+              "kind": "diary",
+              "operation": "zvajbhadcmfxxzlmxqovimiqmwwkjfie",
+              "updated_at": "2026-12-21T22:15:38.400459+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "source_turn_id": 13,
+              "history_ids": [
+                13,
+                14
+              ],
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему"
+            }
+          ],
+          "groups": {
+            "today": [],
+            "overdue": [],
+            "future": [],
+            "undated": [],
+            "completed": [
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
+            ],
+            "diary": [
+              "zvajbhadcmfxxzlmxqovimiqmwwkjfie"
+            ]
+          },
+          "calendar_now": "2026-12-23T21:01:00+00:00",
+          "status": ""
+        }
+      ],
+      "chrome": "150.0.7871.125"
+    }
+  ],
+  "physical_phone": "NOT EXECUTED",
+  "real_calendar_wait": "NOT EXECUTED",
+  "clock": "CONTROLLED_PRODUCT_TIME_ONLY",
+  "live_model": "NOT EXECUTED"
+}

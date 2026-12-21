@@ -1,0 +1,172 @@
+{
+  "head": "d3bfd1a6ba5a85f4e9f726ea0cbd8cebd0b2517c",
+  "at": "2026-12-21T22:08:10.679848+00:00",
+  "baseline": false,
+  "source_hashes": {
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/check024.py": "cad98a4594183743920a2866061e98bc0596049e98f78e30cfb75bd0fa57b29b",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/ui.js": "b2057487443dc98c735de5f66d9be21e595f24287a0aa6c378a6060582857ad4",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py": "e6896b63bb0d932fadb464648f69961bc8dfb1720e494968ab37e9d9d53ad6ff"
+  },
+  "runs": [
+    {
+      "width": 360,
+      "results": [
+        {
+          "scenario": "electricity-reply",
+          "observed": "Что именно изменилось? С чем можно сравнить наблюдение? Пока причина и возможная экономия неизвестны.",
+          "pass": true
+        },
+        {
+          "scenario": "first-viewport",
+          "card_y": 622.078125,
+          "pass": true
+        },
+        {
+          "scenario": "manual-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "auto-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "new-error",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "both-success",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "both-errors",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "old-first-success",
+          "before": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_stale": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_current": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "old-first-latest-error",
+          "before": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_stale": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_current": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "commit-retires-rendered-versions",
+          "pass": true
+        },
+        {
+          "scenario": "late-tomorrow-vs-manual-date",
+          "expected": "2026-12-30",
+          "actual": "2026-12-30",
+          "pass": true
+        },
+        {
+          "scenario": "current-error-visible",
+          "pass": true,
+          "box": {
+            "x": 12,
+            "y": 191.96875,
+            "width": 336,
+            "height": 65.59375
+          }
+        }
+      ],
+      "chrome": "150.0.7871.125"
+    },
+    {
+      "width": 1280,
+      "results": [
+        {
+          "scenario": "electricity-reply",
+          "observed": "Что именно изменилось? С чем можно сравнить наблюдение? Пока причина и возможная экономия неизвестны.",
+          "pass": true
+        },
+        {
+          "scenario": "first-viewport",
+          "card_y": 520.328125,
+          "pass": true
+        },
+        {
+          "scenario": "manual-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "auto-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "new-error",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "both-success",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "both-errors",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "old-first-success",
+          "before": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_stale": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_current": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "old-first-latest-error",
+          "before": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_stale": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_current": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "commit-retires-rendered-versions",
+          "pass": true
+        },
+        {
+          "scenario": "late-tomorrow-vs-manual-date",
+          "expected": "2026-12-30",
+          "actual": "2026-12-30",
+          "pass": true
+        },
+        {
+          "scenario": "current-error-visible",
+          "pass": true,
+          "box": {
+            "x": 260,
+            "y": 163.484375,
+            "width": 760,
+            "height": 41.59375
+          }
+        }
+      ],
+      "chrome": "150.0.7871.125"
+    }
+  ]
+}

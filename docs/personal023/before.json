@@ -1,0 +1,764 @@
+{
+  "format": "personal023-before-1",
+  "source_sha": "077883fc7358b40940058ee4d1e5279d43d99249",
+  "mode": "OBSERVATION",
+  "runtime_source_sha256": {
+    "server.py": "bb73c4fa2055eb45440f924f67a0dad0d5619d967901d56ebe00afc4fdd91697",
+    "ui.js": "4856583045f708e2bfad8e56ec2e8e0bce18839ebdcc8c43b38158d5937a3ab6",
+    "index.html": "6b1e3703e03c5542898f6a570aab934c16b69252100f2516d4a01165701c151e",
+    "runtime.py": "1aef10b1c31de28a5425f106c4505c9d0b48ba65c9484f00a6e12c5846b86eb4"
+  },
+  "scope": "Real Chrome, HTTP, IdentityRuntime, PrivacyControl and SQLite; controlled transport. No credentials or database exported.",
+  "widths": {
+    "360": [
+      {
+        "case": "cancel-delay",
+        "status": "FAIL",
+        "first": {
+          "preview_id": "zkziddqgobacrgekwsbynwdwbdylrpbb",
+          "text": "A — сверить список",
+          "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "plan",
+          "case_id": "zkziddqgobacrgekwsbynwdwbdylrpbb",
+          "expected_version": null,
+          "editor_revision": 0,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "second": {
+          "preview_id": "zjjalullibkuuvmqkhsqqivxgtwcrbyr",
+          "text": "B — запись в дневнике",
+          "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "diary",
+          "case_id": "zjjalullibkuuvmqkhsqqivxgtwcrbyr",
+          "expected_version": null,
+          "editor_revision": 1,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "request": {
+          "text": "Подтверждаю сохранение",
+          "editor_id": "1233e39a3354cfc05999649692a45ede"
+        },
+        "http_status": 200,
+        "response": {
+          "saved": true,
+          "case": {
+            "id": "zjjalullibkuuvmqkhsqqivxgtwcrbyr",
+            "version": 1,
+            "text": "B — запись в дневнике",
+            "kind": "diary",
+            "operation": "zjjalullibkuuvmqkhsqqivxgtwcrbyr",
+            "updated_at": "2026-12-20T12:24:42.142776+00:00",
+            "status": "open",
+            "provenance": "SELF_DECLARED",
+            "audience": "private",
+            "source_turn_id": 1,
+            "source_text": "B — запись в дневнике",
+            "history_ids": [
+              1,
+              2
+            ]
+          },
+          "reply": "Сохранено по явной команде"
+        },
+        "before": {
+          "counts": {
+            "memory_facts": 0,
+            "semantic_memory": 0,
+            "dialogue_turns": 0,
+            "blago_needs": 0
+          },
+          "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 0,
+            "semantic_memory": 0,
+            "dialogue_turns": 2,
+            "blago_needs": 0
+          },
+          "sha256": "a24e190b1f7f3711c3915ce8d670280e8be93285c2136d34a91c9f126803d789"
+        },
+        "ui_status": "Пока не сохранено"
+      },
+      {
+        "case": "same-delay",
+        "status": "FAIL",
+        "first": {
+          "preview_id": "zfpgagjcduksmahbikhhqnmbkmpftjgz",
+          "text": "A — сверить список",
+          "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "plan",
+          "case_id": "zfpgagjcduksmahbikhhqnmbkmpftjgz",
+          "expected_version": null,
+          "editor_revision": 0,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "second": {
+          "preview_id": "zczfnvfpxkfhbhmygpowrkwzoehlddpa",
+          "text": "B — исправленный текст",
+          "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "plan",
+          "case_id": "zfpgagjcduksmahbikhhqnmbkmpftjgz",
+          "expected_version": null,
+          "editor_revision": 1,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "request": {
+          "text": "Подтверждаю сохранение",
+          "editor_id": "269642c7d13354b6f0446453473a2a6e"
+        },
+        "http_status": 200,
+        "response": {
+          "saved": true,
+          "case": {
+            "id": "zfpgagjcduksmahbikhhqnmbkmpftjgz",
+            "version": 1,
+            "text": "B — исправленный текст",
+            "kind": "plan",
+            "operation": "zczfnvfpxkfhbhmygpowrkwzoehlddpa",
+            "updated_at": "2026-12-20T12:24:45.709096+00:00",
+            "status": "open",
+            "provenance": "SELF_DECLARED",
+            "audience": "private",
+            "source_turn_id": 3,
+            "source_text": "B — исправленный текст",
+            "history_ids": [
+              3,
+              4
+            ]
+          },
+          "reply": "Сохранено по явной команде"
+        },
+        "before": {
+          "counts": {
+            "memory_facts": 0,
+            "semantic_memory": 0,
+            "dialogue_turns": 2,
+            "blago_needs": 0
+          },
+          "sha256": "a24e190b1f7f3711c3915ce8d670280e8be93285c2136d34a91c9f126803d789"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 1,
+            "semantic_memory": 0,
+            "dialogue_turns": 4,
+            "blago_needs": 1
+          },
+          "sha256": "06e86487b36486a21884ce8b1718a634d7bf8816c0f1752fb89b73e9de64ffdb"
+        },
+        "ui_status": "Пока не сохранено"
+      },
+      {
+        "case": "lost-create",
+        "status": "FAIL",
+        "unshown_preview": {
+          "http_status": 200,
+          "preview": {
+            "preview_id": "zjunzyntyybnrpylewuknbtqyiurbmso",
+            "text": "Временная реплика о велосипеде",
+            "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+            "economics": null,
+            "economics_inputs": null,
+            "economics_action": "preserve",
+            "choice": "plan",
+            "case_id": "zjunzyntyybnrpylewuknbtqyiurbmso",
+            "expected_version": null,
+            "editor_revision": 0,
+            "audience": "Только я",
+            "provider": "Не передаётся",
+            "saved": false,
+            "notice": "До подтверждения — только оперативная память; срок 15 минут."
+          }
+        },
+        "preview_hidden_after_loss": true,
+        "unbound_confirmation": null,
+        "before_recovery": {
+          "counts": {
+            "memory_facts": 2,
+            "semantic_memory": 0,
+            "dialogue_turns": 6,
+            "blago_needs": 2
+          },
+          "sha256": "a43e7d72738758274ad5ba868bd77c2c1780a989b07a5b520b7910d7103f2eae"
+        },
+        "before": {
+          "counts": {
+            "memory_facts": 1,
+            "semantic_memory": 0,
+            "dialogue_turns": 4,
+            "blago_needs": 1
+          },
+          "sha256": "06e86487b36486a21884ce8b1718a634d7bf8816c0f1752fb89b73e9de64ffdb"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 2,
+            "semantic_memory": 0,
+            "dialogue_turns": 6,
+            "blago_needs": 2
+          },
+          "sha256": "a43e7d72738758274ad5ba868bd77c2c1780a989b07a5b520b7910d7103f2eae"
+        },
+        "ui_status": "Сохранено по явной команде"
+      },
+      {
+        "case": "button-control",
+        "status": "PASS",
+        "first": {
+          "preview_id": "zbylndiyerrhxigdofjzosmqoeinhwge",
+          "text": "A — сверить список",
+          "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "plan",
+          "case_id": "zbylndiyerrhxigdofjzosmqoeinhwge",
+          "expected_version": null,
+          "editor_revision": 0,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "second": {
+          "preview_id": "zimuhcpjjldwoxzjjtlfspnsevhmboax",
+          "text": "B — запись в дневнике",
+          "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "diary",
+          "case_id": "zimuhcpjjldwoxzjjtlfspnsevhmboax",
+          "expected_version": null,
+          "editor_revision": 1,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "request": {
+          "preview_id": "zbylndiyerrhxigdofjzosmqoeinhwge"
+        },
+        "http_status": 409,
+        "response": {
+          "error": "409: предпросмотр недоступен"
+        },
+        "before": {
+          "counts": {
+            "memory_facts": 2,
+            "semantic_memory": 0,
+            "dialogue_turns": 6,
+            "blago_needs": 2
+          },
+          "sha256": "a43e7d72738758274ad5ba868bd77c2c1780a989b07a5b520b7910d7103f2eae"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 2,
+            "semantic_memory": 0,
+            "dialogue_turns": 6,
+            "blago_needs": 2
+          },
+          "sha256": "a43e7d72738758274ad5ba868bd77c2c1780a989b07a5b520b7910d7103f2eae"
+        },
+        "ui_status": "Пока не сохранено"
+      },
+      {
+        "case": "on-time",
+        "status": "FAIL",
+        "first": {
+          "preview_id": "zuwlcecrbixwvpakbdfchizqdowgxvjk",
+          "text": "Контроль on-time",
+          "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "plan",
+          "case_id": "zuwlcecrbixwvpakbdfchizqdowgxvjk",
+          "expected_version": null,
+          "editor_revision": 0,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "retry": {
+          "status": 400,
+          "data": {
+            "error": "Некорректный запрос"
+          }
+        },
+        "before": {
+          "counts": {
+            "memory_facts": 2,
+            "semantic_memory": 0,
+            "dialogue_turns": 6,
+            "blago_needs": 2
+          },
+          "sha256": "a43e7d72738758274ad5ba868bd77c2c1780a989b07a5b520b7910d7103f2eae"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 3,
+            "semantic_memory": 0,
+            "dialogue_turns": 8,
+            "blago_needs": 3
+          },
+          "sha256": "7578617097f5ac198f3b196e00775ad2f63b122d9cdd687c2a90a511076cebd9"
+        },
+        "ui_status": "Сохранено по явной команде"
+      },
+      {
+        "case": "two-tabs",
+        "status": "FAIL",
+        "second_tab_preview": "A — велосипед B — вернуть книгу",
+        "before": {
+          "counts": {
+            "memory_facts": 5,
+            "semantic_memory": 0,
+            "dialogue_turns": 12,
+            "blago_needs": 5
+          },
+          "sha256": "385a22d3063f18ae3c25aa56a38df59c9a0a1085cc1493145e69fdafbb00be1c"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 5,
+            "semantic_memory": 0,
+            "dialogue_turns": 12,
+            "blago_needs": 5
+          },
+          "sha256": "385a22d3063f18ae3c25aa56a38df59c9a0a1085cc1493145e69fdafbb00be1c"
+        },
+        "ui_status": "Что именно неисправно у велосипеда? Лимит бюджета учитываю как ваше ограничение, не как выделенные деньги."
+      },
+      {
+        "case": "sources",
+        "status": "FAIL",
+        "source_inputs": [
+          "UNKNOWN:part",
+          "UNKNOWN:model"
+        ],
+        "ui_status": "Пока не сохранено",
+        "before": {
+          "counts": {
+            "memory_facts": 5,
+            "semantic_memory": 0,
+            "dialogue_turns": 12,
+            "blago_needs": 5
+          },
+          "sha256": "385a22d3063f18ae3c25aa56a38df59c9a0a1085cc1493145e69fdafbb00be1c"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 6,
+            "semantic_memory": 0,
+            "dialogue_turns": 14,
+            "blago_needs": 6
+          },
+          "sha256": "9dc0fb81763f3ea673f7ccd1c5d3d026eedfcfaf5c80064bf6f3b76d381caab2"
+        }
+      }
+    ],
+    "1280": [
+      {
+        "case": "cancel-delay",
+        "status": "FAIL",
+        "first": {
+          "preview_id": "zgjnfsgldtjtjaqssxlyptutlrhayiue",
+          "text": "A — сверить список",
+          "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "plan",
+          "case_id": "zgjnfsgldtjtjaqssxlyptutlrhayiue",
+          "expected_version": null,
+          "editor_revision": 0,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "second": {
+          "preview_id": "zitmjcasxnsyvvihyxhmqaqewhxbrsqc",
+          "text": "B — запись в дневнике",
+          "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "diary",
+          "case_id": "zitmjcasxnsyvvihyxhmqaqewhxbrsqc",
+          "expected_version": null,
+          "editor_revision": 1,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "request": {
+          "text": "Подтверждаю сохранение",
+          "editor_id": "c40d263b895ecbc23d162b518cd3735c"
+        },
+        "http_status": 200,
+        "response": {
+          "saved": true,
+          "case": {
+            "id": "zitmjcasxnsyvvihyxhmqaqewhxbrsqc",
+            "version": 1,
+            "text": "B — запись в дневнике",
+            "kind": "diary",
+            "operation": "zitmjcasxnsyvvihyxhmqaqewhxbrsqc",
+            "updated_at": "2026-12-20T12:25:24.028168+00:00",
+            "status": "open",
+            "provenance": "SELF_DECLARED",
+            "audience": "private",
+            "source_turn_id": 1,
+            "source_text": "B — запись в дневнике",
+            "history_ids": [
+              1,
+              2
+            ]
+          },
+          "reply": "Сохранено по явной команде"
+        },
+        "before": {
+          "counts": {
+            "memory_facts": 0,
+            "semantic_memory": 0,
+            "dialogue_turns": 0,
+            "blago_needs": 0
+          },
+          "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 0,
+            "semantic_memory": 0,
+            "dialogue_turns": 2,
+            "blago_needs": 0
+          },
+          "sha256": "1f9e816de1a5b1560fe321d32dfca14e0af5fdb78dcb570f10b7073a316079dc"
+        },
+        "ui_status": "Пока не сохранено"
+      },
+      {
+        "case": "same-delay",
+        "status": "FAIL",
+        "first": {
+          "preview_id": "zsvjfjtvhltkeaypayspxldwrqqxrvnr",
+          "text": "A — сверить список",
+          "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "plan",
+          "case_id": "zsvjfjtvhltkeaypayspxldwrqqxrvnr",
+          "expected_version": null,
+          "editor_revision": 0,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "second": {
+          "preview_id": "zlfxmjatcxwozhcqfzwqscoyaviqckbv",
+          "text": "B — исправленный текст",
+          "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "plan",
+          "case_id": "zsvjfjtvhltkeaypayspxldwrqqxrvnr",
+          "expected_version": null,
+          "editor_revision": 1,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "request": {
+          "text": "Подтверждаю сохранение",
+          "editor_id": "9b028212d06fce172b0209fa6efe24fe"
+        },
+        "http_status": 200,
+        "response": {
+          "saved": true,
+          "case": {
+            "id": "zsvjfjtvhltkeaypayspxldwrqqxrvnr",
+            "version": 1,
+            "text": "B — исправленный текст",
+            "kind": "plan",
+            "operation": "zlfxmjatcxwozhcqfzwqscoyaviqckbv",
+            "updated_at": "2026-12-20T12:25:26.814422+00:00",
+            "status": "open",
+            "provenance": "SELF_DECLARED",
+            "audience": "private",
+            "source_turn_id": 3,
+            "source_text": "B — исправленный текст",
+            "history_ids": [
+              3,
+              4
+            ]
+          },
+          "reply": "Сохранено по явной команде"
+        },
+        "before": {
+          "counts": {
+            "memory_facts": 0,
+            "semantic_memory": 0,
+            "dialogue_turns": 2,
+            "blago_needs": 0
+          },
+          "sha256": "1f9e816de1a5b1560fe321d32dfca14e0af5fdb78dcb570f10b7073a316079dc"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 1,
+            "semantic_memory": 0,
+            "dialogue_turns": 4,
+            "blago_needs": 1
+          },
+          "sha256": "bc61ee731bba60dbca5f7ad50a1c0e567bd95fb28507648f23f732dac477afa2"
+        },
+        "ui_status": "Пока не сохранено"
+      },
+      {
+        "case": "lost-create",
+        "status": "FAIL",
+        "unshown_preview": {
+          "http_status": 200,
+          "preview": {
+            "preview_id": "zqpxesgunphdbnqptwyohhaklcffgiym",
+            "text": "Временная реплика о велосипеде",
+            "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+            "economics": null,
+            "economics_inputs": null,
+            "economics_action": "preserve",
+            "choice": "plan",
+            "case_id": "zqpxesgunphdbnqptwyohhaklcffgiym",
+            "expected_version": null,
+            "editor_revision": 0,
+            "audience": "Только я",
+            "provider": "Не передаётся",
+            "saved": false,
+            "notice": "До подтверждения — только оперативная память; срок 15 минут."
+          }
+        },
+        "preview_hidden_after_loss": true,
+        "unbound_confirmation": null,
+        "before_recovery": {
+          "counts": {
+            "memory_facts": 2,
+            "semantic_memory": 0,
+            "dialogue_turns": 6,
+            "blago_needs": 2
+          },
+          "sha256": "3c1f08df72d6db172582b28e88ceae21aa0e8be81bf73196239ac5940333469e"
+        },
+        "before": {
+          "counts": {
+            "memory_facts": 1,
+            "semantic_memory": 0,
+            "dialogue_turns": 4,
+            "blago_needs": 1
+          },
+          "sha256": "bc61ee731bba60dbca5f7ad50a1c0e567bd95fb28507648f23f732dac477afa2"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 2,
+            "semantic_memory": 0,
+            "dialogue_turns": 6,
+            "blago_needs": 2
+          },
+          "sha256": "3c1f08df72d6db172582b28e88ceae21aa0e8be81bf73196239ac5940333469e"
+        },
+        "ui_status": "Сохранено по явной команде"
+      },
+      {
+        "case": "button-control",
+        "status": "PASS",
+        "first": {
+          "preview_id": "zfykqywdrntdztnybyqedzrglggulhze",
+          "text": "A — сверить список",
+          "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "plan",
+          "case_id": "zfykqywdrntdztnybyqedzrglggulhze",
+          "expected_version": null,
+          "editor_revision": 0,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "second": {
+          "preview_id": "zrjawpilvicimdalbdcuffeeyywshsph",
+          "text": "B — запись в дневнике",
+          "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "diary",
+          "case_id": "zrjawpilvicimdalbdcuffeeyywshsph",
+          "expected_version": null,
+          "editor_revision": 1,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "request": {
+          "preview_id": "zfykqywdrntdztnybyqedzrglggulhze"
+        },
+        "http_status": 409,
+        "response": {
+          "error": "409: предпросмотр недоступен"
+        },
+        "before": {
+          "counts": {
+            "memory_facts": 2,
+            "semantic_memory": 0,
+            "dialogue_turns": 6,
+            "blago_needs": 2
+          },
+          "sha256": "3c1f08df72d6db172582b28e88ceae21aa0e8be81bf73196239ac5940333469e"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 2,
+            "semantic_memory": 0,
+            "dialogue_turns": 6,
+            "blago_needs": 2
+          },
+          "sha256": "3c1f08df72d6db172582b28e88ceae21aa0e8be81bf73196239ac5940333469e"
+        },
+        "ui_status": "Пока не сохранено"
+      },
+      {
+        "case": "on-time",
+        "status": "FAIL",
+        "first": {
+          "preview_id": "zievngpghcfowmaalzwfsmdqrtavfkdv",
+          "text": "Контроль on-time",
+          "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+          "economics": null,
+          "economics_inputs": null,
+          "economics_action": "preserve",
+          "choice": "plan",
+          "case_id": "zievngpghcfowmaalzwfsmdqrtavfkdv",
+          "expected_version": null,
+          "editor_revision": 0,
+          "audience": "Только я",
+          "provider": "Не передаётся",
+          "saved": false,
+          "notice": "До подтверждения — только оперативная память; срок 15 минут."
+        },
+        "retry": {
+          "status": 400,
+          "data": {
+            "error": "Некорректный запрос"
+          }
+        },
+        "before": {
+          "counts": {
+            "memory_facts": 2,
+            "semantic_memory": 0,
+            "dialogue_turns": 6,
+            "blago_needs": 2
+          },
+          "sha256": "3c1f08df72d6db172582b28e88ceae21aa0e8be81bf73196239ac5940333469e"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 3,
+            "semantic_memory": 0,
+            "dialogue_turns": 8,
+            "blago_needs": 3
+          },
+          "sha256": "53974f0f1f086eb88d38916ff4c97bb231c32a00aab4cfb6531802cca152a093"
+        },
+        "ui_status": "Сохранено по явной команде"
+      },
+      {
+        "case": "two-tabs",
+        "status": "FAIL",
+        "second_tab_preview": "A — велосипед B — вернуть книгу",
+        "before": {
+          "counts": {
+            "memory_facts": 5,
+            "semantic_memory": 0,
+            "dialogue_turns": 12,
+            "blago_needs": 5
+          },
+          "sha256": "4344a2720b10bb734cf95ee19e07a8db1663a97ebf1d1971fb29babb6b639519"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 5,
+            "semantic_memory": 0,
+            "dialogue_turns": 12,
+            "blago_needs": 5
+          },
+          "sha256": "4344a2720b10bb734cf95ee19e07a8db1663a97ebf1d1971fb29babb6b639519"
+        },
+        "ui_status": "Что именно неисправно у велосипеда? Лимит бюджета учитываю как ваше ограничение, не как выделенные деньги."
+      },
+      {
+        "case": "sources",
+        "status": "FAIL",
+        "source_inputs": [
+          "UNKNOWN:part",
+          "UNKNOWN:model"
+        ],
+        "ui_status": "Пока не сохранено",
+        "before": {
+          "counts": {
+            "memory_facts": 5,
+            "semantic_memory": 0,
+            "dialogue_turns": 12,
+            "blago_needs": 5
+          },
+          "sha256": "4344a2720b10bb734cf95ee19e07a8db1663a97ebf1d1971fb29babb6b639519"
+        },
+        "after": {
+          "counts": {
+            "memory_facts": 6,
+            "semantic_memory": 0,
+            "dialogue_turns": 14,
+            "blago_needs": 6
+          },
+          "sha256": "f822dd9b019478c2e59d5ea2f13d310568f5143371f6cdee4b79e3510422bec4"
+        }
+      }
+    ]
+  }
+}

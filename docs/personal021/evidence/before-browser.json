@@ -1,0 +1,44 @@
+{
+  "360_cancel": {
+    "hidden": true,
+    "command_status": 200,
+    "version": 2
+  },
+  "360_second_diary": {
+    "status": 409,
+    "error": "Уточните один действующий предпросмотр"
+  },
+  "360_changed_amount": {
+    "field": "500",
+    "preview_expenses": "420",
+    "saved_expenses": "420"
+  },
+  "360_text_only": {
+    "version": 4,
+    "economics": null
+  },
+  "360_new_case_after_reload": {
+    "part": "500"
+  },
+  "1280_cancel": {
+    "hidden": true,
+    "command_status": 200,
+    "version": 2
+  },
+  "1280_second_diary": {
+    "status": 409,
+    "error": "Уточните один действующий предпросмотр"
+  },
+  "1280_changed_amount": {
+    "field": "500",
+    "preview_expenses": "420",
+    "saved_expenses": "420"
+  },
+  "1280_text_only": {
+    "version": 4,
+    "economics": null
+  },
+  "1280_new_case_after_reload": {
+    "part": "500"
+  }
+}

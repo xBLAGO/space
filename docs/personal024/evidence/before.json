@@ -1,0 +1,102 @@
+{
+  "baseline": true,
+  "source_hashes": {
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/check024.py": "f2469cfb0673e1e57192fa3d346b638390952ca4a2426eb6e104eeb4856815cd",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/ui.js": "f884497aacd6ed99264b0418a663e8e7858fcf685ec8f6d101b83fa2b54873a0",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py": "19d1c776a76672970f8706318842c83bde7ea07cebcdb136d7b4cb8da292a2a5"
+  },
+  "runs": [
+    {
+      "width": 360,
+      "results": [
+        {
+          "scenario": "electricity-reply",
+          "observed": "Что именно неисправно у велосипеда? Лимит бюджета учитываю как ваше ограничение, не как выделенные деньги.",
+          "pass": false
+        },
+        {
+          "scenario": "first-viewport",
+          "card_y": 1404.390625,
+          "pass": false
+        },
+        {
+          "scenario": "manual-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": false
+        },
+        {
+          "scenario": "auto-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Сохранено. Список «Сегодня» не обновлён. Нажмите «Обновить Сегодня».",
+          "pass": false
+        },
+        {
+          "scenario": "new-error",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "both-success",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "both-errors",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        }
+      ],
+      "chrome": "150.0.7871.125"
+    },
+    {
+      "width": 1280,
+      "results": [
+        {
+          "scenario": "electricity-reply",
+          "observed": "Что именно неисправно у велосипеда? Лимит бюджета учитываю как ваше ограничение, не как выделенные деньги.",
+          "pass": false
+        },
+        {
+          "scenario": "first-viewport",
+          "card_y": 1023.375,
+          "pass": false
+        },
+        {
+          "scenario": "manual-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": false
+        },
+        {
+          "scenario": "auto-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Сохранено. Список «Сегодня» не обновлён. Нажмите «Обновить Сегодня».",
+          "pass": false
+        },
+        {
+          "scenario": "new-error",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "both-success",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "both-errors",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        }
+      ],
+      "chrome": "150.0.7871.125"
+    }
+  ]
+}
