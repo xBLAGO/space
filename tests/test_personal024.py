@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from datetime import datetime
 import unittest
+from unittest.mock import patch
 from tests import test_personal02 as fixture
 from tests.test_personal021 import costs
 from tools.personal02.runtime import PersonalRuntime, Rejected
@@ -82,8 +83,13 @@ class Personal024Tests(unittest.TestCase):
     def test_two_same_day_records_and_no_implicit_mutation(self):
         self.set_time('2026-12-22T21:01:00+00:00')
         a=self.save(self.plan(calendar=self.cal()));b=self.save(self.plan(calendar=self.cal()))
-        self.assertEqual(self.app.today(self.token)['groups']['today'],[a['id'],b['id']])
-        for _ in range(3):self.assertEqual(self.app.today(self.token)['cases'],[a,b])
+        expected=sorted([a,b],key=lambda c:c['id'])
+        self.assertEqual(self.app.today(self.token)['groups']['today'],[c['id'] for c in expected])
+        for order in ([a,b],[b,a]):
+            with patch.object(self.app,'_cases',return_value={c['id']:c for c in order}):
+                result=self.app.today(self.token)
+                self.assertEqual(result['cases'],expected)
+                self.assertEqual(result['groups']['today'],[c['id'] for c in expected])
 
     def test_calendar_withdrawal_survives_old_backup_all_projections(self):
         from xblago.core.privacy_maintenance import restore

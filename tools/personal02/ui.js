@@ -1,7 +1,7 @@
 /* One authenticated editor per page. No browser storage, analytics or external calls. */
 const $ = s => document.querySelector(s);
 const editorId = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
-let csrf = '', editorRevision = 0, generation = 0, inspection = 0, refreshRequest = 0;
+let csrf = '', editorRevision = 0, generation = 0, inspection = 0, refreshRequest = 0, calendarRead = 0;
 let preview = null, editor = null, phase = 'idle', busy = false, calendarWork = null;
 const inputs = ['alternative','alternativeSource','budget','budgetSource','part','partSource','modelCost','modelSource','minutes'];
 function say(text) { $('#status').textContent = text; }
@@ -224,10 +224,13 @@ async function openCalendar(c,finishStep=false) {
   if(finishStep && calendarWork){$('#nextStep').value='';$('#stepDate').value='';say('Шаг выполнен, но цель останется открытой. Выберите новый шаг сами либо оставьте без даты и подтвердите предпросмотр.');}
 }
 $('#editCalendar').onclick=editCalendar;
+for(const field of ['stepDate','stepZone'])$('#'+field).addEventListener('input',()=>{calendarRead++;});
 $('#tomorrow').onclick=async()=>{
-  const seq=generation,work=calendarWork,zone=$('#stepZone').value;
-  try{const r=await api('calendar-date',{timezone:zone});if(seq===generation&&work===calendarWork&&zone===$('#stepZone').value)$('#stepDate').value=r.tomorrow;}
-  catch(e){if(seq===generation&&work===calendarWork)say(e.message);}
+  if(!calendarWork||phase!=='editing')return;
+  const request=++calendarRead,seq=generation,work=calendarWork,zone=$('#stepZone').value;
+  const current=()=>request===calendarRead && seq===generation && work===calendarWork && zone===$('#stepZone').value;
+  try{const r=await api('calendar-date',{timezone:zone});if(current())$('#stepDate').value=r.tomorrow;}
+  catch(e){if(current())say(e.message);}
 };
 $('#previewCalendar').onclick=async()=>{
   if(!calendarWork||phase!=='editing')return;

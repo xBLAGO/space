@@ -1,11 +1,11 @@
 {
-  "head": "52e7a88636aeecbac0a28ba31ff82517096aa67d",
-  "at": "2026-12-21T21:43:50.273107+00:00",
+  "head": "d3bfd1a6ba5a85f4e9f726ea0cbd8cebd0b2517c",
+  "at": "2026-12-21T22:08:10.679848+00:00",
   "baseline": false,
   "source_hashes": {
-    "/private/tmp/blago-personal-mvp-021/tools/personal02/check024.py": "b12159c58d8f2d06e3e40081dc65f10c4c6b1c8da7fa8f4c5df1b25a7785a007",
-    "/private/tmp/blago-personal-mvp-021/tools/personal02/ui.js": "c778c2a621c6aa8c0558a8267066dd499a6b74ed0cc837ac03b33b47c897a1ca",
-    "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py": "7c09dfa91e15c59863a888ef173b79a513e4e309e8d8eed5a2aea63e252529e3"
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/check024.py": "cad98a4594183743920a2866061e98bc0596049e98f78e30cfb75bd0fa57b29b",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/ui.js": "b2057487443dc98c735de5f66d9be21e595f24287a0aa6c378a6060582857ad4",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py": "e6896b63bb0d932fadb464648f69961bc8dfb1720e494968ab37e9d9d53ad6ff"
   },
   "runs": [
     {
@@ -67,6 +67,12 @@
         },
         {
           "scenario": "commit-retires-rendered-versions",
+          "pass": true
+        },
+        {
+          "scenario": "late-tomorrow-vs-manual-date",
+          "expected": "2026-12-30",
+          "actual": "2026-12-30",
           "pass": true
         },
         {
@@ -141,6 +147,12 @@
         },
         {
           "scenario": "commit-retires-rendered-versions",
+          "pass": true
+        },
+        {
+          "scenario": "late-tomorrow-vs-manual-date",
+          "expected": "2026-12-30",
+          "actual": "2026-12-30",
           "pass": true
         },
         {

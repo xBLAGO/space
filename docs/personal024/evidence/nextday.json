@@ -1,10 +1,10 @@
 {
   "format": "personal024-nextday-1",
-  "head": "52e7a88636aeecbac0a28ba31ff82517096aa67d",
+  "head": "d3bfd1a6ba5a85f4e9f726ea0cbd8cebd0b2517c",
   "source_hashes": {
     "/private/tmp/blago-personal-mvp-021/tools/personal02/nextday024.py": "f0aa1ecdfd369311fafdd58da84979cd1898154470768eba6c1f011a6b2ce418",
-    "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py": "7c09dfa91e15c59863a888ef173b79a513e4e309e8d8eed5a2aea63e252529e3",
-    "/private/tmp/blago-personal-mvp-021/tools/personal02/ui.js": "c778c2a621c6aa8c0558a8267066dd499a6b74ed0cc837ac03b33b47c897a1ca",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py": "e6896b63bb0d932fadb464648f69961bc8dfb1720e494968ab37e9d9d53ad6ff",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/ui.js": "b2057487443dc98c735de5f66d9be21e595f24287a0aa6c378a6060582857ad4",
     "/private/tmp/blago-personal-mvp-021/tools/personal02/index.html": "3371bcdf763996d4f162e0ba2fd3e48d733d07d1f152b431fa6d623624acb4c9",
     "/private/tmp/blago-personal-mvp-021/tools/personal02/server.py": "afd1062a9329c647dd077aa3d4e8419d528ee663fbbbcb5e9efdffa1560b4a1e"
   },
@@ -47,12 +47,12 @@
           "step": "evening-saved",
           "cases": [
             {
-              "id": "zpxazqxqcvgcuqzeubywpbfqbqcunumy",
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
               "version": 1,
               "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
               "kind": "plan",
-              "operation": "zqyvbytznkrnwexjaelipifalgiifgbl",
-              "updated_at": "2026-12-21T21:45:31.745048+00:00",
+              "operation": "zbwhijjdqahqbtxzcyhdcpewfmluxpge",
+              "updated_at": "2026-12-21T22:14:53.468116+00:00",
               "status": "open",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -83,7 +83,7 @@
             "today": [],
             "overdue": [],
             "future": [
-              "zpxazqxqcvgcuqzeubywpbfqbqcunumy"
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
             ],
             "undated": [],
             "completed": [],
@@ -96,12 +96,12 @@
           "step": "morning-first",
           "cases": [
             {
-              "id": "zpxazqxqcvgcuqzeubywpbfqbqcunumy",
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
               "version": 1,
               "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
               "kind": "plan",
-              "operation": "zqyvbytznkrnwexjaelipifalgiifgbl",
-              "updated_at": "2026-12-21T21:45:31.745048+00:00",
+              "operation": "zbwhijjdqahqbtxzcyhdcpewfmluxpge",
+              "updated_at": "2026-12-21T22:14:53.468116+00:00",
               "status": "open",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -130,7 +130,7 @@
           ],
           "groups": {
             "today": [
-              "zpxazqxqcvgcuqzeubywpbfqbqcunumy"
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
             ],
             "overdue": [],
             "future": [],
@@ -145,12 +145,12 @@
           "step": "reschedule-preview",
           "cases": [
             {
-              "id": "zpxazqxqcvgcuqzeubywpbfqbqcunumy",
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
               "version": 1,
               "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
               "kind": "plan",
-              "operation": "zqyvbytznkrnwexjaelipifalgiifgbl",
-              "updated_at": "2026-12-21T21:45:31.745048+00:00",
+              "operation": "zbwhijjdqahqbtxzcyhdcpewfmluxpge",
+              "updated_at": "2026-12-21T22:14:53.468116+00:00",
               "status": "open",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -179,7 +179,7 @@
           ],
           "groups": {
             "today": [
-              "zpxazqxqcvgcuqzeubywpbfqbqcunumy"
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
             ],
             "overdue": [],
             "future": [],
@@ -194,12 +194,12 @@
           "step": "result-preview",
           "cases": [
             {
-              "id": "zpxazqxqcvgcuqzeubywpbfqbqcunumy",
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
               "version": 4,
               "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
               "kind": "plan",
-              "operation": "zzjdzptftobvtjwlhgvojccsqcbmmuew",
-              "updated_at": "2026-12-21T21:45:40.001450+00:00",
+              "operation": "ztlrpxtkiizyyttnvevjpzwnfgsuvpax",
+              "updated_at": "2026-12-21T22:15:01.765552+00:00",
               "status": "open",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -234,7 +234,7 @@
           ],
           "groups": {
             "today": [
-              "zpxazqxqcvgcuqzeubywpbfqbqcunumy"
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
             ],
             "overdue": [],
             "future": [],
@@ -249,12 +249,12 @@
           "step": "result-corrected",
           "cases": [
             {
-              "id": "zpxazqxqcvgcuqzeubywpbfqbqcunumy",
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
               "version": 6,
               "text": "Уточнение результата: проверил показания счётчика.",
               "kind": "result",
-              "operation": "zegheakgxilsktoyixusgucediwrwzci",
-              "updated_at": "2026-12-21T21:45:41.833880+00:00",
+              "operation": "ztfrsamkivmdinvelqkivotawvhgaqbp",
+              "updated_at": "2026-12-21T22:15:03.533388+00:00",
               "status": "done",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -299,7 +299,7 @@
             "future": [],
             "undated": [],
             "completed": [
-              "zpxazqxqcvgcuqzeubywpbfqbqcunumy"
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
             ],
             "diary": []
           },
@@ -310,12 +310,29 @@
           "step": "day-three-controls",
           "cases": [
             {
-              "id": "zpxazqxqcvgcuqzeubywpbfqbqcunumy",
+              "id": "zmvabrlfbbthsvngrsmlzlubesqsokam",
+              "version": 1,
+              "kind": "diary",
+              "operation": "zmvabrlfbbthsvngrsmlzlubesqsokam",
+              "updated_at": "2026-12-21T22:15:07.100919+00:00",
+              "status": "open",
+              "provenance": "SELF_DECLARED",
+              "audience": "private",
+              "source_turn_id": 13,
+              "history_ids": [
+                13,
+                14
+              ],
+              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
+              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему"
+            },
+            {
+              "id": "znheyieuphjutlqlbxwafpzjtbjulmho",
               "version": 6,
               "text": "Уточнение результата: проверил показания счётчика.",
               "kind": "result",
-              "operation": "zegheakgxilsktoyixusgucediwrwzci",
-              "updated_at": "2026-12-21T21:45:41.833880+00:00",
+              "operation": "ztfrsamkivmdinvelqkivotawvhgaqbp",
+              "updated_at": "2026-12-21T22:15:03.533388+00:00",
               "status": "done",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -352,23 +369,6 @@
               ],
               "economics": null,
               "economics_inputs": null
-            },
-            {
-              "id": "zpgpkcwohmjggxovepncurslwvnubhel",
-              "version": 1,
-              "kind": "diary",
-              "operation": "zpgpkcwohmjggxovepncurslwvnubhel",
-              "updated_at": "2026-12-21T21:45:45.193149+00:00",
-              "status": "open",
-              "provenance": "SELF_DECLARED",
-              "audience": "private",
-              "source_turn_id": 13,
-              "history_ids": [
-                13,
-                14
-              ],
-              "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
-              "source_text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему"
             }
           ],
           "groups": {
@@ -377,10 +377,10 @@
             "future": [],
             "undated": [],
             "completed": [
-              "zpxazqxqcvgcuqzeubywpbfqbqcunumy"
+              "znheyieuphjutlqlbxwafpzjtbjulmho"
             ],
             "diary": [
-              "zpgpkcwohmjggxovepncurslwvnubhel"
+              "zmvabrlfbbthsvngrsmlzlubesqsokam"
             ]
           },
           "calendar_now": "2026-12-23T21:01:00+00:00",
@@ -427,12 +427,12 @@
           "step": "evening-saved",
           "cases": [
             {
-              "id": "zdehjfsbxmpgbmtfselimqpseuxhykif",
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
               "version": 1,
               "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
               "kind": "plan",
-              "operation": "zkxkwxgvwebkxyawbywwafssugvyadvh",
-              "updated_at": "2026-12-21T21:46:01.249039+00:00",
+              "operation": "zuuyzgwvgkotabwcavekakkprrcvsgfx",
+              "updated_at": "2026-12-21T22:15:24.240665+00:00",
               "status": "open",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -463,7 +463,7 @@
             "today": [],
             "overdue": [],
             "future": [
-              "zdehjfsbxmpgbmtfselimqpseuxhykif"
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
             ],
             "undated": [],
             "completed": [],
@@ -476,12 +476,12 @@
           "step": "morning-first",
           "cases": [
             {
-              "id": "zdehjfsbxmpgbmtfselimqpseuxhykif",
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
               "version": 1,
               "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
               "kind": "plan",
-              "operation": "zkxkwxgvwebkxyawbywwafssugvyadvh",
-              "updated_at": "2026-12-21T21:46:01.249039+00:00",
+              "operation": "zuuyzgwvgkotabwcavekakkprrcvsgfx",
+              "updated_at": "2026-12-21T22:15:24.240665+00:00",
               "status": "open",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -510,7 +510,7 @@
           ],
           "groups": {
             "today": [
-              "zdehjfsbxmpgbmtfselimqpseuxhykif"
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
             ],
             "overdue": [],
             "future": [],
@@ -525,12 +525,12 @@
           "step": "reschedule-preview",
           "cases": [
             {
-              "id": "zdehjfsbxmpgbmtfselimqpseuxhykif",
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
               "version": 1,
               "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
               "kind": "plan",
-              "operation": "zkxkwxgvwebkxyawbywwafssugvyadvh",
-              "updated_at": "2026-12-21T21:46:01.249039+00:00",
+              "operation": "zuuyzgwvgkotabwcavekakkprrcvsgfx",
+              "updated_at": "2026-12-21T22:15:24.240665+00:00",
               "status": "open",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -559,7 +559,7 @@
           ],
           "groups": {
             "today": [
-              "zdehjfsbxmpgbmtfselimqpseuxhykif"
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
             ],
             "overdue": [],
             "future": [],
@@ -574,12 +574,12 @@
           "step": "result-preview",
           "cases": [
             {
-              "id": "zdehjfsbxmpgbmtfselimqpseuxhykif",
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
               "version": 4,
               "text": "За электричество заплатил больше обычного. Хочу завтра выяснить почему",
               "kind": "plan",
-              "operation": "zogaqsqvjycomlkgnyofiqtpfrbdbfkk",
-              "updated_at": "2026-12-21T21:46:08.503802+00:00",
+              "operation": "zkvtwxeaanorycwrayorwhrtrxluewvr",
+              "updated_at": "2026-12-21T22:15:32.873339+00:00",
               "status": "open",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -614,7 +614,7 @@
           ],
           "groups": {
             "today": [
-              "zdehjfsbxmpgbmtfselimqpseuxhykif"
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
             ],
             "overdue": [],
             "future": [],
@@ -629,12 +629,12 @@
           "step": "result-corrected",
           "cases": [
             {
-              "id": "zdehjfsbxmpgbmtfselimqpseuxhykif",
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
               "version": 6,
               "text": "Уточнение результата: проверил показания счётчика.",
               "kind": "result",
-              "operation": "zcbjulzrcdgiuduclhdobnsznfkqixyp",
-              "updated_at": "2026-12-21T21:46:10.457064+00:00",
+              "operation": "zgeacqwubdcvxykujimkonfwqzpbyqlx",
+              "updated_at": "2026-12-21T22:15:35.108556+00:00",
               "status": "done",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -679,7 +679,7 @@
             "future": [],
             "undated": [],
             "completed": [
-              "zdehjfsbxmpgbmtfselimqpseuxhykif"
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
             ],
             "diary": []
           },
@@ -690,12 +690,12 @@
           "step": "day-three-controls",
           "cases": [
             {
-              "id": "zdehjfsbxmpgbmtfselimqpseuxhykif",
+              "id": "zjgtkaagcmsnyjarikorttqrwfpqonrt",
               "version": 6,
               "text": "Уточнение результата: проверил показания счётчика.",
               "kind": "result",
-              "operation": "zcbjulzrcdgiuduclhdobnsznfkqixyp",
-              "updated_at": "2026-12-21T21:46:10.457064+00:00",
+              "operation": "zgeacqwubdcvxykujimkonfwqzpbyqlx",
+              "updated_at": "2026-12-21T22:15:35.108556+00:00",
               "status": "done",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -734,11 +734,11 @@
               "economics_inputs": null
             },
             {
-              "id": "zbzhwbnhyovkexpbuvhfxhgfsaaapnhq",
+              "id": "zvajbhadcmfxxzlmxqovimiqmwwkjfie",
               "version": 1,
               "kind": "diary",
-              "operation": "zbzhwbnhyovkexpbuvhfxhgfsaaapnhq",
-              "updated_at": "2026-12-21T21:46:13.868896+00:00",
+              "operation": "zvajbhadcmfxxzlmxqovimiqmwwkjfie",
+              "updated_at": "2026-12-21T22:15:38.400459+00:00",
               "status": "open",
               "provenance": "SELF_DECLARED",
               "audience": "private",
@@ -757,10 +757,10 @@
             "future": [],
             "undated": [],
             "completed": [
-              "zdehjfsbxmpgbmtfselimqpseuxhykif"
+              "zjgtkaagcmsnyjarikorttqrwfpqonrt"
             ],
             "diary": [
-              "zbzhwbnhyovkexpbuvhfxhgfsaaapnhq"
+              "zvajbhadcmfxxzlmxqovimiqmwwkjfie"
             ]
           },
           "calendar_now": "2026-12-23T21:01:00+00:00",

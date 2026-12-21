@@ -65,7 +65,8 @@ class PersonalRuntime:
     def today(self, token):
         with self.store._locked_transaction():
             uid = self._identity(token)
-            cases=list(self._cases(uid).values())
+            # The projection order must not depend on SQLite's query plan or dict insertion.
+            cases=sorted(self._cases(uid).values(),key=lambda c:c['id'])
             now=self._calendar_now()
             groups={k:[] for k in ('today','overdue','future','undated','completed','diary')}
             for c in cases:
@@ -80,6 +81,8 @@ class PersonalRuntime:
                     local=now.astimezone(ZoneInfo(cal['timezone'])).date().isoformat()
                     group='today' if cal['date']==local else 'overdue' if cal['date']<local else 'future'
                 groups[group].append(c['id'])
+            by_id={c['id']:c for c in cases}
+            for ids in groups.values():ids.sort(key=lambda ident:((by_id[ident].get('calendar') or {}).get('date') or '',ident))
             return {'mode': 'SYNTHETIC · LOCAL · NO EXTERNAL PROVIDER',
                     'groups':groups,'calendar_now':now.isoformat(),'cases': cases,
                     'provider': 'LOCAL_RULES_NOT_LIVE_LLM'}

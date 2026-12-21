@@ -112,6 +112,23 @@ async def run(width, root, output, chrome, baseline=False):
                 await expect(first.get_by_role('button',name='Исправить',exact=True)).to_be_enabled()
                 await expect(first.locator('[data-field="description"]')).to_have_text('Уточнённая цель')
                 results.append({'scenario':'commit-retires-rendered-versions','pass':True})
+                # A delayed date suggestion must not overwrite a later manual date choice.
+                first=p.locator('article[data-case-id]').first
+                p.once('dialog',lambda d:d.accept('Уточнённая цель'))
+                await first.get_by_role('button',name='Исправить',exact=True).click()
+                await expect(p.locator('#confirm')).to_be_enabled();await p.locator('#editCalendar').click()
+                await expect(p.locator('#stepDate')).to_be_editable()
+                await p.locator('#stepZone').fill('UTC');await p.locator('#nextStep').fill('Проверить наблюдение')
+                ready,release,done=asyncio.Event(),asyncio.Event(),asyncio.Event()
+                async def date_delay(route):
+                    r=await route.fetch();ready.set();await release.wait();await route.fulfill(response=r);done.set()
+                await p.route('**/api/calendar-date',date_delay)
+                await p.locator('#tomorrow').click();await asyncio.wait_for(ready.wait(),10)
+                await p.locator('#stepDate').fill('2026-12-30')
+                release.set();await asyncio.wait_for(done.wait(),10);await asyncio.sleep(.2)
+                actual=await p.locator('#stepDate').input_value()
+                results.append({'scenario':'late-tomorrow-vs-manual-date','expected':'2026-12-30','actual':actual,'pass':actual=='2026-12-30'})
+                await p.locator('#cancel').click();await expect(p.locator('#preview')).to_be_hidden();await asyncio.sleep(.2)
                 # Leave the latest read failed and check the visible retry status, independently of saved receipt.
                 async def unavailable(route):await route.abort()
                 queue.append(unavailable);await p.locator('#refresh').click();await asyncio.sleep(.3)
