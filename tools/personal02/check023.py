@@ -6,6 +6,7 @@ No credentials, cookies, database copies or browser storage are exported.
 import argparse
 import asyncio
 import hashlib
+from datetime import datetime, timezone
 import json
 import os
 import secrets
@@ -151,7 +152,7 @@ async def viewport(width, root, out, chrome, observe, scenario):
                         details = {'first': first, 'second': second, **captured}
                     elif scenario in ('lost-create', 'lost-before-delivery'):
                         await command('Временная реплика о велосипеде')
-                        await expect(p.locator('#status')).to_contain_text('неисправно')
+                        await expect(p.locator('#status')).to_contain_text('Что именно')
 
                         async def lost_create(route):
                             if scenario == 'lost-create':
@@ -232,7 +233,7 @@ async def viewport(width, root, out, chrome, observe, scenario):
                     elif scenario == 'two-tabs':
                         await p.locator('#message').fill('A — велосипед')
                         await p.locator('[data-choice="talk"]').click()
-                        await expect(p.locator('#status')).to_contain_text('неисправно')
+                        await expect(p.locator('#status')).to_contain_text('Что именно')
                         q = await context.new_page()
                         await q.goto(url)
                         await expect(q.locator('#workspace')).to_be_visible()
@@ -302,6 +303,16 @@ async def viewport(width, root, out, chrome, observe, scenario):
                     await p.screenshot(path=str(out / f'{width}-{scenario}.png'), full_page=True)
                     assert await p.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     await context.close()
+            except Exception as error:
+                diagnostic={'at':datetime.now(timezone.utc).isoformat(),'width':width,'scenario':scenario,
+                            'error_type':type(error).__name__,
+                            'reason':next((label for needle,label in [('Failed to fetch','FETCH_FAILED'),('AbortSignal','ABORT_SIGNAL'),('Timeout','TIMEOUT'),('context was destroyed','CONTEXT_DESTROYED'),('Target page','TARGET_CLOSED')] if needle in str(error)),'UNKNOWN'),
+                            'http_tail':events[-20:],'database':snapshot()}
+                try:
+                    diagnostic['editor']=await asyncio.wait_for(p.evaluate("({phase,editorRevision,generation,preview_id:preview?.preview_id??null,status:document.querySelector('#status').textContent})"),2)
+                except Exception as inspection_error:diagnostic['editor_unavailable']=type(inspection_error).__name__
+                (out/f'{width}-{scenario}-failure-diagnostic.json').write_text(json.dumps(diagnostic,ensure_ascii=False,indent=2)+'\n')
+                raise
             finally:
                 (out / f'{width}-{scenario}-checks.json').write_text(json.dumps(checks, ensure_ascii=False, indent=2) + '\n')
                 (out / f'{width}-{scenario}-http.json').write_text(json.dumps(events, indent=2) + '\n')

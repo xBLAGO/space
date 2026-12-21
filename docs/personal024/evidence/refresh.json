@@ -1,0 +1,152 @@
+{
+  "head": "604a3f97d50aada2b93d3313e905fa23420deebf",
+  "at": "2026-12-21T21:30:41.220040+00:00",
+  "baseline": false,
+  "source_hashes": {
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/check024.py": "6df4e0fc0467fc2b59caf8ebf6648675abc7ab5a8ae94db0defe569379ff1609",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/ui.js": "8c44a8bc66c7d761907dc0fb679554d08ea98a044f702ae3fa525a991d1a3f0a",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py": "7c09dfa91e15c59863a888ef173b79a513e4e309e8d8eed5a2aea63e252529e3"
+  },
+  "runs": [
+    {
+      "width": 360,
+      "results": [
+        {
+          "scenario": "electricity-reply",
+          "observed": "Что именно изменилось? С чем можно сравнить наблюдение? Пока причина и возможная экономия неизвестны.",
+          "pass": true
+        },
+        {
+          "scenario": "first-viewport",
+          "card_y": 622.078125,
+          "pass": true
+        },
+        {
+          "scenario": "manual-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "auto-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "new-error",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "both-success",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "both-errors",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "old-first-success",
+          "before": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_stale": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_current": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "old-first-latest-error",
+          "before": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_stale": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_current": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "current-error-visible",
+          "pass": true,
+          "box": {
+            "x": 12,
+            "y": 191.96875,
+            "width": 336,
+            "height": 65.59375
+          }
+        }
+      ],
+      "chrome": "150.0.7871.125"
+    },
+    {
+      "width": 1280,
+      "results": [
+        {
+          "scenario": "electricity-reply",
+          "observed": "Что именно изменилось? С чем можно сравнить наблюдение? Пока причина и возможная экономия неизвестны.",
+          "pass": true
+        },
+        {
+          "scenario": "first-viewport",
+          "card_y": 520.328125,
+          "pass": true
+        },
+        {
+          "scenario": "manual-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "auto-old-error",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "new-error",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "both-success",
+          "after_newer": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_older": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "both-errors",
+          "after_newer": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_older": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "old-first-success",
+          "before": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_stale": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "after_current": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "pass": true
+        },
+        {
+          "scenario": "old-first-latest-error",
+          "before": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_stale": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
+          "after_current": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "current-error-visible",
+          "pass": true,
+          "box": {
+            "x": 260,
+            "y": 163.484375,
+            "width": 760,
+            "height": 41.59375
+          }
+        }
+      ],
+      "chrome": "150.0.7871.125"
+    }
+  ]
+}

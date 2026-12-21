@@ -66,6 +66,9 @@ async def viewport(width,root,out,chrome):
                 assert {k:e[k]for k in expected}==expected
                 assert e['alternative']['amount']=='3000' and e['dedicated_budget_before']['amount']=='1000'
                 assert [v['amount']for v in e['expense_lines']]==[str(int(expense)-20),'20']
+                # 02.4 keeps sources/economics in user-opened details; inspect the visible fields.
+                detail=card(c).locator('details')
+                if await detail.get_attribute('open') is None:await detail.locator('summary').click()
                 for k in ('expenses','estimated_saving','budget_remaining','work_minutes'):
                     assert await card(c).locator(f'[data-field="{k}"]').inner_text()==str(expected[k])
                 assert json.loads(await card(c).locator('[data-testid="sources"]').inner_text())==e
@@ -86,7 +89,7 @@ async def viewport(width,root,out,chrome):
                     results.append({'case':'cancel-'+kind,'status':'PASS','unchanged_snapshot':before})
                 # Two sequential text confirmations and idempotent retry of the same ID.
                 for text in ('Дневник подряд один','Дневник подряд два'):
-                    await page.locator('#message').fill(text);await page.locator('[data-choice="talk"]').click();await expect(page.locator('#status')).to_contain_text('неисправно')
+                    await page.locator('#message').fill(text);await page.locator('[data-choice="talk"]').click();await expect(page.locator('#status')).to_contain_text('Что именно')
                     await page.locator('#command').fill('Оставить в дневнике');await page.locator('#sendCommand').click();await expect(page.locator('#confirm')).to_be_enabled();ident=await active()
                     await page.locator('#command').fill('Подтверждаю сохранение');await page.locator('#sendCommand').click();await expect(page.locator('#preview')).to_be_hidden()
                     assert (await api('confirm',{'preview_id':ident}))['status']==200
@@ -96,7 +99,7 @@ async def viewport(width,root,out,chrome):
                 for command in ('Оставить в дневнике','Составить план'):
                     for delta in (899,900,901):
                         base=clock.value+1000;clock.value=base
-                        await page.locator('#message').fill('Временная реплика');await page.locator('[data-choice="talk"]').click();await expect(page.locator('#status')).to_contain_text('неисправно')
+                        await page.locator('#message').fill('Временная реплика');await page.locator('[data-choice="talk"]').click();await expect(page.locator('#status')).to_contain_text('Что именно')
                         clock.value=base+delta;await page.locator('#command').fill(command);await page.locator('#sendCommand').click()
                         if delta<900:
                             await expect(page.locator('#confirm')).to_be_enabled();old=await active();clock.value=base+900

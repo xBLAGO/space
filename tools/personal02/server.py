@@ -59,7 +59,8 @@ def handler(app):
                     return self.send(200,{'csrf':csrf},'blago_session='+token+'; HttpOnly; SameSite=Strict; Path=/')
                 token=self.token();_,csrf=app.web.session(token)
                 if not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),csrf):raise ApiError(403,'CSRF rejected')
-                if self.path=='/api/command':result=app.command(token,**data)
+                if self.path=='/api/calendar-date':result=app.calendar_date(token,**data)
+                elif self.path=='/api/command':result=app.command(token,**data)
                 elif self.path=='/api/prepare':result=app.prepare(token,**data)
                 elif self.path=='/api/begin-edit':result=app.begin_edit(token,**data)
                 elif self.path=='/api/preview-edit':result=app.preview_edit(token,**data)
@@ -83,6 +84,7 @@ def handler(app):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,required=True);p.add_argument('--synthetic',action='store_true',required=True)
+    p.add_argument('--calendar-at',help='Synthetic product clock only: timezone-aware ISO timestamp; security clocks are unchanged')
     p.add_argument('--init',action='store_true');p.add_argument('--bind',default='127.0.0.1');p.add_argument('--port',type=int,default=8767)
     args=p.parse_args()
     addr=ipaddress.ip_address(args.bind)
@@ -101,7 +103,13 @@ def main():
         path=args.root/'operator-private.json'
         path.write_text(json.dumps(accounts,indent=2));path.chmod(0o600)
         print('Synthetic login credentials: '+str(path),flush=True)
-    server=ThreadingHTTPServer((args.bind,args.port),handler(PersonalRuntime(web)))
+    from datetime import datetime
+    calendar_clock=None
+    if args.calendar_at:
+        at=datetime.fromisoformat(args.calendar_at)
+        if at.tzinfo is None:p.error('--calendar-at requires an offset')
+        calendar_clock=lambda:at
+    server=ThreadingHTTPServer((args.bind,args.port),handler(PersonalRuntime(web,calendar_clock=calendar_clock)))
     server.allowed_hosts={f'{args.bind}:{args.port}'}
     print(f'http://{args.bind}:{args.port}/ · SYNTHETIC ONLY',flush=True)
     server.serve_forever()

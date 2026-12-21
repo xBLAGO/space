@@ -93,6 +93,10 @@ jobs:
         run: PYTHONPATH=.:src python -m tools.personal02.check0231 --synthetic --new-root "$RUNNER_TEMP/personal0231-state" --output "$RUNNER_TEMP/personal0231-browser" --chrome "$(command -v google-chrome)"
       - name: Personal MVP 02.1 cold process restart
         run: PYTHONPATH=.:src python -m tools.personal02.restart021 --synthetic --new-root "$RUNNER_TEMP/personal021-restart-state" --output "$RUNNER_TEMP/personal021-restart.json"
+      - name: Personal 02.4 refresh race on real HTTP and Chrome
+        run: PYTHONPATH=.:src python -m tools.personal02.check024 --synthetic --output "$RUNNER_TEMP/personal024-refresh" --chrome "$(command -v google-chrome)"
+      - name: Personal 02.4 next local day and cold restart on real HTTP and Chrome
+        run: PYTHONPATH=.:src python -m tools.personal02.nextday024 --synthetic --new-root "$RUNNER_TEMP/personal024-nextday-state" --output "$RUNNER_TEMP/personal024-nextday" --chrome "$(command -v google-chrome)"
       - name: Real Chrome WebAuthn UI (virtual CTAP2, synthetic localhost)
         run: python tools/pilot_browser_check.py --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/browser-evidence" --integration
       - name: Help 01 two-person browser cycle
@@ -155,6 +159,8 @@ jobs:
             ${{ runner.temp }}/personal023-browser
             ${{ runner.temp }}/personal0231-browser
             ${{ runner.temp }}/personal021-restart.json
+            ${{ runner.temp }}/personal024-refresh
+            ${{ runner.temp }}/personal024-nextday
             ${{ runner.temp }}/integration-evidence.json
             ${{ runner.temp }}/help-browser
             ${{ runner.temp }}/help-demo.json
@@ -446,4 +452,4 @@ jobs:
       - name: Docker personal consent, restart and synthetic economics (no network)
         run: |
           docker run --rm --network none -v "$PWD/tools:/app/tools:ro" -v "$PWD/tests:/app/tests:ro" --entrypoint python \
-            xblago-space:${{ github.sha }} -m unittest tests.test_personal02 tests.test_personal021 tests.test_personal022 tests.test_personal023 -v
+            xblago-space:${{ github.sha }} -m unittest tests.test_personal02 tests.test_personal021 tests.test_personal022 tests.test_personal023 tests.test_personal024 -v

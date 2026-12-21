@@ -88,6 +88,7 @@ async def viewport(width,root,out,chrome,observe):
     record('E-unknown-budget',r.status==200 and metric(body)=={'expenses':'420','estimated_saving':'2580','budget_remaining':'UNKNOWN','work_minutes':40,'currency':'RUB'},http_status=r.status,observed=metric(body))
     if r.status==200:
      await expect(p.locator('#confirm')).to_be_enabled();await confirm();saved=next(x for x in await today()if x['id']==c['id']);assert saved['economics']['budget_remaining']=='UNKNOWN'
+     if await card(c).locator('details').get_attribute('open') is None:await card(c).locator('summary').click()
      for key,expected in {'expenses':'420','estimated_saving':'2580','budget_remaining':'UNKNOWN'}.items():assert await card(c).locator(f'[data-field="{key}"]').inner_text()==expected
     else:await p.locator('#cancel').click();await expect(p.locator('#preview')).to_be_hidden()
     if not observe:

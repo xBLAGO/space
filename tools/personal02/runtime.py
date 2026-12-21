@@ -7,7 +7,8 @@ import os
 import secrets
 import time
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from threading import RLock
 
 from xblago.core.messages import ConversationTurn
@@ -21,7 +22,7 @@ class Rejected(ValueError):
     pass
 
 class PersonalRuntime:
-    def __init__(self, web, clock=None):
+    def __init__(self, web, clock=None, calendar_clock=None):
         if os.getenv('BLAGO_PERSONAL02') != 'synthetic-only':
             raise Rejected('Personal MVP is OFF; synthetic-only is required')
         self.web, self.store = web, web.store
@@ -29,6 +30,7 @@ class PersonalRuntime:
         self.editing = {}
         self.receipts = {}
         self.editors = {}
+        self.calendar_clock = calendar_clock
         self.clock = clock
         self.conversations = {}
         self.conversation_times = {}
@@ -63,9 +65,55 @@ class PersonalRuntime:
     def today(self, token):
         with self.store._locked_transaction():
             uid = self._identity(token)
+            cases=list(self._cases(uid).values())
+            now=self._calendar_now()
+            groups={k:[] for k in ('today','overdue','future','undated','completed','diary')}
+            for c in cases:
+                cal=c.get('calendar')
+                if cal is not None:
+                    if c.get('calendar_format')!='personal024-calendar-1':raise Rejected('UNKNOWN_RECOVERY: формат календаря неизвестен')
+                    self._calendar(cal)
+                if c['kind']=='diary':group='diary'
+                elif c['status']=='done':group='completed'
+                elif not cal or not cal.get('date'):group='undated'
+                else:
+                    local=now.astimezone(ZoneInfo(cal['timezone'])).date().isoformat()
+                    group='today' if cal['date']==local else 'overdue' if cal['date']<local else 'future'
+                groups[group].append(c['id'])
             return {'mode': 'SYNTHETIC · LOCAL · NO EXTERNAL PROVIDER',
-                    'cases': list(self._cases(uid).values()),
+                    'groups':groups,'calendar_now':now.isoformat(),'cases': cases,
                     'provider': 'LOCAL_RULES_NOT_LIVE_LLM'}
+
+    def _calendar_now(self):
+        # Product time is never used for Identity, expiry, consent or recovery guards.
+        now=self.calendar_clock() if self.calendar_clock else datetime.now(timezone.utc)
+        if not isinstance(now,datetime) or now.tzinfo is None:raise Rejected('Календарные часы недоступны')
+        return now
+
+    @staticmethod
+    def _zone(name):
+        if not isinstance(name,str) or not name or len(name)>80:raise Rejected('Укажите часовой пояс IANA')
+        try:return ZoneInfo(name)
+        except (ValueError,ZoneInfoNotFoundError) as exc:raise Rejected('Неизвестный часовой пояс IANA') from exc
+
+    def calendar_date(self, token, timezone):
+        self._identity(token)
+        local=self._calendar_now().astimezone(self._zone(timezone)).date()
+        return {'today':local.isoformat(),'tomorrow':(local+timedelta(days=1)).isoformat(),'timezone':timezone}
+
+    def _calendar(self, value):
+        if not isinstance(value,dict) or set(value)!={'step','date','timezone'}:raise Rejected('Нужны шаг, дата и часовой пояс')
+        self._zone(value['timezone'])
+        if not isinstance(value['step'],str) or len(value['step'])>1000:raise Rejected('Шаг: до 1000 символов')
+        if 'не запоминай' in value['step'].casefold():raise Rejected('Не сохраняю запрещённый шаг; отмените предпросмотр')
+        day=value['date']
+        if day is not None:
+            if not isinstance(day,str):raise Rejected('Дата должна быть YYYY-MM-DD либо неизвестна')
+            try:
+                if date.fromisoformat(day).isoformat()!=day:raise ValueError()
+            except ValueError as exc:raise Rejected('Некорректная календарная дата') from exc
+            if not value['step'].strip():raise Rejected('Для назначенной даты укажите следующий шаг')
+        return copy.deepcopy(value)
 
     def _now(self):
         return self.clock() if self.clock else time.monotonic()
@@ -202,7 +250,7 @@ class PersonalRuntime:
             self.editing[key]={'edit_id':ident,'draft':snapshot,'source_preview_id':preview_id}
             return {'state':'EDITING','edit_id':ident,'editor_revision':revision}
 
-    def preview_edit(self, token, edit_id, text, editor_revision):
+    def preview_edit(self, token, edit_id, text, editor_revision, calendar=None):
         """Exact text replacement of an existing working snapshot, never initial composition."""
         uid=self._identity(token)
         with self.lock:
@@ -214,9 +262,11 @@ class PersonalRuntime:
             if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise Rejected('Введите от 1 до 4000 символов')
             if 'не запоминай' in text.casefold():
                 return self.prepare(token,text,'discard',editor_id=key[2],editor_revision=editor_revision)
+            revised_calendar=self._calendar(calendar) if calendar is not None else copy.deepcopy(draft.get('calendar'))
+            if draft['choice']=='diary' and revised_calendar is not None:raise Rejected('Дневник не создаёт календарный шаг')
             if work.get('published_id'):
                 ident=work['published_id']
-                if work['submitted_text']==text and ident in self.pending:return self._view(ident,self.pending[ident])
+                if work['submitted_text']==text and self.pending.get(ident,{}).get('calendar')==revised_calendar and ident in self.pending:return self._view(ident,self.pending[ident])
                 raise Rejected('409: нужен новый переход к редактированию')
             with self.store._locked_transaction() as db:
                 if self._version(db,uid)!=draft['fence']:raise Rejected('409: контекст изменился; обновите Сегодня')
@@ -224,7 +274,7 @@ class PersonalRuntime:
                 if draft['expected_version'] is not None and (not current or current['version']!=draft['expected_version']):
                     raise Rejected('409: версия дела изменилась')
             ident='z'+''.join(secrets.choice('abcdefghijklmnopqrstuvwxyz') for _ in range(31))
-            revised=copy.deepcopy(draft);revised['text']=text
+            revised=copy.deepcopy(draft);revised['text']=text;revised['calendar']=revised_calendar
             self.pending[ident]=revised
             work.update(published_id=ident,submitted_text=text)
             return self._view(ident,revised)
@@ -241,11 +291,11 @@ class PersonalRuntime:
                 'expenses_complete':e['expense_lines'] is not None,'work_minutes':e['work_minutes']}
 
     def prepare(self, token, text, choice, case_id=None, expected_version=None, economics=None,
-                economics_action='preserve', editor_id=None, editor_revision=None):
+                economics_action='preserve', editor_id=None, editor_revision=None, calendar=None):
         with self.lock:
-            return self._prepare(token,text,choice,case_id,expected_version,economics,economics_action,editor_id,editor_revision)
+            return self._prepare(token,text,choice,case_id,expected_version,economics,economics_action,editor_id,editor_revision,calendar)
 
-    def _prepare(self, token, text, choice, case_id, expected_version, economics, economics_action, editor_id, editor_revision):
+    def _prepare(self, token, text, choice, case_id, expected_version, economics, economics_action, editor_id, editor_revision, calendar):
         uid = self._identity(token)
         self._expire()
         self._editor(uid,token,editor_id,editor_revision)
@@ -277,7 +327,12 @@ class PersonalRuntime:
                     'Варианты: осмотреть цепь самостоятельно при наличии опыта и инструментов либо попросить помощь. Наличие деталей, цена и время: UNKNOWN. Перед работой проверьте безопасность; непроверенный велосипед пока не используйте.',
                     'Ближайший выполнимый шаг — уточнить состояние цепи и необходимые инструменты. Выберите «Составить план», чтобы просмотреть и отдельно подтвердить личную запись.'
                 ]
-                return {'saved':False,'reply':replies[min(len(conversation)-1,3)]}
+                bicycle=any('велосипед' in line.casefold() for line in conversation)
+                general=['Что именно изменилось? С чем можно сравнить наблюдение? Пока причина и возможная экономия неизвестны.',
+                         'Какие данные и средства проверки уже доступны? Укажите источник; неизвестное оставим неизвестным.',
+                         'Можно сравнить одинаковые периоды и проверить условия. Наблюдение само по себе не доказывает причину или экономию.',
+                         'Выберите один выполнимый следующий шаг и дату. План сохраняется только после вашего подтверждения.']
+                return {'saved':False,'reply':(replies if bicycle else general)[min(len(conversation)-1,3)]}
         if choice == 'plan' and not case_id:
             with self.lock:
                 previous=self.conversations.get(conversation_key,[])
@@ -293,6 +348,8 @@ class PersonalRuntime:
             raise Rejected('Переход между дневником и памятью требует отдельного согласия')
         if choice == 'result' and not current:
             raise Rejected('Результат требует существующего плана')
+        schedule=self._calendar(calendar) if calendar is not None else copy.deepcopy((current or {}).get('calendar'))
+        if choice=='diary' and schedule is not None:raise Rejected('Дневник не создаёт календарный шаг')
         if economics_action not in ('preserve','replace','remove'):raise Rejected('Неизвестное действие расчёта')
         if economics is not None and economics_action=='remove':raise Rejected('Удаление и замена расчёта несовместимы')
         if economics is not None:economics_action='replace'
@@ -340,12 +397,14 @@ class PersonalRuntime:
                   'После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. '
                   'Цена деталей, наличие инструментов и срок работ: UNKNOWN. '
                   'Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.')
+        if 'велосипед' not in text.casefold():
+            advice='Уточните наблюдение и источник данных. Причина, расходы и экономия пока неизвестны. Выберите следующий шаг сами; выполнение шага не означает завершение всей цели.'
         if choice == 'diary':
             advice = 'Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.'
         draft = dict(uid=uid, session=token, text=text, choice=choice, fence=fence,
                      case_id=case_id or ident, expected_version=expected_version,
                      expires=self._now()+900, reply=advice, economics=estimate, economics_inputs=inputs,
-                     economics_action=economics_action,editor_id=editor_id,editor_revision=editor_revision)
+                     economics_action=economics_action,editor_id=editor_id,editor_revision=editor_revision,calendar=schedule)
         if choice=='plan' and not case_id and conversation_key in self.conversation_times:
             draft['expires']=min(draft['expires'],self.conversation_times[conversation_key]+900)
         # Replacement within one editor retires the previous authorization, never another tab's.
@@ -360,7 +419,7 @@ class PersonalRuntime:
     def _view(ident,draft):
         return {'preview_id':ident,'text':draft['text'],'reply':draft['reply'],
                 'economics':copy.deepcopy(draft['economics']),'economics_inputs':copy.deepcopy(draft['economics_inputs']),
-                'economics_action':draft['economics_action'],'choice':draft['choice'],
+                'economics_action':draft['economics_action'],'choice':draft['choice'],'calendar':copy.deepcopy(draft.get('calendar')),
                 'case_id':draft['case_id'],'expected_version':draft['expected_version'],'editor_revision':draft['editor_revision'],
                 'audience':'Только я','provider':'Не передаётся','saved':False,
                 'notice':'Расчёт сохраняется без изменения.' if draft['economics_action']=='preserve' and draft['economics'] else
@@ -424,6 +483,9 @@ class PersonalRuntime:
                              updated_at=datetime.now(timezone.utc).isoformat(),
                              status='done' if draft['choice']=='result' else 'open',
                              provenance='SELF_DECLARED', audience='private')
+                if draft['choice']!='diary':
+                    value['calendar']=copy.deepcopy(draft.get('calendar'))
+                    if value['calendar'] is not None:value['calendar_format']='personal024-calendar-1'
                 if draft['choice']=='result':
                     value['economics']=copy.deepcopy(draft['economics'])
                     value['economics_inputs']=copy.deepcopy(draft['economics_inputs'])
@@ -435,6 +497,8 @@ class PersonalRuntime:
                 ids = [r[0] for r in db.execute('SELECT id FROM dialogue_turns WHERE blago_user_id=? AND id>? ORDER BY id',(uid,before))]
                 value['source_turn_id'] = ids[0]
                 value['source_text'] = draft['text']
+                if value.get('calendar') is not None:
+                    value['calendar_source']={'kind':'EXPLICIT_PREVIEW_CONFIRMATION','turn_id':ids[0],'snapshot':copy.deepcopy(value['calendar'])}
                 value['history_ids'] = (current or {}).get('history_ids',[]) + ids
                 if draft['choice'] != 'diary':
                     db.execute("INSERT INTO blago_needs VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET description=excluded.description,status=excluded.status",

@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s);
 const editorId = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
 let csrf = '', editorRevision = 0, generation = 0, inspection = 0, refreshRequest = 0;
-let preview = null, editor = null, phase = 'idle', busy = false;
+let preview = null, editor = null, phase = 'idle', busy = false, calendarWork = null;
 const inputs = ['alternative','alternativeSource','budget','budgetSource','part','partSource','modelCost','modelSource','minutes'];
 function say(text) { $('#status').textContent = text; }
 async function api(path, data) {
@@ -23,6 +23,10 @@ function controls() {
   $('#editPreviewText').disabled = !['preview','editing'].includes(phase);
   $('#removeEconomics').disabled = phase !== 'preview';
   $('#sendCommand').disabled = busy || ['canceling','calculating','uncertain','editing'].includes(phase);
+  $('#editCalendar').disabled = phase !== 'preview';
+  $('#calendarInputs').disabled = !calendarWork || phase !== 'editing';
+  $('#calculate').disabled ||= !!calendarWork;
+  $('#editPreviewText').disabled ||= !!calendarWork;
   $('#checkState').hidden = phase !== 'uncertain';
 }
 function resetForm() { inputs.forEach(k => $('#' + k).value = ''); $('#allExpenses').checked = false; }
@@ -53,7 +57,7 @@ function formData() {
     expenses_complete:$('#allExpenses').checked, work_minutes:$('#minutes').value ? Number($('#minutes').value) : null};
 }
 function clearEditor() {
-  generation++; preview = null; editor = null; phase = 'idle'; busy = false;
+  generation++; calendarWork=null; $('#calendarInputs').hidden=true; preview = null; editor = null; phase = 'idle'; busy = false;
   resetForm(); $('#preview').hidden = true; $('#choices').replaceChildren(); $('#resultEstimate').textContent = '';
   controls();
 }
@@ -69,37 +73,59 @@ function economicsTable(e) {
 }
 async function refresh() {
   const seq=generation, request=++refreshRequest;
-  const v = await api('today');
-  if(seq!==generation || request!==refreshRequest)return false;
+  const current=()=>seq===generation && request===refreshRequest;
+  let v;
+  try { v=await api('today'); }
+  catch(error) { if(!current())return false; throw error; }
+  if(!current())return false;
   $('#cases').replaceChildren();
-  for (const c of v.cases) {
-    const a = document.createElement('article'); a.dataset.caseId = c.id; a.dataset.version = c.version;
-    const h = document.createElement('h2'); h.textContent = c.kind === 'diary' ? 'Личный дневник' : c.status === 'done' ? 'Результат выполненного дела' : 'Незавершённое · план'; a.append(h);
-    if (c.economics) { a.append(economicsTable(c.economics)); const sources = document.createElement('pre'); sources.dataset.testid='sources'; sources.textContent=JSON.stringify(c.economics,null,2); a.append(sources); }
-    for (const text of [c.text, c.source_state === 'UNKNOWN' ? 'Исходная реплика недоступна (UNKNOWN).' : 'Источник: реплика №' + c.source_turn_id + ' — «' + c.source_text + '»', 'Версия ' + c.version + ' · ' + c.provenance]) {
-      const p = document.createElement('p'); p.textContent = text; if(text===c.text)p.dataset.field='description'; a.append(p);
+  const groups=v.groups || {undated:v.cases.map(c=>c.id)};
+  $('#todayEmpty').textContent=(groups.today?.length || groups.overdue?.length) ? '' : 'На сегодня назначенных шагов нет. Можно выбрать дело ниже или описать новое.';
+  const titles={today:'На сегодня',overdue:'Осталось с прежней даты',undated:'Без назначенной даты',future:'Предстоящие',completed:'Результаты',diary:'Дневник'};
+  for(const [group,ids] of Object.entries(groups)) {
+    if(!ids.length)continue;
+    const title=document.createElement('h3');title.textContent=titles[group];$('#cases').append(title);
+    for (const id of ids) {
+      const c=v.cases.find(x=>x.id===id);
+      if(!c)continue;
+      const a = document.createElement('article'); a.dataset.caseId = c.id; a.dataset.version = c.version;a.dataset.group=group;
+      const h = document.createElement('h3'); h.textContent = c.kind === 'diary' ? 'Личный дневник' : c.status === 'done' ? 'Результат выполненного дела' : 'Личное дело'; a.append(h);
+      const description=document.createElement('p');description.dataset.field='description';description.textContent=c.text;a.append(description);
+      const step=document.createElement('p');step.dataset.field='next-step';step.textContent=c.calendar?.step || (c.kind==='diary'?'Дневник не создаёт задачу.':'Следующий шаг не выбран.');a.append(step);
+      const day=document.createElement('p');day.dataset.field='step-date';day.textContent=c.calendar?.date ? c.calendar.date+' · '+c.calendar.timezone : 'Без назначенной даты';a.append(day);
+      function button(label, fn, accessible=label) { const b=document.createElement('button'); b.textContent=label;b.setAttribute('aria-label',accessible);b.onclick=fn; a.append(b); }
+      if(c.status !== 'done' && c.kind !== 'diary') {
+        button('Зафиксировать результат', () => openCase(c,'result'),'Подтвердить результат');
+        button('Перенести',()=>openCalendar(c));
+        button('Шаг выполнен, цель ещё открыта',()=>openCalendar(c,true));
+      }
+      button('Изменить', () => openCase(c,c.kind),'Исправить');
+      const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Источник и подробности';details.append(summary);
+      if (c.economics) { details.append(economicsTable(c.economics)); const sources=document.createElement('pre'); sources.dataset.testid='sources';sources.textContent=JSON.stringify(c.economics,null,2);details.append(sources); }
+      const source=document.createElement('p');source.textContent=c.source_state==='UNKNOWN'?'Исходная реплика недоступна (UNKNOWN).':'Источник: реплика №'+c.source_turn_id+' — «'+c.source_text+'»';details.append(source);
+      if(c.calendar){const origin=document.createElement('p');origin.textContent='Шаг, дата и зона отдельно подтверждены вами в предпросмотре этой версии.';details.append(origin);}
+      const version=document.createElement('p');version.textContent='Версия '+c.version+' · '+c.provenance;details.append(version);a.append(details);
+      button('Отозвать и удалить', async () => {
+        try { if (phase !== 'idle' && !await retire()) return;
+          await api('withdraw',{case_id:c.id,version:c.version}); clearEditor(); await refresh(); say('Согласие отозвано; запись удалена');
+        } catch(e) { say(e.message); await refresh().catch(()=>{}); }
+      });
+      $('#cases').append(a);
     }
-    function button(label, fn) { const b=document.createElement('button'); b.textContent=label; b.onclick=fn; a.append(b); }
-    if (c.status !== 'done' && c.kind !== 'diary') button('Подтвердить результат', () => openCase(c,'result'));
-    button('Исправить', () => openCase(c,c.kind));
-    button('Отозвать и удалить', async () => {
-      try { if (phase !== 'idle' && !await retire()) return;
-        await api('withdraw',{case_id:c.id,version:c.version}); clearEditor(); await refresh(); say('Согласие отозвано; запись удалена');
-      } catch(e) { say(e.message); await refresh().catch(()=>{}); }
-    });
-    $('#cases').append(a);
   }
   return true;
 }
 function render(v) {
-  busy = false;
+  busy = false;calendarWork=null;$('#calendarInputs').hidden=true;
   preview = v;
-  editor = {choice:v.choice, text:v.text, case:v.expected_version == null ? null : {id:v.case_id,version:v.expected_version}};
+  editor = {choice:v.choice, text:v.text, calendar:v.calendar, case:v.expected_version == null ? null : {id:v.case_id,version:v.expected_version}};
   loadForm(v.economics_inputs); $('#previewText').textContent=v.text;
   $('#guide').textContent=v.reply + ' ' + v.notice;
+  $('#calendarSummary').textContent= v.calendar ? 'Следующий шаг: '+(v.calendar.step || 'не выбран')+'\nДата: '+(v.calendar.date || 'не назначена')+'\nЧасовой пояс: '+v.calendar.timezone+'\nИсточник шага и даты: ваш выбор в этом предпросмотре. Только я.' : 'Следующий шаг и дата не назначены. Только я.';
+  $('#editCalendar').hidden=v.choice==='diary';
   $('#resultFields').hidden=v.choice !== 'result'; $('#removeEconomics').hidden=!v.economics;
   $('#resultEstimate').textContent=v.economics ? JSON.stringify(v.economics,null,2) : 'Расчёт отсутствует. Неизвестные затраты не считаются нулём.';
-  $('#preview').hidden=false; phase='preview'; controls(); say('Пока не сохранено');
+  $('#preview').hidden=false; phase='preview'; controls(); say('Пока не сохранено'); $('#preview').scrollIntoView({block:'start'});
 }
 async function advance(seq, revision) {
   const r=await api('editor-advance',{editor_id:editorId,editor_revision:revision});
@@ -151,6 +177,7 @@ async function prepare(choice, text=$('#message').value, c=null, economics=null,
   if (!editor) editor={choice,text,case:c};
   const seq=++generation; phase='calculating'; $('#preview').hidden=false; controls(); say('Подготавливается новый предпросмотр. Подтверждение заблокировано.');
   const data={text,choice,editor_id:editorId,editor_revision:editorRevision,economics_action:action};
+  if(editor?.calendar !== undefined)data.calendar=editor.calendar;
   if (economics !== null) data.economics=economics;
   if (c) Object.assign(data,{case_id:c.id,expected_version:c.version});
   try {
@@ -169,6 +196,45 @@ async function openCase(c, choice) {
   resetForm(); const text=prompt(choice==='result' && c.kind!=='result' ? 'Что действительно получилось? Оцените результат своими словами.' : 'Новая версия записи', c.text);
   if (text) { editor={case:c,choice,text}; await prepare(choice,text,c); }
 }
+async function editCalendar() {
+  if(phase!=='preview'||!preview)return;
+  const old=preview,seq=++generation;
+  phase='canceling';controls();
+  try {
+    const work=await api('begin-edit',{preview_id:old.preview_id});
+    if(seq!==generation)return;
+    if(work.state==='COMMITTED'){await committed(work);return;}
+    editorRevision=work.editor_revision;preview=null;calendarWork=work;phase='editing';
+    const c=old.calendar || {};
+    $('#nextStep').value=c.step || '';
+    $('#stepDate').value=c.date || '';
+    $('#stepZone').value=c.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    $('#calendarInputs').hidden=false;controls();
+    say('Прежнее подтверждение отозвано. Выберите шаг, дату и часовой пояс; затем просмотрите новый текст.');
+    $('#calendarInputs').scrollIntoView({block:'center'});$('#nextStep').focus();
+  }catch(e){if(seq!==generation)return;phase='uncertain';controls();say('Отзыв прежнего предпросмотра не подтверждён. Сверьте состояние или повторите отмену.');}
+}
+async function openCalendar(c,finishStep=false) {
+  if(phase!=='idle'&&!await retire())return;
+  editor={case:c,choice:c.kind,text:c.text};await prepare(c.kind,c.text,c);
+  if(phase==='preview')await editCalendar();
+  if(finishStep && calendarWork){$('#nextStep').value='';$('#stepDate').value='';say('Шаг выполнен, но цель останется открытой. Выберите новый шаг сами либо оставьте без даты и подтвердите предпросмотр.');}
+}
+$('#editCalendar').onclick=editCalendar;
+$('#tomorrow').onclick=async()=>{
+  const seq=generation,work=calendarWork,zone=$('#stepZone').value;
+  try{const r=await api('calendar-date',{timezone:zone});if(seq===generation&&work===calendarWork&&zone===$('#stepZone').value)$('#stepDate').value=r.tomorrow;}
+  catch(e){if(seq===generation&&work===calendarWork)say(e.message);}
+};
+$('#previewCalendar').onclick=async()=>{
+  if(!calendarWork||phase!=='editing')return;
+  const work=calendarWork,seq=++generation;
+  const calendar={step:$('#nextStep').value,date:$('#stepDate').value||null,timezone:$('#stepZone').value};
+  phase='calculating';controls();
+  try{const v=await api('preview-edit',{edit_id:work.edit_id,text:editor.text,editor_revision:editorRevision,calendar});if(seq===generation)render(v);}
+  catch(e){if(seq!==generation)return;phase=e.status?'editing':'uncertain';controls();say(e.status?e.message:'Новый предпросмотр не подтверждён. Сверьте состояние или отмените.');}
+};
+$('#startTalk').onclick=()=>{$('#conversation').scrollIntoView({block:'start'});$('#message').focus();};
 $('#cancel').onclick=() => retire();
 $('#checkState').onclick=async()=>{
   if(phase!=='uncertain')return;
@@ -302,4 +368,7 @@ $('#refresh').onclick=async()=>{
 $('#example').onclick=async()=>{
   try { const v=await api('example'); $('#economy').replaceChildren(economicsTable({...v.case,budget_remaining:v.budget_remaining_rub,ai_attributable_saving:v.ai_attributable_saving})); say(v.warning); } catch(e) { say(e.message); }
 };
-(async()=>{ try { csrf=(await api('me')).csrf; $('#auth').hidden=true; $('#workspace').hidden=false; await refresh(); } catch{} controls(); })();
+(async()=>{ try { csrf=(await api('me')).csrf; $('#auth').hidden=true; $('#workspace').hidden=false; await refresh(); } catch(e){if(!$('#workspace').hidden)say('Список «Сегодня» не обновлён. Повторите обновление.');} controls(); })();
+
+// Re-read selection when returning to the tab, without any durable write.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible' && !$('#workspace').hidden)$('#refresh').click();});
