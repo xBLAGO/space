@@ -61,6 +61,10 @@ async def run_case(width, name, directory, output, chrome, observe):
             evidence['chrome'] = browser.version
             context = await browser.new_context(viewport={'width': width, 'height': 900})
             p = await context.new_page()
+            inflight = set()
+            p.on('request', lambda request: inflight.add(request))
+            p.on('requestfinished', lambda request: inflight.discard(request))
+            p.on('requestfailed', lambda request: inflight.discard(request))
             faults = {}; release_events = []
             def arm(path, callback, count=1): faults[path] = [callback] * count
             async def dispatch(route):
@@ -89,8 +93,24 @@ async def run_case(width, name, directory, output, chrome, observe):
                 await expect(p.locator('#confirm')).to_be_enabled()
                 return await p.evaluate('JSON.parse(JSON.stringify(preview))')
             async def settle():
-                # A browser event-loop barrier after an injected transport failure, not a TTL wait.
-                await p.wait_for_load_state('networkidle', timeout=15000)
+                # Navigation's previously reached networkidle is not completion
+                # of a later fetch. Observe current requests and queued UI work.
+                async def quiet():
+                    while True:
+                        if inflight:
+                            await asyncio.sleep(.05)
+                            continue
+                        await asyncio.sleep(.1)
+                        await p.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+                        if not inflight: return
+                await asyncio.wait_for(quiet(), 20)
+            async def refresh_list():
+                async with p.expect_response('**/api/today') as read:
+                    await p.locator('#refresh').click()
+                response = await read.value
+                assert response.status == 200
+                await response.body()
+                await settle()
             async def uncertain(delivered):
                 captured = {}
                 async def lost(route):
@@ -137,7 +157,7 @@ async def run_case(width, name, directory, output, chrome, observe):
                     assert snapshot() == saved
                     ok = 'Сохранено' in ui['status'] and 'не обнов' in ui['status'] and 'Пока не сохранено' not in ui['status']
                     evidence.update(post_status=200, after_lost_read=ui, saved=cases[0], saved_snapshot=saved)
-                    await p.locator('#refresh').click()
+                    await refresh_list()
                     await expect(p.locator(f'article[data-case-id="{cases[0]["id"]}"]')).to_be_visible()
                     await settle()
                     retried = await state()
@@ -242,7 +262,7 @@ async def run_case(width, name, directory, output, chrome, observe):
                     saved = (await api('today'))['data']['cases']
                     assert len(saved) == 1 and saved[0]['operation'] == a['preview_id']
                     stable = snapshot()
-                    await p.locator('#refresh').click(); await settle()
+                    await refresh_list()
                     ui = await state()
                     ok = 'не сохранялся' not in ui['status'] and 'Сегодня» обновлён' in ui['status']
                     assert ui['phase'] == 'uncertain' and await p.locator('#confirm').is_disabled()
