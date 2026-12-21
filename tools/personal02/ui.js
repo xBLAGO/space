@@ -136,6 +136,9 @@ async function advance(seq, revision) {
 async function committed(result, already=true) {
   // The write receipt is authoritative even when the subsequent read fails.
   clearEditor();
+  // A known write retires the rendered versions too. They cannot authorize a
+  // new edit until a current read replaces the cards (manual retry on failure).
+  $('#cases').querySelectorAll('button').forEach(b=>b.disabled=true);
   // Reconciliation of an earlier commit must not erase a newly typed, unsent message.
   if(!already) { $('#message').value='';$('#command').value=''; }
   const seq=generation, receipt=already?'Подтверждение уже состоялось.':'Сохранено.';

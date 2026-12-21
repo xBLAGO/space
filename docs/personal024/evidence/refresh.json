@@ -1,10 +1,10 @@
 {
-  "head": "604a3f97d50aada2b93d3313e905fa23420deebf",
-  "at": "2026-12-21T21:30:41.220040+00:00",
+  "head": "52e7a88636aeecbac0a28ba31ff82517096aa67d",
+  "at": "2026-12-21T21:43:50.273107+00:00",
   "baseline": false,
   "source_hashes": {
-    "/private/tmp/blago-personal-mvp-021/tools/personal02/check024.py": "6df4e0fc0467fc2b59caf8ebf6648675abc7ab5a8ae94db0defe569379ff1609",
-    "/private/tmp/blago-personal-mvp-021/tools/personal02/ui.js": "8c44a8bc66c7d761907dc0fb679554d08ea98a044f702ae3fa525a991d1a3f0a",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/check024.py": "b12159c58d8f2d06e3e40081dc65f10c4c6b1c8da7fa8f4c5df1b25a7785a007",
+    "/private/tmp/blago-personal-mvp-021/tools/personal02/ui.js": "c778c2a621c6aa8c0558a8267066dd499a6b74ed0cc837ac03b33b47c897a1ca",
     "/private/tmp/blago-personal-mvp-021/tools/personal02/runtime.py": "7c09dfa91e15c59863a888ef173b79a513e4e309e8d8eed5a2aea63e252529e3"
   },
   "runs": [
@@ -63,6 +63,10 @@
           "before": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
           "after_stale": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
           "after_current": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "commit-retires-rendered-versions",
           "pass": true
         },
         {
@@ -133,6 +137,10 @@
           "before": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
           "after_stale": "Список «Сегодня» обновлён. Показаны сохранённые записи.",
           "after_current": "Список «Сегодня» не обновлён. Повторите обновление.",
+          "pass": true
+        },
+        {
+          "scenario": "commit-retires-rendered-versions",
           "pass": true
         },
         {

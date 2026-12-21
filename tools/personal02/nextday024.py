@@ -119,6 +119,8 @@ async def run(width,root,out,chrome):
             await card.get_by_role('button',name='Исправить',exact=True).click();await expect(p.locator('#confirm')).to_be_enabled();await confirm(p)
             corrected=(await today(ctx))['cases'][0];assert corrected['id']==ident and corrected['version']==6
             assert corrected['source_text']==corrected['text'] and corrected['calendar']==done['calendar']
+            await card.locator('summary').click()
+            await expect(card.locator('details')).to_contain_text('Источник: реплика №'+str(corrected['source_turn_id'])+' — «'+corrected['text']+'»')
             await p.evaluate('window.scrollTo(0,0)');await checkpoint('result-corrected',p,ctx)
             other,q=await login('fictional_b');assert (await today(other))['cases']==[];await other.close()
             # Diary-only and canceled plans remain absent from task projections after another cold restart.

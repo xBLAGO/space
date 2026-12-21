@@ -97,6 +97,24 @@ async def run(width, root, output, chrome, baseline=False):
                     new_release.set();await asyncio.wait_for(new_done.wait(),10);await asyncio.sleep(.3)
                     final=await p.locator('#status').inner_text()
                     results.append({'scenario':name,'before':before,'after_stale':interim,'after_current':final,'pass':before==interim and ('не обновлён' in final)==new_error})
+                # A known commit cannot leave an older actionable card while its read is delayed.
+                first=p.locator('article[data-case-id]').first
+                p.once('dialog',lambda d:d.accept('Уточнённая цель'))
+                await first.get_by_role('button',name='Исправить',exact=True).click()
+                await expect(p.locator('#confirm')).to_be_enabled()
+                ready,release,done=asyncio.Event(),asyncio.Event(),asyncio.Event()
+                async def hold_current(route):
+                    r=await route.fetch();ready.set();await release.wait();await route.fulfill(response=r);done.set()
+                queue.append(hold_current)
+                await p.locator('#confirm').click();await asyncio.wait_for(ready.wait(),10)
+                await expect(first.get_by_role('button',name='Исправить',exact=True)).to_be_disabled()
+                release.set();await asyncio.wait_for(done.wait(),10)
+                await expect(first.get_by_role('button',name='Исправить',exact=True)).to_be_enabled()
+                await expect(first.locator('[data-field="description"]')).to_have_text('Уточнённая цель')
+                results.append({'scenario':'commit-retires-rendered-versions','pass':True})
+                # Leave the latest read failed and check the visible retry status, independently of saved receipt.
+                async def unavailable(route):await route.abort()
+                queue.append(unavailable);await p.locator('#refresh').click();await asyncio.sleep(.3)
                 await p.screenshot(path=str(output/f'error-visible-{width}.png'))
                 status_box=await p.locator('#status').bounding_box()
                 results.append({'scenario':'current-error-visible','pass':0<=status_box['y']<900,'box':status_box})

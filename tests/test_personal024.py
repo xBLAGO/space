@@ -120,7 +120,8 @@ class Personal024Tests(unittest.TestCase):
         p=self.app.prepare(self.token,'Дневник','diary',editor_id='d',editor_revision=0)
         w=self.app.begin_edit(self.token,p['preview_id'])
         with self.assertRaises(Rejected):self.app.preview_edit(self.token,w['edit_id'],'Дневник',w['editor_revision'],calendar=self.cal())
-        p=self.plan(calendar=self.cal())
+        marker='SYNTHETIC_CALENDAR_NO_SAVE_MARKER'
+        p=self.plan(calendar=self.cal(step=marker))
         self.app.prepare(self.token,'не запоминай','discard')
         with self.assertRaises(Rejected):self.save(p)
         self.assertEqual(self.app.today(self.token)['cases'],[])
