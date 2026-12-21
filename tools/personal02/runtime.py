@@ -365,7 +365,7 @@ class PersonalRuntime:
                 'audience':'Только я','provider':'Не передаётся','saved':False,
                 'notice':'Расчёт сохраняется без изменения.' if draft['economics_action']=='preserve' and draft['economics'] else
                          'Расчёт будет удалён только после подтверждения.' if draft['economics_action']=='remove' else
-                         'До подтверждения — только оперативная память; срок 15 минут.'}
+                         'До подтверждения текст обрабатывается в оперативной памяти вкладки и локального сервера, без долговременной записи; срок 15 минут.'}
 
     def command(self, token, text, editor_id=None, preview_id=None, editor_revision=None):
         uid=self._identity(token)

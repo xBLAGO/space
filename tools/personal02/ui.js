@@ -1,7 +1,7 @@
 /* One authenticated editor per page. No browser storage, analytics or external calls. */
 const $ = s => document.querySelector(s);
 const editorId = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
-let csrf = '', editorRevision = 0, generation = 0;
+let csrf = '', editorRevision = 0, generation = 0, inspection = 0, refreshRequest = 0;
 let preview = null, editor = null, phase = 'idle', busy = false;
 const inputs = ['alternative','alternativeSource','budget','budgetSource','part','partSource','modelCost','modelSource','minutes'];
 function say(text) { $('#status').textContent = text; }
@@ -68,7 +68,10 @@ function economicsTable(e) {
   return table;
 }
 async function refresh() {
-  const v = await api('today'); $('#cases').replaceChildren();
+  const seq=generation, request=++refreshRequest;
+  const v = await api('today');
+  if(seq!==generation || request!==refreshRequest)return false;
+  $('#cases').replaceChildren();
   for (const c of v.cases) {
     const a = document.createElement('article'); a.dataset.caseId = c.id; a.dataset.version = c.version;
     const h = document.createElement('h2'); h.textContent = c.kind === 'diary' ? 'Личный дневник' : c.status === 'done' ? 'Результат выполненного дела' : 'Незавершённое · план'; a.append(h);
@@ -86,6 +89,7 @@ async function refresh() {
     });
     $('#cases').append(a);
   }
+  return true;
 }
 function render(v) {
   busy = false;
@@ -97,26 +101,47 @@ function render(v) {
   $('#resultEstimate').textContent=v.economics ? JSON.stringify(v.economics,null,2) : 'Расчёт отсутствует. Неизвестные затраты не считаются нулём.';
   $('#preview').hidden=false; phase='preview'; controls(); say('Пока не сохранено');
 }
-async function advance() {
-  const r=await api('editor-advance',{editor_id:editorId,editor_revision:editorRevision}); editorRevision=r.editor_revision;
+async function advance(seq, revision) {
+  const r=await api('editor-advance',{editor_id:editorId,editor_revision:revision});
+  if(seq!==generation || revision!==editorRevision)return false;
+  if(!Number.isInteger(r.editor_revision) || r.editor_revision!==revision+1)throw Error('Отзыв версии редактора не подтверждён');
+  editorRevision=r.editor_revision;return true;
 }
-async function committed(result) {
-  clearEditor(); await refresh(); say('Подтверждение уже состоялось. Показано фактическое состояние' + (result.case ? ': версия ' + result.case.version : '') + '.');
+async function committed(result, already=true) {
+  // The write receipt is authoritative even when the subsequent read fails.
+  clearEditor();$('#message').value='';$('#command').value='';
+  const seq=generation, receipt=already?'Подтверждение уже состоялось.':'Сохранено.';
+  say(receipt+' Обновляется список «Сегодня».');
+  try {
+    const applied=await refresh();
+    if(seq===generation && applied)say(receipt+' Показано фактическое состояние'+(result.case?': версия '+result.case.version:'')+'.');
+  } catch(e) {
+    if(seq===generation)say(receipt+' Список «Сегодня» не обновлён. Нажмите «Обновить Сегодня».');
+  }
 }
 async function retire(keep=false) {
   if (phase==='canceling') return false;
-  ++generation; phase='canceling'; busy=false; controls();
+  const seq=++generation, id=preview?preview.preview_id:null, revision=editorRevision;
+  phase='canceling'; busy=false; controls();
   try {
-    if (preview) {
-      const result=await api('cancel',{preview_id:preview.preview_id});
+    if (id) {
+      const result=await api('cancel',{preview_id:id});
+      if(seq!==generation)return false;
       if (result.state==='COMMITTED') { await committed(result); return false; }
       if (!['CANCELED','SUPERSEDED','EXPIRED'].includes(result.state)) throw Error('Состояние не подтверждено');
     }
     // Also fences a prepare request whose response may still be in flight.
-    await advance(); preview=null;
-    if (keep) { phase='editing'; controls(); } else { clearEditor(); await refresh(); say('Отмена подтверждена. Новых записей нет.'); }
-    return true;
+    if(!await advance(seq,revision))return false;
+    preview=null;
+    if (keep) { phase='editing'; controls();return true; }
+    clearEditor();const finished=generation;
+    say('Отмена подтверждена. Новых записей нет.');
+    try { await refresh(); }
+    catch(e) { if(finished===generation)say('Отмена подтверждена. Список «Сегодня» не обновлён.'); }
+    // A caller waiting to open another case may not replace newer user work.
+    return finished===generation;
   } catch(e) {
+    if(seq!==generation)return false;
     phase='uncertain'; controls(); say('Состояние отмены неизвестно. Подтверждение заблокировано. Повторите отмену или сверьте состояние.'); return false;
   }
 }
@@ -144,23 +169,29 @@ async function openCase(c, choice) {
 }
 $('#cancel').onclick=() => retire();
 $('#checkState').onclick=async()=>{
+  if(phase!=='uncertain')return;
+  const request=++inspection, seq=generation, revision=editorRevision, id=preview?preview.preview_id:null, initialPhase=phase;
+  const current=()=>request===inspection && seq===generation && revision===editorRevision && initialPhase===phase && id===(preview?preview.preview_id:null);
   try {
-    if (!preview) {
-      const r=await api('recover-preview',{editor_id:editorId,editor_revision:editorRevision});
+    if (!id) {
+      const r=await api('recover-preview',{editor_id:editorId,editor_revision:revision});
+      if(!current())return;
       if(r.previews.length) { showPreviews(r.previews); say(r.reply); }
-      else { await retire(); say('Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый.'); }
+      else if(await retire())say('Действующий предпросмотр не найден. Отзыв прежнего запроса подтверждён; подготовьте новый.');
       return;
     }
-    const r=await api('preview-status',{preview_id:preview.preview_id});
+    const r=await api('preview-status',{preview_id:id});
+    if(!current())return;
     if(r.state==='COMMITTED') await committed(r);
     else if(r.state==='ACTIVE') {
-      const recovered=await api('recover-preview',{editor_id:editorId,editor_revision:editorRevision});
-      const exact=recovered.previews.find(v=>v.preview_id===preview.preview_id);
+      const recovered=await api('recover-preview',{editor_id:editorId,editor_revision:revision});
+      if(!current())return;
+      const exact=recovered.previews.find(v=>v.preview_id===id);
       if(!exact)throw Error('Предпросмотр не восстановлен');
       render(exact);say('Сверен точный предпросмотр. Просмотрите его и подтвердите заново либо отмените.');
     }
     else await retire();
-  } catch(e) { say('Не удалось подтвердить состояние. Обновите Сегодня; старое разрешение не используется.'); await refresh().catch(()=>{}); }
+  } catch(e) { if(!current())return;say('Не удалось подтвердить состояние. Обновите Сегодня; старое разрешение не используется.'); await refresh().catch(()=>{}); }
 };
 $('#editEconomics').onclick=async()=>{
   if(await retire(true)) { $('#resultEstimate').textContent='Расчёт изменяется. Нужен новый предпросмотр.'; say('Прежнее подтверждение недействительно. Укажите данные и пересчитайте.'); }
@@ -207,8 +238,8 @@ $('#confirm').onclick=async()=>{
   if(phase!=='preview'||!preview||busy)return;
   const id=preview.preview_id,seq=++generation; busy=true; controls();
   try {
-    await api('confirm',{preview_id:id}); if(seq!==generation)return;
-    clearEditor(); $('#message').value=''; $('#command').value=''; await refresh(); say('Сохранено. Показана подтверждённая версия.');
+    const value=await api('confirm',{preview_id:id}); if(seq!==generation)return;
+    await committed({case:value},false);
   } catch(e) {
     if(seq!==generation)return;
     busy=false;
@@ -232,7 +263,7 @@ $('#sendCommand').onclick=async()=>{
       showPreviews(v.previews);
       say(v.reply);
     } else if(v.preview_id) render(v);
-    else if(v.saved) { clearEditor(); $('#message').value=''; await refresh(); say(v.reply); }
+    else if(v.saved) { await committed(v,false);return; }
     else { clearEditor(); say(v.reply); }
     $('#command').value=''; busy=false; controls();
   } catch(e) {

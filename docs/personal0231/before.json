@@ -1,0 +1,1672 @@
+{
+  "format": "personal0231-browser-1",
+  "sha": "84d359230be7dcc93a9d41aa29d0500c7e599852",
+  "mode": "OBSERVATION",
+  "repository_before": {
+    "working_tree_dirty": true,
+    "paths": [
+      {
+        "status": "??",
+        "path": "tools/personal02/check0231.py"
+      }
+    ],
+    "untracked_package_metadata_only": false
+  },
+  "environment": {
+    "sqlite": "3.54.1",
+    "playwright": "1.64.1"
+  },
+  "source_sha256": {
+    "check0231.py": "85112cae32748ae75edb1d77ab8df34fd685b7fb77d2f5034a907087380854d6",
+    "server.py": "9609141fcefe153c7fb0c97912cd91214a2724239672b83e99473cf024f9b9fd",
+    "ui.js": "8578c6a612edf3beb1de45a4b23e014cdd37947d0884b37a43fd13927f13f65c",
+    "index.html": "67ed562f9e13c6349c36c79c3618a638cad394419bb934a46a6ea744742b1f4b",
+    "check021.py": "0d1afc8a62df2ea365d3a685393b6bdb389a4ca4b52c75ef7c89c4d122f2e4bf",
+    "__init__.py": "1f68716667ad54e5f9eb64a775dbc3cb905d815ee4c23836dc9387e7b6be7cd5",
+    "runtime.py": "aa536e6fc41d07d61d58703fd774e904a257915212feb700d6f8e1a5c7b60c3b",
+    "check023.py": "19f83bd1a950a45702e12b4b4e76a730ae81966a6db91985a3a57014d95aaa2b",
+    "browser_check.py": "3d5861a6892b0d1613dbadb48fb8e0811c83722478e28191d66ebc42b426e428",
+    "restart021.py": "bb936a37a0dd7296df880975c4f274360cf32da2306448da58b9eb0891f82b7e",
+    "check022.py": "221240c0748f7ff04eb9b0466bbdf4fcfd099e49eb28210602e5a36ccc6e8ec2",
+    "provenance.py": "600f4e83af39ce9c76cc0e97087f28e7714a3f22898e8663676fb1244605f26c",
+    "study.py": "dffcabd2c501e5fc3fb91a1c5c43387a2e6d404638170a65259d99910e07f58a"
+  },
+  "requested_widths": [
+    360,
+    1280
+  ],
+  "requested_scenarios": [
+    "saved-button-request",
+    "saved-button-response",
+    "saved-command-request",
+    "saved-command-response",
+    "recover-old-snapshot",
+    "recover-old-empty",
+    "advance-request-lost",
+    "advance-response-lost",
+    "competing-recoveries",
+    "old-recovery-error",
+    "old-committed-status",
+    "canceled-today-loss"
+  ],
+  "results": [
+    {
+      "case": "saved-button-request",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "post_status": 200,
+      "after_lost_read": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      },
+      "saved": {
+        "id": "zeoazdtslpclevghseqnwcssoijaefoz",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zeoazdtslpclevghseqnwcssoijaefoz",
+        "updated_at": "2026-12-21T16:25:02.174914+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "saved_snapshot": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "17e312bade295b02a1007ee48eb3781f3a23286662eb0652040f3818dabb984d"
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "17e312bade295b02a1007ee48eb3781f3a23286662eb0652040f3818dabb984d"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      }
+    },
+    {
+      "case": "saved-button-response",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "post_status": 200,
+      "after_lost_read": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      },
+      "saved": {
+        "id": "zljgfjukilvelzbvmzggqtaicakexfzo",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zljgfjukilvelzbvmzggqtaicakexfzo",
+        "updated_at": "2026-12-21T16:25:10.797543+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "saved_snapshot": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "bbd129351d43bf2e98cb9b0aed5a0dbe3fb69fe358ee0931fdd2560cd0b3a379"
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "bbd129351d43bf2e98cb9b0aed5a0dbe3fb69fe358ee0931fdd2560cd0b3a379"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      }
+    },
+    {
+      "case": "saved-command-request",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "post_status": 200,
+      "after_lost_read": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      },
+      "saved": {
+        "id": "zdawrbngycbwbcnlfhewwvxceiarubkf",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zdawrbngycbwbcnlfhewwvxceiarubkf",
+        "updated_at": "2026-12-21T16:25:19.307258+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "saved_snapshot": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "f5fd61aad2bd203bce16eeca697869d6e02bd39249aaacba04f6c3cf6c6ea5f9"
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "f5fd61aad2bd203bce16eeca697869d6e02bd39249aaacba04f6c3cf6c6ea5f9"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      }
+    },
+    {
+      "case": "saved-command-response",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "post_status": 200,
+      "after_lost_read": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      },
+      "saved": {
+        "id": "zlmlykusezytikzniglxbsslaejuomtz",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zlmlykusezytikzniglxbsslaejuomtz",
+        "updated_at": "2026-12-21T16:25:27.634576+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "saved_snapshot": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "ba5fe38a334a69ef25cb5f8b725fe33e8470335e13210fb226267124a8d3e882"
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "ba5fe38a334a69ef25cb5f8b725fe33e8470335e13210fb226267124a8d3e882"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      }
+    },
+    {
+      "case": "recover-old-snapshot",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "hidden": {
+        "preview_id": "zomycvvojglfecoafzeorcmqykgagvvy",
+        "text": "А — скрытый черновик",
+        "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "plan",
+        "case_id": "zomycvvojglfecoafzeorcmqykgagvvy",
+        "expected_version": null,
+        "editor_revision": 0,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "delayed": {
+        "previews": [
+          {
+            "preview_id": "zomycvvojglfecoafzeorcmqykgagvvy",
+            "text": "А — скрытый черновик",
+            "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+            "economics": null,
+            "economics_inputs": null,
+            "economics_action": "preserve",
+            "choice": "plan",
+            "case_id": "zomycvvojglfecoafzeorcmqykgagvvy",
+            "expected_version": null,
+            "editor_revision": 0,
+            "audience": "Только я",
+            "provider": "Не передаётся",
+            "saved": false,
+            "notice": "До подтверждения — только оперативная память; срок 15 минут."
+          }
+        ],
+        "saved": false,
+        "reply": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      },
+      "b": {
+        "preview_id": "zxchnugijagevzfntiogqeqklgllpswm",
+        "text": "Б — новый дневник",
+        "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "diary",
+        "case_id": "zxchnugijagevzfntiogqeqklgllpswm",
+        "expected_version": null,
+        "editor_revision": 1,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "before_delayed_response": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zxchnugijagevzfntiogqeqklgllpswm",
+        "text": "Б — новый дневник",
+        "status": "Пока не сохранено"
+      },
+      "after_delayed_response": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zomycvvojglfecoafzeorcmqykgagvvy",
+        "text": "А — скрытый черновик",
+        "status": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      },
+      "b_server_state": {
+        "status": 200,
+        "data": {
+          "state": "ACTIVE",
+          "preview_id": "zxchnugijagevzfntiogqeqklgllpswm"
+        }
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zomycvvojglfecoafzeorcmqykgagvvy",
+        "text": "А — скрытый черновик",
+        "status": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      }
+    },
+    {
+      "case": "recover-old-empty",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "hidden": {},
+      "delayed": {
+        "previews": [],
+        "saved": false,
+        "reply": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      },
+      "b": {
+        "preview_id": "ztwdurmodwvflvblfeveaphxrzliesic",
+        "text": "Б — новый дневник",
+        "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "diary",
+        "case_id": "ztwdurmodwvflvblfeveaphxrzliesic",
+        "expected_version": null,
+        "editor_revision": 1,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "before_delayed_response": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "ztwdurmodwvflvblfeveaphxrzliesic",
+        "text": "Б — новый дневник",
+        "status": "Пока не сохранено"
+      },
+      "after_delayed_response": {
+        "phase": "canceling",
+        "revision": 1,
+        "preview_id": "ztwdurmodwvflvblfeveaphxrzliesic",
+        "text": "Б — новый дневник",
+        "status": "Пока не сохранено"
+      },
+      "b_server_state": {
+        "status": 200,
+        "data": {
+          "state": "CANCELED",
+          "preview_id": "ztwdurmodwvflvblfeveaphxrzliesic"
+        }
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "canceling",
+        "revision": 1,
+        "preview_id": "ztwdurmodwvflvblfeveaphxrzliesic",
+        "text": "Б — новый дневник",
+        "status": "Пока не сохранено"
+      }
+    },
+    {
+      "case": "advance-request-lost",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "after_loss": {
+        "phase": "uncertain",
+        "revision": 0,
+        "preview_id": null,
+        "text": "",
+        "status": "Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый."
+      },
+      "server_revisions": [
+        0
+      ],
+      "after_retry": {
+        "phase": "idle",
+        "revision": 1,
+        "preview_id": null,
+        "text": "",
+        "status": "Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 1,
+        "preview_id": null,
+        "text": "",
+        "status": "Отмена подтверждена. Новых записей нет."
+      }
+    },
+    {
+      "case": "advance-response-lost",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "after_loss": {
+        "phase": "uncertain",
+        "revision": 0,
+        "preview_id": null,
+        "text": "",
+        "status": "Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый."
+      },
+      "server_revisions": [
+        1
+      ],
+      "after_retry": {
+        "phase": "idle",
+        "revision": 1,
+        "preview_id": null,
+        "text": "",
+        "status": "Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 1,
+        "preview_id": null,
+        "text": "",
+        "status": "Отмена подтверждена. Новых записей нет."
+      }
+    },
+    {
+      "case": "competing-recoveries",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "after_latest": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zxvkyhpeoymzbycqxcxysjyrzxjpqbkh",
+        "text": "А — актуальная правка после сверки",
+        "status": "Пока не сохранено"
+      },
+      "after_oldest": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zpnojtfybgakdfbcnqqqlgyjyglajpqr",
+        "text": "А — скрытый черновик",
+        "status": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zpnojtfybgakdfbcnqqqlgyjyglajpqr",
+        "text": "А — скрытый черновик",
+        "status": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      }
+    },
+    {
+      "case": "old-recovery-error",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "hidden": {
+        "preview_id": "zzstfgnqibubjpojzodhwictplgjfkui",
+        "text": "А — скрытый черновик",
+        "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "plan",
+        "case_id": "zzstfgnqibubjpojzodhwictplgjfkui",
+        "expected_version": null,
+        "editor_revision": 0,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "delayed": {
+        "previews": [
+          {
+            "preview_id": "zzstfgnqibubjpojzodhwictplgjfkui",
+            "text": "А — скрытый черновик",
+            "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+            "economics": null,
+            "economics_inputs": null,
+            "economics_action": "preserve",
+            "choice": "plan",
+            "case_id": "zzstfgnqibubjpojzodhwictplgjfkui",
+            "expected_version": null,
+            "editor_revision": 0,
+            "audience": "Только я",
+            "provider": "Не передаётся",
+            "saved": false,
+            "notice": "До подтверждения — только оперативная память; срок 15 минут."
+          }
+        ],
+        "saved": false,
+        "reply": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      },
+      "b": {
+        "preview_id": "zbftlqqcrododqelrhvhgksbgixmikde",
+        "text": "Б — новый дневник",
+        "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "diary",
+        "case_id": "zbftlqqcrododqelrhvhgksbgixmikde",
+        "expected_version": null,
+        "editor_revision": 1,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "before_delayed_response": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zbftlqqcrododqelrhvhgksbgixmikde",
+        "text": "Б — новый дневник",
+        "status": "Пока не сохранено"
+      },
+      "after_delayed_response": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zbftlqqcrododqelrhvhgksbgixmikde",
+        "text": "Б — новый дневник",
+        "status": "Не удалось подтвердить состояние. Обновите Сегодня; старое разрешение не используется."
+      },
+      "b_server_state": {
+        "status": 200,
+        "data": {
+          "state": "ACTIVE",
+          "preview_id": "zbftlqqcrododqelrhvhgksbgixmikde"
+        }
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zbftlqqcrododqelrhvhgksbgixmikde",
+        "text": "Б — новый дневник",
+        "status": "Не удалось подтвердить состояние. Обновите Сегодня; старое разрешение не используется."
+      }
+    },
+    {
+      "case": "old-committed-status",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "saved_a": {
+        "id": "zabafxvdtvidnzpprxqdxancmrgaskbp",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zabafxvdtvidnzpprxqdxancmrgaskbp",
+        "updated_at": "2026-12-21T16:26:27.835913+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "b": {
+        "preview_id": "zfjnmpuxpxioxzsnncvmlvqxoixmtfry",
+        "text": "Б — новый дневник",
+        "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "diary",
+        "case_id": "zfjnmpuxpxioxzsnncvmlvqxoixmtfry",
+        "expected_version": null,
+        "editor_revision": 0,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "before_delayed_status": {
+        "phase": "preview",
+        "revision": 0,
+        "preview_id": "zfjnmpuxpxioxzsnncvmlvqxoixmtfry",
+        "text": "Б — новый дневник",
+        "status": "Пока не сохранено"
+      },
+      "after_delayed_status": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "Б — новый дневник",
+        "status": "Подтверждение уже состоялось. Показано фактическое состояние: версия 1."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "1b538665ba33c7d957e437a4d9d24a4320826c0b909584ea8a0336d33fc8a068"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "Б — новый дневник",
+        "status": "Подтверждение уже состоялось. Показано фактическое состояние: версия 1."
+      }
+    },
+    {
+      "case": "canceled-today-loss",
+      "width": 360,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "after_lost_read": {
+        "phase": "uncertain",
+        "revision": 1,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Состояние отмены неизвестно. Подтверждение заблокировано. Повторите отмену или сверьте состояние."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "uncertain",
+        "revision": 1,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Состояние отмены неизвестно. Подтверждение заблокировано. Повторите отмену или сверьте состояние."
+      }
+    },
+    {
+      "case": "saved-button-request",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "post_status": 200,
+      "after_lost_read": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      },
+      "saved": {
+        "id": "zgaqgndpabmuhmdhvmxszfpzhfmjtwyl",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zgaqgndpabmuhmdhvmxszfpzhfmjtwyl",
+        "updated_at": "2026-12-21T16:26:48.200018+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "saved_snapshot": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "95986d7e344c88356ef48a6e36973fc97f329ae9a8dc25a3af875a8494bb3969"
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "95986d7e344c88356ef48a6e36973fc97f329ae9a8dc25a3af875a8494bb3969"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      }
+    },
+    {
+      "case": "saved-button-response",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "post_status": 200,
+      "after_lost_read": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      },
+      "saved": {
+        "id": "zxezmonnkeayisrnnmsnvhtpddhqrdhy",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zxezmonnkeayisrnnmsnvhtpddhqrdhy",
+        "updated_at": "2026-12-21T16:26:56.875782+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "saved_snapshot": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "be89f672f6d6d174177464f4a2210bc910c65c150f46f4a8f6761aeb5f923c1c"
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "be89f672f6d6d174177464f4a2210bc910c65c150f46f4a8f6761aeb5f923c1c"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      }
+    },
+    {
+      "case": "saved-command-request",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "post_status": 200,
+      "after_lost_read": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      },
+      "saved": {
+        "id": "zqixppejvveoolodimgzqwurjztgzkyu",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zqixppejvveoolodimgzqwurjztgzkyu",
+        "updated_at": "2026-12-21T16:27:05.480313+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "saved_snapshot": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "4caf33b158a4244090aadc4a257fe1bcdbebd46d8a3f7ffdd900c136ab6d8398"
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "4caf33b158a4244090aadc4a257fe1bcdbebd46d8a3f7ffdd900c136ab6d8398"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      }
+    },
+    {
+      "case": "saved-command-response",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "post_status": 200,
+      "after_lost_read": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      },
+      "saved": {
+        "id": "zgevgqluygfygzmpizhfvopfyhjtiinc",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zgevgqluygfygzmpizhfvopfyhjtiinc",
+        "updated_at": "2026-12-21T16:27:12.668982+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "saved_snapshot": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "4a13b4075f46a06ef012564aebf5a8f91fdfa123769fd9b3e9b3810759900e1a"
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "4a13b4075f46a06ef012564aebf5a8f91fdfa123769fd9b3e9b3810759900e1a"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Пока не сохранено"
+      }
+    },
+    {
+      "case": "recover-old-snapshot",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "hidden": {
+        "preview_id": "zobuctqajtkjedjwzdggvlinebloderm",
+        "text": "А — скрытый черновик",
+        "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "plan",
+        "case_id": "zobuctqajtkjedjwzdggvlinebloderm",
+        "expected_version": null,
+        "editor_revision": 0,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "delayed": {
+        "previews": [
+          {
+            "preview_id": "zobuctqajtkjedjwzdggvlinebloderm",
+            "text": "А — скрытый черновик",
+            "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+            "economics": null,
+            "economics_inputs": null,
+            "economics_action": "preserve",
+            "choice": "plan",
+            "case_id": "zobuctqajtkjedjwzdggvlinebloderm",
+            "expected_version": null,
+            "editor_revision": 0,
+            "audience": "Только я",
+            "provider": "Не передаётся",
+            "saved": false,
+            "notice": "До подтверждения — только оперативная память; срок 15 минут."
+          }
+        ],
+        "saved": false,
+        "reply": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      },
+      "b": {
+        "preview_id": "zedwvuodngvbcpwvhnelqkhowfotftlf",
+        "text": "Б — новый дневник",
+        "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "diary",
+        "case_id": "zedwvuodngvbcpwvhnelqkhowfotftlf",
+        "expected_version": null,
+        "editor_revision": 1,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "before_delayed_response": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zedwvuodngvbcpwvhnelqkhowfotftlf",
+        "text": "Б — новый дневник",
+        "status": "Пока не сохранено"
+      },
+      "after_delayed_response": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zobuctqajtkjedjwzdggvlinebloderm",
+        "text": "А — скрытый черновик",
+        "status": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      },
+      "b_server_state": {
+        "status": 200,
+        "data": {
+          "state": "ACTIVE",
+          "preview_id": "zedwvuodngvbcpwvhnelqkhowfotftlf"
+        }
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zobuctqajtkjedjwzdggvlinebloderm",
+        "text": "А — скрытый черновик",
+        "status": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      }
+    },
+    {
+      "case": "recover-old-empty",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "hidden": {},
+      "delayed": {
+        "previews": [],
+        "saved": false,
+        "reply": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      },
+      "b": {
+        "preview_id": "zgdrzzfleqiegqyofteefsgmkxyukddm",
+        "text": "Б — новый дневник",
+        "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "diary",
+        "case_id": "zgdrzzfleqiegqyofteefsgmkxyukddm",
+        "expected_version": null,
+        "editor_revision": 1,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "before_delayed_response": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zgdrzzfleqiegqyofteefsgmkxyukddm",
+        "text": "Б — новый дневник",
+        "status": "Пока не сохранено"
+      },
+      "after_delayed_response": {
+        "phase": "idle",
+        "revision": 2,
+        "preview_id": null,
+        "text": "Б — новый дневник",
+        "status": "Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый."
+      },
+      "b_server_state": {
+        "status": 200,
+        "data": {
+          "state": "CANCELED",
+          "preview_id": "zgdrzzfleqiegqyofteefsgmkxyukddm"
+        }
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 2,
+        "preview_id": null,
+        "text": "Б — новый дневник",
+        "status": "Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый."
+      }
+    },
+    {
+      "case": "advance-request-lost",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "after_loss": {
+        "phase": "uncertain",
+        "revision": 0,
+        "preview_id": null,
+        "text": "",
+        "status": "Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый."
+      },
+      "server_revisions": [
+        0
+      ],
+      "after_retry": {
+        "phase": "idle",
+        "revision": 1,
+        "preview_id": null,
+        "text": "",
+        "status": "Отмена подтверждена. Новых записей нет."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 1,
+        "preview_id": null,
+        "text": "",
+        "status": "Отмена подтверждена. Новых записей нет."
+      }
+    },
+    {
+      "case": "advance-response-lost",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "after_loss": {
+        "phase": "uncertain",
+        "revision": 0,
+        "preview_id": null,
+        "text": "",
+        "status": "Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый."
+      },
+      "server_revisions": [
+        1
+      ],
+      "after_retry": {
+        "phase": "idle",
+        "revision": 1,
+        "preview_id": null,
+        "text": "",
+        "status": "Действующий предпросмотр не найден. Прежний запрос отозван; подготовьте новый."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 1,
+        "preview_id": null,
+        "text": "",
+        "status": "Отмена подтверждена. Новых записей нет."
+      }
+    },
+    {
+      "case": "competing-recoveries",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "after_latest": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zurubbrjofshibzettchejtgegzrwinj",
+        "text": "А — актуальная правка после сверки",
+        "status": "Пока не сохранено"
+      },
+      "after_oldest": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zivqgaguvgozqfwkyibflcqsudipcbfy",
+        "text": "А — скрытый черновик",
+        "status": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zivqgaguvgozqfwkyibflcqsudipcbfy",
+        "text": "А — скрытый черновик",
+        "status": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      }
+    },
+    {
+      "case": "old-recovery-error",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "hidden": {
+        "preview_id": "zulivjwjfaifrykcuiekiqwucaxbjymf",
+        "text": "А — скрытый черновик",
+        "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "plan",
+        "case_id": "zulivjwjfaifrykcuiekiqwucaxbjymf",
+        "expected_version": null,
+        "editor_revision": 0,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "delayed": {
+        "previews": [
+          {
+            "preview_id": "zulivjwjfaifrykcuiekiqwucaxbjymf",
+            "text": "А — скрытый черновик",
+            "reply": "Что именно неисправно? Какие инструменты у вас уже есть и что вы умеете? После уточнения можно сравнить самостоятельный ремонт и помощь другого человека. Цена деталей, наличие инструментов и срок работ: UNKNOWN. Ближайший шаг: описать неисправность. Упомянутый лимит не означает выделенные средства.",
+            "economics": null,
+            "economics_inputs": null,
+            "economics_action": "preserve",
+            "choice": "plan",
+            "case_id": "zulivjwjfaifrykcuiekiqwucaxbjymf",
+            "expected_version": null,
+            "editor_revision": 0,
+            "audience": "Только я",
+            "provider": "Не передаётся",
+            "saved": false,
+            "notice": "До подтверждения — только оперативная память; срок 15 минут."
+          }
+        ],
+        "saved": false,
+        "reply": "Просмотрите восстановленный текст; сохранение требует нового явного подтверждения."
+      },
+      "b": {
+        "preview_id": "zsekebjgvwcyhsbabpeyitzwfuiidauf",
+        "text": "Б — новый дневник",
+        "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "diary",
+        "case_id": "zsekebjgvwcyhsbabpeyitzwfuiidauf",
+        "expected_version": null,
+        "editor_revision": 1,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "before_delayed_response": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zsekebjgvwcyhsbabpeyitzwfuiidauf",
+        "text": "Б — новый дневник",
+        "status": "Пока не сохранено"
+      },
+      "after_delayed_response": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zsekebjgvwcyhsbabpeyitzwfuiidauf",
+        "text": "Б — новый дневник",
+        "status": "Не удалось подтвердить состояние. Обновите Сегодня; старое разрешение не используется."
+      },
+      "b_server_state": {
+        "status": 200,
+        "data": {
+          "state": "ACTIVE",
+          "preview_id": "zsekebjgvwcyhsbabpeyitzwfuiidauf"
+        }
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "preview",
+        "revision": 1,
+        "preview_id": "zsekebjgvwcyhsbabpeyitzwfuiidauf",
+        "text": "Б — новый дневник",
+        "status": "Не удалось подтвердить состояние. Обновите Сегодня; старое разрешение не используется."
+      }
+    },
+    {
+      "case": "old-committed-status",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "saved_a": {
+        "id": "zmiavpejywjizedtiqorgsjfuafljmqr",
+        "version": 1,
+        "text": "А — личный план",
+        "kind": "plan",
+        "operation": "zmiavpejywjizedtiqorgsjfuafljmqr",
+        "updated_at": "2026-12-21T16:28:05.862710+00:00",
+        "status": "open",
+        "provenance": "SELF_DECLARED",
+        "audience": "private",
+        "source_turn_id": 1,
+        "source_text": "А — личный план",
+        "history_ids": [
+          1,
+          2
+        ]
+      },
+      "b": {
+        "preview_id": "zuexhzjxcqqygqlunwbcxjwftmhcbvfq",
+        "text": "Б — новый дневник",
+        "reply": "Личная дневниковая запись; не создаёт публикацию, обязательство или ресурс.",
+        "economics": null,
+        "economics_inputs": null,
+        "economics_action": "preserve",
+        "choice": "diary",
+        "case_id": "zuexhzjxcqqygqlunwbcxjwftmhcbvfq",
+        "expected_version": null,
+        "editor_revision": 0,
+        "audience": "Только я",
+        "provider": "Не передаётся",
+        "saved": false,
+        "notice": "До подтверждения — только оперативная память; срок 15 минут."
+      },
+      "before_delayed_status": {
+        "phase": "preview",
+        "revision": 0,
+        "preview_id": "zuexhzjxcqqygqlunwbcxjwftmhcbvfq",
+        "text": "Б — новый дневник",
+        "status": "Пока не сохранено"
+      },
+      "after_delayed_status": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "Б — новый дневник",
+        "status": "Подтверждение уже состоялось. Показано фактическое состояние: версия 1."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 1,
+          "semantic_memory": 0,
+          "dialogue_turns": 2,
+          "blago_needs": 1
+        },
+        "sha256": "f8f2d88f91f1a59d6879c28692cca80cac76e8d230d831f5a93b344c27dd3e7f"
+      },
+      "ui": {
+        "phase": "idle",
+        "revision": 0,
+        "preview_id": null,
+        "text": "Б — новый дневник",
+        "status": "Подтверждение уже состоялось. Показано фактическое состояние: версия 1."
+      }
+    },
+    {
+      "case": "canceled-today-loss",
+      "width": 1280,
+      "status": "FAIL",
+      "chrome": "150.0.7871.125",
+      "after_lost_read": {
+        "phase": "uncertain",
+        "revision": 1,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Состояние отмены неизвестно. Подтверждение заблокировано. Повторите отмену или сверьте состояние."
+      },
+      "before": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "after": {
+        "counts": {
+          "memory_facts": 0,
+          "semantic_memory": 0,
+          "dialogue_turns": 0,
+          "blago_needs": 0
+        },
+        "sha256": "caacb0e49f911fc2c09a5e6c28bc24b5a3c24c84c44e758cf7edbdd75c03c227"
+      },
+      "ui": {
+        "phase": "uncertain",
+        "revision": 1,
+        "preview_id": null,
+        "text": "А — личный план",
+        "status": "Состояние отмены неизвестно. Подтверждение заблокировано. Повторите отмену или сверьте состояние."
+      }
+    }
+  ],
+  "status": "FAIL",
+  "repository_after": {
+    "working_tree_dirty": true,
+    "paths": [
+      {
+        "status": "??",
+        "path": "tools/personal02/check0231.py"
+      }
+    ],
+    "untracked_package_metadata_only": false
+  },
+  "note": "Acceptance criteria were not met before correction: 24 completed observations, no harness ERROR. Base application source hashes match 84d3592. Fault registration errors of the earlier preliminary harness are not counted."
+}
