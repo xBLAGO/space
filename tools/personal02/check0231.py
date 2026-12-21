@@ -138,6 +138,10 @@ async def run_case(width, name, directory, output, chrome, observe):
                     evidence.update(post_status=200, after_lost_read=ui, saved=cases[0], saved_snapshot=saved)
                     await p.locator('#refresh').click()
                     await expect(p.locator(f'article[data-case-id="{cases[0]["id"]}"]')).to_be_visible()
+                    await settle()
+                    retried = await state()
+                    ok = ok and 'Сегодня» обновлён' in retried['status'] and 'не обновлён' not in retried['status']
+                    evidence['after_successful_retry'] = retried
                 elif name in ('recover-old-snapshot', 'recover-old-empty', 'old-recovery-error'):
                     hidden = await uncertain(name != 'recover-old-empty')
                     ready, release, done = asyncio.Event(), asyncio.Event(), asyncio.Event()
@@ -218,11 +222,15 @@ async def run_case(width, name, directory, output, chrome, observe):
                     async def status_delay(route):
                         r = await route.fetch(); ready.set(); await release.wait(); await route.fulfill(response=r); done.set()
                     arm('preview-status', status_delay, 1)
+                    await p.locator('#command').fill('Новая неподанная реплика')
                     await p.locator('#checkState').click(); await asyncio.wait_for(ready.wait(), 10)
                     b = await cancel_and_b(); expected = await state(); stable = snapshot()
                     release.set(); await asyncio.wait_for(done.wait(), 10); await settle()
                     ui = await state(); ok = ui == expected and snapshot() == stable
+                    unsent = await p.locator('#command').input_value()
+                    ok = ok and unsent == 'Новая неподанная реплика'
                     evidence.update(saved_a=saved['data'], b=b, before_delayed_status=expected, after_delayed_status=ui)
+                    evidence['unsent_command_preserved'] = unsent
                 elif name == 'canceled-today-loss':
                     a = await plan(); done = asyncio.Event()
                     async def lost(route): await route.fetch(); await route.abort(); done.set()

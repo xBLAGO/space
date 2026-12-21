@@ -109,7 +109,9 @@ async function advance(seq, revision) {
 }
 async function committed(result, already=true) {
   // The write receipt is authoritative even when the subsequent read fails.
-  clearEditor();$('#message').value='';$('#command').value='';
+  clearEditor();
+  // Reconciliation of an earlier commit must not erase a newly typed, unsent message.
+  if(!already) { $('#message').value='';$('#command').value=''; }
   const seq=generation, receipt=already?'Подтверждение уже состоялось.':'Сохранено.';
   say(receipt+' Обновляется список «Сегодня».');
   try {
@@ -290,7 +292,13 @@ $('#login').onclick=async()=>{
   } catch(e) { say(e.message); }
 };
 $('#logout').onclick=async()=>{ try { await api('logout',{}); clearEditor(); location.reload(); } catch(e) { say('Выход не подтверждён. Повторите.'); } };
-$('#refresh').onclick=()=>refresh().catch(e=>say(e.message));
+$('#refresh').onclick=async()=>{
+  const seq=generation;
+  try {
+    const applied=await refresh();
+    if(seq===generation && applied)say('Список «Сегодня» обновлён. Показаны сохранённые записи.'+(preview?' Текущий предпросмотр не сохранялся.':''));
+  } catch(e) { if(seq===generation)say('Список «Сегодня» не обновлён. Повторите обновление.'); }
+};
 $('#example').onclick=async()=>{
   try { const v=await api('example'); $('#economy').replaceChildren(economicsTable({...v.case,budget_remaining:v.budget_remaining_rub,ai_attributable_saving:v.ai_attributable_saving})); say(v.warning); } catch(e) { say(e.message); }
 };
