@@ -1,0 +1,35 @@
+{
+  "reviewer": "Codex static diff review; NOT independent owner approval",
+  "base_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+  "head_sha": "5ff156dd1c68195162d32e52c0df6f6778c7f96d",
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/huggingface-space.yml",
+    "docs/BLAGO_FOUNDATION_10_0.md",
+    "docs/release100/BOOTSTRAP.md",
+    "docs/release100/RUNBOOK.md",
+    "docs/release100/THREAT_MODEL.md",
+    "docs/release100/artifact-check.json",
+    "docs/release100/evidence.json",
+    "docs/release100/test-results.json",
+    "release/baseline.json",
+    "release/config.json",
+    "release/hf-observed.json",
+    "tests/test_release_guard.py",
+    "tools/release_guard.py"
+  ],
+  "runtime_paths_unchanged": [
+    "src",
+    "Dockerfile",
+    "pyproject.toml",
+    "deploy"
+  ],
+  "old_publisher_removed": "PASS",
+  "new_workflow_triggers": [
+    "workflow_dispatch"
+  ],
+  "new_workflow_purpose": "SOURCE PREPARATION ONLY; no HF publisher",
+  "remaining_write": "GitHub metadata intent/tag reservation only; needs environment approval",
+  "human_review": "NOT EXECUTED; GitHub reviews[]",
+  "application_ready": "NOT ESTABLISHED"
+}

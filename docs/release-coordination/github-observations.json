@@ -1,0 +1,201 @@
+{
+  "observed_at_utc": "2026-12-11T14:21:12.279226+00:00",
+  "main_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+  "pr40_sha": "5ff156dd1c68195162d32e52c0df6f6778c7f96d",
+  "workflow": {
+    "id": 383106331,
+    "node_id": "W_kwDOVHHygs4W1b0b",
+    "name": "Deploy Hugging Face Space",
+    "path": ".github/workflows/huggingface-space.yml",
+    "state": "disabled_manually",
+    "created_at": "2026-10-13T13:50:24.000+03:00",
+    "updated_at": "2026-11-18T23:39:47.000+03:00",
+    "url": "https://api.github.com/repos/xBLAGO/space/actions/workflows/383106331",
+    "html_url": "https://github.com/xBLAGO/space/blob/main/.github/workflows/huggingface-space.yml",
+    "badge_url": "https://github.com/xBLAGO/space/workflows/Deploy%20Hugging%20Face%20Space/badge.svg"
+  },
+  "legacy_runs": {
+    "total_count": 39,
+    "returned": 39,
+    "active": []
+  },
+  "main_protection": {
+    "exit_code": 0,
+    "data": {
+      "url": "https://api.github.com/repos/xBLAGO/space/branches/main/protection",
+      "required_status_checks": {
+        "url": "https://api.github.com/repos/xBLAGO/space/branches/main/protection/required_status_checks",
+        "strict": true,
+        "contexts": [
+          "Release guard / baseline"
+        ],
+        "contexts_url": "https://api.github.com/repos/xBLAGO/space/branches/main/protection/required_status_checks/contexts",
+        "checks": [
+          {
+            "context": "Release guard / baseline",
+            "app_id": 15368
+          }
+        ]
+      },
+      "required_pull_request_reviews": {
+        "url": "https://api.github.com/repos/xBLAGO/space/branches/main/protection/required_pull_request_reviews",
+        "dismiss_stale_reviews": false,
+        "require_code_owner_reviews": false,
+        "require_last_push_approval": false,
+        "required_approving_review_count": 1
+      },
+      "required_signatures": {
+        "url": "https://api.github.com/repos/xBLAGO/space/branches/main/protection/required_signatures",
+        "enabled": false
+      },
+      "enforce_admins": {
+        "url": "https://api.github.com/repos/xBLAGO/space/branches/main/protection/enforce_admins",
+        "enabled": true
+      },
+      "required_linear_history": {
+        "enabled": false
+      },
+      "allow_force_pushes": {
+        "enabled": false
+      },
+      "allow_deletions": {
+        "enabled": false
+      },
+      "block_creations": {
+        "enabled": false
+      },
+      "required_conversation_resolution": {
+        "enabled": false
+      },
+      "lock_branch": {
+        "enabled": false
+      },
+      "allow_fork_syncing": {
+        "enabled": false
+      }
+    }
+  },
+  "tag_ruleset": {
+    "exit_code": 0,
+    "data": {
+      "id": 27584393,
+      "name": "rule1",
+      "target": "tag",
+      "source_type": "Repository",
+      "source": "xBLAGO/space",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "refs/tags/release-preparations/**/*"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "update"
+        }
+      ],
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5UcfKCzgGk54k",
+      "created_at": "2026-11-19T00:10:40.076+03:00",
+      "updated_at": "2026-11-19T00:10:40.118+03:00",
+      "bypass_actors": [],
+      "current_user_can_bypass": "never",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/xBLAGO/space/rulesets/27584393"
+        },
+        "html": {
+          "href": "https://github.com/xBLAGO/space/rules/27584393"
+        }
+      }
+    }
+  },
+  "production_release_environment": {
+    "exit_code": 1,
+    "data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/deployments/environments#get-an-environment",
+      "status": "404"
+    }
+  },
+  "environments_list": {
+    "exit_code": 0,
+    "data": {
+      "total_count": 1,
+      "environments": [
+        {
+          "id": 27781019129,
+          "node_id": "EN_kwDOVHHygs8AAAAGd-C1-Q",
+          "name": "main",
+          "url": "https://api.github.com/repos/xBLAGO/space/environments/main",
+          "html_url": "https://github.com/xBLAGO/space/deployments/activity_log?environments_filter=main",
+          "created_at": "2026-11-18T21:04:01Z",
+          "updated_at": "2026-11-18T21:04:01Z",
+          "can_admins_bypass": true,
+          "protection_rules": [
+            {
+              "id": 73066125,
+              "node_id": "GA_kwDOVHHygs4EWuaN",
+              "type": "branch_policy"
+            }
+          ],
+          "deployment_branch_policy": {
+            "protected_branches": false,
+            "custom_branch_policies": true
+          }
+        }
+      ]
+    }
+  },
+  "repository_preparation_variable": {
+    "exit_code": 1,
+    "data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/actions/variables#get-a-repository-variable",
+      "status": "404"
+    }
+  },
+  "repository_variable_names": {
+    "exit_code": 0,
+    "data": []
+  },
+  "organization_preparation_variable": {
+    "exit_code": 1,
+    "data": {
+      "message": "You must be an org admin or have the actions variables fine-grained permission.",
+      "documentation_url": "https://docs.github.com/rest/actions/variables#get-an-organization-variable",
+      "status": "403"
+    }
+  },
+  "checks": [
+    {
+      "id": 135107368393,
+      "name": "Release guard / baseline",
+      "head_sha": "5ff156dd1c68195162d32e52c0df6f6778c7f96d",
+      "app_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/xBLAGO/space/actions/runs/44390742657/job/135107368393"
+    },
+    {
+      "id": 135107323120,
+      "name": "Release guard / baseline",
+      "head_sha": "5ff156dd1c68195162d32e52c0df6f6778c7f96d",
+      "app_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/xBLAGO/space/actions/runs/44390729688/job/135107323120"
+    }
+  ],
+  "reviews": [],
+  "owner_attestations": [],
+  "production_credentials_values": "NOT REQUESTED / NOT READ"
+}
