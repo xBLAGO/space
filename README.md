@@ -7,11 +7,23 @@ sdk: docker
 pinned: false
 ---
 
-# xBLAGO
+# BLAGO · We are all neighbours on Earth
 
-xBLAGO starts with a personal assistant agent: a warm, practical companion that talks with the user, remembers useful preferences locally, and prepares the ground for a wider network of specialized agents.
+[Русский](https://github.com/xBLAGO/docs/blob/main/README.ru.md) · [English](https://github.com/xBLAGO/docs) · [Demo](https://xblago.space/en/#demo) · [Medium](https://medium.com/@xblago)
 
-## What Is Included
+**БЛАГО — проект всемирного децентрализованного сообщества равноправных людей.** Мы исследуем, как объединять потребности, знания, время и ресурсы людей из разных стран. Личный ИИ-агент задуман как помощник в этом деле. Человек сам решает, о чём его можно спросить, и отдельно даёт согласие на конкретную помощь.
+
+**BLAGO is a project to build a global, decentralised community of equals.** We want to see how much people can do together without requiring payment or a favour in return. A personal AI assistant could help someone plan a task, find willing collaborators and turn repeated needs into shared tools, knowledge and services. People keep control of their data and decide how to use shared resources.
+
+An invitation to ask is revocable. It does not commit anyone to a task. Access to basic necessities and a voice in shared decisions should never depend on wealth or past contributions.
+
+## Where to start
+
+- [Try the fictional example](https://xblago.space/en/#demo). The public website sends no requests to real people and uses a scripted reply.
+- [Follow the personal assistant work](https://github.com/xBLAGO/space/issues/60) and [research on cooperation](https://github.com/xBLAGO/space/pull/62). Work under review is separate from the code on the default branch. The worldwide network is a long-term goal.
+- [Suggest a fictional use case](https://github.com/xBLAGO/docs/issues/new?template=idea-en.md). GitHub is public. Keep personal requests, names and financial information private.
+
+## What the repository currently includes
 
 - `xblago` CLI chat loop.
 - A first agent profile: `PersonalAssistantAgent`.
