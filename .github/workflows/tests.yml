@@ -99,6 +99,8 @@ jobs:
         run: PYTHONPATH=.:src python -m tools.personal02.nextday024 --synthetic --new-root "$RUNNER_TEMP/personal024-nextday-state" --output "$RUNNER_TEMP/personal024-nextday" --chrome "$(command -v google-chrome)"
       - name: Personal Agent 02.5 selected memory on HTTP SQLite and Chrome
         run: PYTHONPATH=.:src python -m tools.personal02.check025 --output "$RUNNER_TEMP/personal025-browser" --chrome "$(command -v google-chrome)"
+      - name: Personal Agent 02.5 cold process restart and receipt replay
+        run: PYTHONPATH=.:src python -m tools.personal02.restart025 --synthetic --new-root "$RUNNER_TEMP/personal025-restart-state" --output "$RUNNER_TEMP/personal025-restart.json"
       - name: Real Chrome WebAuthn UI (virtual CTAP2, synthetic localhost)
         run: python tools/pilot_browser_check.py --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/browser-evidence" --integration
       - name: Help 01 two-person browser cycle
@@ -164,6 +166,7 @@ jobs:
             ${{ runner.temp }}/personal024-refresh
             ${{ runner.temp }}/personal024-nextday
             ${{ runner.temp }}/personal025-browser
+            ${{ runner.temp }}/personal025-restart.json
             ${{ runner.temp }}/integration-evidence.json
             ${{ runner.temp }}/help-browser
             ${{ runner.temp }}/help-demo.json

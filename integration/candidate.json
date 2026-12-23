@@ -93,7 +93,7 @@
   "schema_sha256": "a0673f4c3f531961139633f5ce634d111ddc6fcdd5d695775b92d16184b2cf17",
   "source_files_sha256": {
     ".github/workflows/huggingface-space.yml": "e4e3fd36d331045c93e5c1d4b462e99f41a994e2881f3600c4bd9e60876b1faa",
-    ".github/workflows/tests.yml": "e49d8a72ea8d7a16f992b14f71c997115908aa37c17a593ba2f4527538077416",
+    ".github/workflows/tests.yml": "958cf971169e1118282a92fa1ee6df4264477ef003f703ce371f17dee51a0fb7",
     "Dockerfile": "277ab0717a8172723e47116d79fac59023eea974aaa7b7665135717d34accc01",
     "docs/personal02/situations.json": "6d97a9b1f1860937c44b29accc46530e1b912954503f764598bff5f0548c93a6",
     "experiments/capital_09_3/__init__.py": "7aad45bf49eef099cc8d8e8dd9d66bf622e3aca373cf8a76168787913e324a6e",
@@ -253,6 +253,7 @@
     "tools/personal02/nextday024.py": "f0aa1ecdfd369311fafdd58da84979cd1898154470768eba6c1f011a6b2ce418",
     "tools/personal02/provenance.py": "600f4e83af39ce9c76cc0e97087f28e7714a3f22898e8663676fb1244605f26c",
     "tools/personal02/restart021.py": "bb936a37a0dd7296df880975c4f274360cf32da2306448da58b9eb0891f82b7e",
+    "tools/personal02/restart025.py": "736f106089046c6db74c94a0beec3ef5ca32a3522bd48ef476cbbac28dbd9d8c",
     "tools/personal02/runtime.py": "43a4b1837b19d27f40f910ab23646c30f86c49ca223976632507ee8f0366efbf",
     "tools/personal02/server.py": "d2033381465963e5010d298e190812f6f96fc1f1d3c3c39fc84d0338cdd23e51",
     "tools/personal02/study.py": "dffcabd2c501e5fc3fb91a1c5c43387a2e6d404638170a65259d99910e07f58a",
