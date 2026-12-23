@@ -1,0 +1,23 @@
+{
+  "schema": "personal0251-browser-1",
+  "head": "30c4ebaf2abb7b9146c116d09f0648dca8a156ac",
+  "results": [
+    {
+      "width": 360,
+      "status": "PASS",
+      "errors": [],
+      "answer": "Помощник\n\nСейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+      "browser": "150.0.7871.125"
+    },
+    {
+      "width": 1280,
+      "status": "PASS",
+      "errors": [],
+      "answer": "Помощник\n\nСейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+      "browser": "150.0.7871.125"
+    }
+  ],
+  "scope": "real clicks: unrelated fragment, visible old value/version, cancel, lost ACK and exact status recovery",
+  "live_model": "NOT EXECUTED",
+  "physical_phone": "NOT EXECUTED"
+}
