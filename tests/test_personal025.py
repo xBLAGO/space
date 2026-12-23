@@ -357,3 +357,13 @@ class Personal025Tests(unittest.TestCase):
         self.assertIn('резюме',r['reply']);self.assertIn('15 минут',r['reply'])
         self.talk('Хочу научиться плавать.');self.app.confirm(self.token,self.preview(self.items())['preview_id'])
         r=self.talk('С чего мне начать?');self.assertIn('несколько',r['reply'])
+
+    def test_namesake_question_selects_action_source_not_other_person(self):
+        self.talk('Ира из фотоклуба показала мне, как настраивать свет. Моя сестра Ира живёт далеко и переводит тексты.')
+        self.app.confirm(self.token,self.preview(self.items())['preview_id'])
+        r=self.talk('Какая Ира показала мне свет?')
+        self.assertIn('фотоклуба',r['reply']);self.assertNotIn('сестра',r['reply']);self.assertIn('не согласие',r['reply'])
+
+    def test_learning_question_is_topic_specific_and_does_not_save(self):
+        r=self.talk('Что мне понадобится, чтобы научиться читать ноты с листа?')
+        self.assertIn('читать ноты с листа',r['reply']);self.assertEqual(self.rows(),[]);self.assertEqual(self.items(),[])

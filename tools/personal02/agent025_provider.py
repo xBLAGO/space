@@ -38,7 +38,7 @@ class LocalAgent025Provider(ChatProvider):
         elif re.search(r'что (?:ты )?помнишь|что.*сохранен',lower):action='memory'
         elif re.search(r'что мне.*нуж|какие.*потребност',lower):action='needs'
         elif re.search(r'на что.*опер|какие.*возможност|чем.*располага',lower):action='opportunities'
-        elif re.search(r'кого.*упомин|кто\b|како[йя]\b.*(?:показ|сказ|помог|перевод)|согласил[а-я]*.*\?',lower):action='relations'
+        elif re.search(r'кого.*упомин|кто\b|как(?:ой|ая|ое|ие)\b.*(?:показ|сказ|помог|перевод)|согласил[а-я]*.*\?',lower):action='relations'
         elif memory.get('proposed_change'):action='change'
         elif re.search(r'просто.*выслуш|без.*план|не.*предлагай',lower):action='listen'
         elif re.search(r'с чего(?: мне)? начать|как теперь быть|что (?:можно )?сделать сейчас|что делать|первый шаг|наш[её]л|верн[её]мся',lower):action='next_step'
