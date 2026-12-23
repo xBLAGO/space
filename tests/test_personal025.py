@@ -150,8 +150,9 @@ class Personal025Tests(unittest.TestCase):
         a=store.upsert_semantic_memory(uid,'synthetic_source','value','fact','source-one','confirmed',1.0)
         b=store.upsert_semantic_memory(uid,'synthetic_source','value','fact','source-two','confirmed',1.0)
         self.assertEqual(a.record_id,b.record_id)  # Legacy callers unchanged.
-        c=store.upsert_semantic_memory(uid,'synthetic_source','value','fact','source-two','confirmed',1.0,refresh_source=True)
-        d=store.upsert_semantic_memory(uid,'synthetic_source','value','fact','source-two','confirmed',1.0,refresh_source=True)
+        from tools.personal02.agent025_support import upsert_with_source
+        c=upsert_with_source(store,uid,'synthetic_source','value','fact','source-two','confirmed',1.0)
+        d=upsert_with_source(store,uid,'synthetic_source','value','fact','source-two','confirmed',1.0)
         self.assertNotEqual(a.record_id,c.record_id);self.assertEqual(c.record_id,d.record_id)
 
     def test_veto_retires_pending_grant_without_erasing_confirmed(self):

@@ -5,7 +5,7 @@ import os
 import secrets
 from datetime import datetime,timezone
 
-from xblago.agents.personal_assistant import PersonalAssistantAgent
+from tools.personal02.agent025_support import PersonalAssistantAgent,upsert_with_source
 from xblago.core.context_fencing import BufferedMemory
 from xblago.core.llm import LlmProviderError,OpenAICompatibleProvider
 from xblago.core.messages import ConversationTurn
@@ -217,8 +217,8 @@ class PersonalAgentRuntime(PersonalRuntime):
               'turn_id':history[0],'history_ids':(old['history_ids'] if old else [])+history,
               'origin':item['origin'],'change_kind':item['change_kind'],'topic':old['topic'] if old else item['pool_id'],
               'co_mentioned_refs':list(topic_refs)}
-        self.store.upsert_semantic_memory(uid,key,item['value'],'need' if item['kind']=='need' else 'skill' if item['kind']=='opportunity' and item['subject']=='self' else 'fact',
-            policy.encode_source(meta),'candidate' if item['kind']=='need' else 'confirmed',1.0,refresh_source=True)
+        upsert_with_source(self.store,uid,key,item['value'],'need' if item['kind']=='need' else 'skill' if item['kind']=='opportunity' and item['subject']=='self' else 'fact',
+            policy.encode_source(meta),'candidate' if item['kind']=='need' else 'confirmed',1.0)
         return claim_id
 
     def _write_diary(self,uid,items,operation):
@@ -334,7 +334,7 @@ class PersonalAgentRuntime(PersonalRuntime):
             meta={k:v for k,v in row.items() if k not in ('value','status','record_id','source_state','source_quote','source_span','time_state')}
             meta.update(current=False,use='diary_only',version=row['version']+1,operation=operation,
                         change_kind=draft['action'],saved_at=stamp())
-            self.store.upsert_semantic_memory(uid,policy.PREFIX+row['id'],row['value'],'need' if row['kind']=='need' else 'fact',policy.encode_source(meta),'candidate',1.0,refresh_source=True)
+            upsert_with_source(self.store,uid,policy.PREFIX+row['id'],row['value'],'need' if row['kind']=='need' else 'fact',policy.encode_source(meta),'candidate',1.0)
 
     def agent_plan(self,token,editor_id,editor_revision,record_id=None,version=None,pool_id=None,candidate_id=None):
         """Plan consent is separate from future-answer consent; reuse one canonical case."""

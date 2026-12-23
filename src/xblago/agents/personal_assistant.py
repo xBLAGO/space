@@ -5,7 +5,7 @@ from dataclasses import replace
 import re
 
 from xblago.core.llm import ChatContext, ChatProvider, LlmProviderError, LocalPlanningProvider, OpenAICompatibleProvider
-from xblago.core.conversation import HISTORY_TURN_LIMIT, SERVICE_STATUS_TEXTS, understand, model_history
+from xblago.core.conversation import HISTORY_TURN_LIMIT, SERVICE_STATUS_TEXTS, understand
 from xblago.core.memory import MemoryStore
 from xblago.core.memory import is_sensitive_memory, redact_sensitive_text, MemoryConflictError
 from xblago.core.memory_policy import may_extract, memory_veto
@@ -60,26 +60,6 @@ class PersonalAssistantAgent:
             ConversationTurn(role=t.role, text=_safe_history_text(t.text))
             for t in initial_history[-history_limit:]
         ]
-
-    def respond_ephemeral(self, text: str, *, memory: dict | None = None,
-                          history: tuple[ConversationTurn, ...] = (),
-                          purpose: str = "conversation", context_version: str | None = None) -> str:
-        """Generate without memory extraction, mutations or history recorders.
-
-        The caller owns consent, use-scoped context, provenance validation and
-        G09 checks before delivery. This method confers no storage authority.
-        Provider failures propagate so they cannot be mistaken for a saved fact.
-        """
-        safe = _safe_history_text(text)
-        history = model_history(history)
-        context = ChatContext(agent_profile=self.profile, user_text=safe,
-                              memory={} if memory is None else memory, history=history,
-                              conversation=understand(safe, history), purpose=purpose,
-                              context_version=context_version)
-        result = self.chat_provider.generate(context)
-        if not isinstance(result, str) or not result.strip() or len(result) > 32000:
-            raise LlmProviderError("Invalid ephemeral assistant response")
-        return result
 
     def welcome_message(self) -> str:
         if self._history:

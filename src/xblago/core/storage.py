@@ -243,8 +243,6 @@ class SQLiteBlagoStore:
         source: str,
         status: str,
         confidence: float,
-        *,
-        refresh_source: bool = False,
     ) -> SemanticMemoryRecord:
         _validate_semantic_input(key, value, category, status, confidence)
         now = _utc_now()
@@ -259,10 +257,7 @@ class SQLiteBlagoStore:
                 """,
                 (blago_user_id, key),
             ).fetchone()
-            # Existing callers keep value/status idempotency. Provenance-aware callers
-            # may explicitly version a source/use change without changing the value.
-            same_source = current is not None and current["source"] == source and current["category"] == category and float(current["confidence"]) == confidence
-            if current is not None and current["value_json"] == encoded and current["status"] == status and (not refresh_source or same_source):
+            if current is not None and current["value_json"] == encoded and current["status"] == status:
                 return _semantic_record_from_row(current, key=key)
             supersedes_id = str(current["id"]) if current is not None else None
             if current is not None:
