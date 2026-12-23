@@ -73,7 +73,11 @@ export function mount(bridge) {
       draft.append(el('p','Независимые сведения сохраняются. Новые действия или расходы не создаются.'));
     } else for(const item of items) {
       const row=el('article');row.dataset.candidateId=item.id;
-      row.append(el('strong',labels[item.kind]),el('p',item.value));
+      row.append(el('strong',labels[item.kind]));
+      if(item.replaces) {
+        row.append(el('p','Будет заменена запись «'+item.replaces.value+'» (версия '+item.replaces.version+').'));
+        row.append(el('p','Новая формулировка — «'+item.value+'».'));
+      } else row.append(el('p',item.value));
       row.append(el('small',item.origin==='USER_EDITED_PREVIEW'?'Источник — ваша исправленная формулировка в этом предпросмотре.':'Точный выбранный фрагмент исходной реплики.'));
       row.append(el('p',item.use==='future_answers'?'Разрешить использовать в будущих личных ответах':'Оставить только в дневнике; не использовать в будущих ответах'));
       row.append(el('small',(truth[item.truth]||'Достоверность неизвестна')+' · '+(subject[item.subject]||'герой не уточнён')+' · время события: '+(item.event_time==='UNKNOWN'?'неизвестно':item.event_time)));draft.append(row);

@@ -87,13 +87,21 @@ class PersonalAgentRuntime(PersonalRuntime):
                 self._clear(uid);state=self._state(uid,token,editor_id)
             state['seq']+=1;seq=state['seq'];started=self._now();received_at=stamp();state['touched']=started
             safe=redact_sensitive_text(text);allowed=policy.eligible(text) and safe==text
-            rows=self._rows(uid);changes=policy.change_targets(text,rows)
-            if len(changes)==1 and not any(w in text.casefold() for w in ('удал','забудь','отоз')):state['overrides'].add(changes[0]['id'])
+            rows=self._rows(uid)
+            units=policy.units(text) if allowed else []
+            # A change verb and its target must occur in the same source unit.
+            # Never grant a neighbouring candidate the authority to replace a row.
+            available=policy.permitted(rows)
+            by_unit={u['unit']:policy.change_targets(u['quote'],available) for u in units}
+            changes=list({r['id']:r for matches in by_unit.values() for r in matches}.values())
+            if not any(w in text.casefold() for w in ('удал','забудь','отоз')):
+                for matches in by_unit.values():
+                    if len(matches)==1:state['overrides'].add(matches[0]['id'])
             relevant=policy.retrieve(rows,text)
             if text.strip().casefold() in ('откуда ты это знаешь?','откуда ты знаешь?') and state['last_refs']:
                 relevant=[r for r in relevant if r['id'] in state['last_refs']]
             relevant=[r for r in relevant if r['id'] not in state['overrides']]
-            memory={'claims':self._model_rows(relevant),'source_units':policy.units(text) if allowed else [],'proposed_change':len(changes)==1}
+            memory={'claims':self._model_rows(relevant),'source_units':units,'proposed_change':len(changes)==1}
             history=tuple(ConversationTurn(role=r,text=t) for r,t,_ in state['history'][-24:])
             state['requests'][request_id]={'text':text,'fence':fence,'seq':seq}
             while len(state['requests'])>32:state['requests'].pop(next(iter(state['requests'])))
@@ -102,7 +110,7 @@ class PersonalAgentRuntime(PersonalRuntime):
             raw=self.agent.respond_ephemeral(safe,memory=memory,history=history,purpose='personal025_reply_plan',context_version=f'{fence[0]}:{fence[1]}')
             plan=validate_plan(raw,relevant)
             candidates=policy.normalize(plan['items'],text) if allowed else []
-            reply,assertions=render_reply(plan,relevant,candidates,change=changes[0] if len(changes)==1 else None)
+            reply,assertions=render_reply(plan,relevant,candidates,change=changes[0] if len(changes)==1 else None,user_text=safe)
         except (LlmProviderError,TimeoutError,Rejected,ValueError,TypeError):
             with self.lock:
                 if self.dialogues.get((uid,token,editor_id)) is state and state['seq']==seq:state['requests'].pop(request_id,None)
@@ -115,9 +123,12 @@ class PersonalAgentRuntime(PersonalRuntime):
             if candidates:
                 if len(self.pools)>=128:raise Rejected('Лимит временных источников; начните новый разговор')
                 pool_id=ident()
-                for c in candidates:c.update(id=ident())
+                for c in candidates:
+                    matches=by_unit[c['unit']]
+                    target=matches[0]['id'] if len(matches)==1 and matches[0]['kind']==c['kind'] else None
+                    c.update(id=ident(),target=target)
                 self.pools[pool_id]={'uid':uid,'session':token,'editor_id':editor_id,'text':text,'candidates':candidates,
-                    'expires':started+900,'fence':fence,'message_at':received_at,'target':changes[0]['id'] if len(changes)==1 else None}
+                    'expires':started+900,'fence':fence,'message_at':received_at}
             state['history'] += [('user',safe,started),('assistant',reply,started)]
             state['history']=state['history'][-24:];state['last_refs']=[x['id'] for x in assertions]
             if memory_veto(text):reply+=' Не сохраняю эту реплику; она не станет источником в новом разговоре.'
@@ -137,7 +148,7 @@ class PersonalAgentRuntime(PersonalRuntime):
             result=[]
             for pool_id,p in self.pools.items():
                 if (p['uid'],p['session'],p['editor_id'])==(uid,token,editor_id) and p['fence']==fence and policy.eligible(p['text']):
-                    result += [dict(c,pool_id=pool_id,message_at=p['message_at'],target=p['target']) for c in p['candidates']]
+                    result += [dict(c,pool_id=pool_id,message_at=p['message_at']) for c in p['candidates']]
             return {'items':result[-24:],'saved':False,'audience':'Только я','notice':'Выберите фрагменты и отдельно разрешите будущие ответы. Дневник не становится профилем.'}
 
     def _selected(self,uid,token,editor_id,choices):
@@ -155,8 +166,10 @@ class PersonalAgentRuntime(PersonalRuntime):
             seen.add(choice['id']);value=choice['value']
             if not policy.eligible(value) or len(value)>240 or choice['use'] not in policy.USES:raise Rejected('Недопустимый фрагмент или цель использования')
             if choice['change_kind'] not in ('NEW','CIRCUMSTANCE','CORRECTION'):raise Rejected('Выберите основание изменения')
+            if bool(candidate['target']) != (choice['change_kind']!='NEW'):
+                raise Rejected('409: назначение фрагмента изменилось. Обновите выбор')
             item=dict(candidate,value=value,use=choice['use'],pool_id=choice['pool_id'],message_at=pool['message_at'],
-                origin='CONFIRMED_FRAGMENT' if value==candidate['quote'] else 'USER_EDITED_PREVIEW',target=pool['target'],change_kind=choice['change_kind'])
+                origin='CONFIRMED_FRAGMENT' if value==candidate['quote'] else 'USER_EDITED_PREVIEW',change_kind=choice['change_kind'])
             if item['target'] and len(choices)!=1:raise Rejected('Поправка подтверждается отдельно от других фрагментов')
             item.update(policy.qualifiers(value));selected.append(item)
         return selected
@@ -186,6 +199,8 @@ class PersonalAgentRuntime(PersonalRuntime):
                 'domain':'agent025','choice':'memory','case_id':p,'expected_version':None,'fence':self._version(db,uid),
                 'expires':min(self.pools[x['pool_id']]['expires'] for x in items),'items':copy.deepcopy(items),
                 'expected_claim_versions':{x['target']:rows[x['target']]['version'] for x in items if x['target']},
+                'replacements':{x['target']:{k:rows[x['target']][k] for k in ('value','version')}
+                                for x in items if x['target'] and x['use']=='future_answers'},
                 'text':'\n'.join(x['value'] for x in items),'reply':'','economics':None,'economics_inputs':None,'economics_action':'preserve'}
             if len(self.pending)>=128:raise Rejected('Лимит предпросмотров')
             self.pending[p]=draft
@@ -197,7 +212,11 @@ class PersonalAgentRuntime(PersonalRuntime):
             return {'preview_id':p,'domain':'agent025_mutation','action':draft['action'],'scope':copy.deepcopy(draft['scope']),
                     'editor_revision':draft['editor_revision'],'audience':'Только я','saved':False,'status':'NOT_SAVED'}
         if draft.get('domain')!='agent025':return super()._view(p,draft)
-        return {'preview_id':p,'domain':'agent025','items':copy.deepcopy(draft['items']),'editor_revision':draft['editor_revision'],
+        items=copy.deepcopy(draft['items'])
+        for item in items:
+            if item['target'] in draft['replacements']:
+                item['replaces']=copy.deepcopy(draft['replacements'][item['target']])
+        return {'preview_id':p,'domain':'agent025','items':items,'editor_revision':draft['editor_revision'],
                 'audience':'Только я','saved':False,'status':'NOT_SAVED','notice':'Сохраняются только показанные фрагменты; исходный рассказ целиком не записывается.'}
 
     def _fragment(self,uid,text,answer):
@@ -280,9 +299,14 @@ class PersonalAgentRuntime(PersonalRuntime):
             return {'state':'ACTIVE','preview_id':preview_id,'domain':draft['domain']}
         known=receipt and receipt.get('domain') in ('agent025','agent025_mutation')
         if known and receipt['state']!='COMMITTED':return {'state':receipt['state'],'preview_id':preview_id,'domain':receipt['domain']}
+        # A completed case and its goal revision share an operation. The user
+        # confirmed the case, so replay its original response type on restart too.
+        cases=self._cases(uid).values()
+        if not known and any(c['kind']=='result' and c['operation']==preview_id for c in cases):
+            return super()._operation(uid,token,preview_id)
         history=policy.records(self.store,uid,history=True,now=self._calendar_now())
         committed=any(x.get('operation')==preview_id for x in history)
-        diary=next((x for x in self._cases(uid).values() if x.get('agent025_use')=='diary_only' and x['operation']==preview_id),None)
+        diary=next((x for x in cases if x.get('agent025_use')=='diary_only' and x['operation']==preview_id),None)
         if known or committed or diary:
             return {'state':'COMMITTED' if not known or receipt['state']=='COMMITTED' else receipt['state'],
                     'preview_id':preview_id,'domain':'agent025','saved':True,
@@ -452,7 +476,7 @@ class PersonalAgentRuntime(PersonalRuntime):
             self._expire();self._editor(uid,token,editor_id,editor_revision)
             row=next((x for x in self._rows(uid) if x['id']==record_id),None)
             if not row or row['version']!=version:raise Rejected('409: запись изменилась')
-            pool_id=ident();candidate={'id':ident(),'unit':0,'quote':value,'span':[0,len(value)],'kind':row['kind'],**policy.qualifiers(value)}
+            pool_id=ident();candidate={'id':ident(),'unit':0,'quote':value,'span':[0,len(value)],'kind':row['kind'],'target':record_id,**policy.qualifiers(value)}
             self.pools[pool_id]={'uid':uid,'session':token,'editor_id':editor_id,'text':value,'candidates':[candidate],
-                'expires':self._now()+900,'fence':self._version(db,uid),'message_at':stamp(),'target':record_id}
+                'expires':self._now()+900,'fence':self._version(db,uid),'message_at':stamp()}
             return self.agent_preview(token,editor_id,editor_revision,[{'pool_id':pool_id,'id':candidate['id'],'value':value,'use':use,'change_kind':change_kind}])

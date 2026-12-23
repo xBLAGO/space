@@ -9,6 +9,8 @@ from xblago.core.memory import is_sensitive_memory, redact_sensitive_text
 from xblago.core.memory_policy import memory_veto
 from tools.personal02.runtime import Rejected
 
+from tools.personal02.agent025_time import deadline, state as time_state
+
 SCHEMA='personal025.1'
 PREFIX='p025:'
 KINDS={'history','need','relation','opportunity'}
@@ -41,20 +43,16 @@ def units(text):
 def qualifiers(quote):
     quoted=bool(re.search(r'[«»"“”]|\b(?:сказал\w*|говорит|рассказал\w*|сообщил\w*|пишет)\b',quote,re.I))
     uncertain=bool(re.search(r'\b(?:может быть|возможно|наверное|кажется|если|якобы|бы|не факт|неправда)\b',quote,re.I))
-    mentioned=quoted or bool(re.search(r'\b(?:он|она|они|брат|сестра|коллега|друг|подруга)\b',quote,re.I))
+    mentioned=quoted or bool(re.search(r'\b(?:он|она|они|брат|сестра|коллега|друг|подруга|сосед|соседка)\b|^[А-ЯЁ][а-яё]+\s+из\s+',quote))
     event='в детстве' if re.search(r'\bв детстве\b',quote,re.I) else 'UNKNOWN'
-    unavailable=bool(re.search(r'\b(?:отдал|отдала|передал|передала|не принадлежал|не мой|больше нет|не (?:умею|могу|владею|располагаю|имею)|нет)\b',quote,re.I))
+    unavailable=bool(re.search(r'\b(?:отдал|отдала|передал|передала|вернул|вернула|возвратил|возвратила|потерял|потеряла|сломался|сломалась|недоступен|недоступна|не принадлежал|не мой|больше нет|не (?:умею|могу|владею|располагаю|имею)|нет)\b',quote,re.I))
     negated=bool(re.search(r'\bне\s+(?:умею|могу|хочу|нужно|планирую|имею|владею)|\bнет\b',quote,re.I))
-    end=re.search(r'\bдо\s+(\d{4}-\d{2}-\d{2})\b',quote)
-    if end:
-        from datetime import date
-        try:date.fromisoformat(end[1])
-        except ValueError:end=None
-    owner=bool(re.search(r'\b(?:я|меня|мне|мой|моя|умею|могу|хочу|изучаю|планирую|мечтаю)\b',quote,re.I))
+    end,precision=deadline(quote)
+    owner=bool(re.search(r'\b(?:я|меня|мне|мой|моя|умею|могу|хочу|изучаю|учусь|планирую|мечтаю)\b',quote,re.I))
     return {'subject':'mentioned' if mentioned else 'self' if owner else 'unknown',
             'truth':'QUOTE' if quoted else 'HYPOTHESIS' if uncertain else 'NEGATION' if negated else 'SELF_DECLARED',
-            'event_time':event,'availability':'UNAVAILABLE' if unavailable else 'DECLARED' if re.search(r'у меня есть|умею|могу|пользоваться|готов',quote,re.I) else 'UNKNOWN',
-            'valid_until':end[1] if end else None}
+            'event_time':event,'availability':'UNAVAILABLE' if unavailable else 'UNKNOWN' if precision=='UNKNOWN' and re.search(r'\bдо\b',quote,re.I) else 'DECLARED' if re.search(r'у меня есть|есть |умею|могу|пользоваться|готов',quote,re.I) else 'UNKNOWN',
+            'valid_until':end}
 
 def normalize(raw,source):
     if not eligible(source):raise Rejected('Исходная реплика запрещает сохранение целиком; отдельные части не извлекаются')
@@ -103,13 +101,7 @@ def records(store,uid,*,history=False,now=None):
             item['source_state']='AVAILABLE' if row and row[0]==item['value'] else 'UNKNOWN'
             item['source_quote']=item['value'] if item['source_state']=='AVAILABLE' else None
             item['source_span']=[0,len(item['value'])] if item['source_state']=='AVAILABLE' else None
-            # A date without a zone is not a guaranteed instant. Only dates
-            # certainly past in every zone are expired; the boundary is UNKNOWN.
-            item['time_state']='UNKNOWN'
-            if item.get('valid_until'):
-                from datetime import date,timedelta
-                day=(now or datetime.now(timezone.utc)).astimezone(timezone.utc).date();end=date.fromisoformat(item['valid_until'])
-                item['time_state']='EXPIRED' if day>end+timedelta(days=1) else 'UNKNOWN'
+            item['time_state']=time_state(item.get('valid_until'),now or datetime.now(timezone.utc))
             output.append(item)
     return sorted(output,key=lambda x:(x['id'],x['version']))
 
@@ -125,6 +117,11 @@ def retrieve(items,query):
         specific=[x for x in allowed if words(query)&words(x['value'])]
         return (specific or allowed)[:64]
     if re.search(r'что (?:ты )?помнишь|что мне.*нуж|на что.*опер|кого.*упомин',query,re.I):return allowed[:64]
+    if re.search(r'с чего(?: мне)? начать|первый шаг|как теперь быть',query,re.I):
+        goals=[x for x in allowed if x['kind']=='need' and x['subject']=='self' and x['truth']=='SELF_DECLARED']
+        if len(goals)==1:
+            topic=goals[0]['topic'];return [x for x in allowed if x['topic']==topic][:64]
+        if len(goals)>1:return goals[:64]
     q=words(query);matched=[x for x in allowed if q & words(x['value'])]
     topics={x['topic'] for x in matched}
     return [x for x in allowed if x['topic'] in topics][:64]
@@ -132,6 +129,6 @@ def retrieve(items,query):
 def change_targets(text,items):
     """A model never gets to name a destructive target on its own."""
     if memory_veto(text) or is_sensitive_memory('',text):return []
-    if not re.search(r'оговорил|отдал|отдала|передал|передала|исправ|удал|забудь|отоз|больше.*нет|не принадлежал',text,re.I):return []
+    if not re.search(r'оговорил|отдал|отдала|передал|передала|исправ|удал|забудь|отоз|вернул|возвратил|потерял|сломал|недоступ|больше.*нет|не принадлежал',text,re.I):return []
     q=words(text)-{'исправ','запис','памят','сведени','данны','удал','информаци'}
     return [x for x in items if q & (words(x['value'])-{'мен','есть','хочу','может','уме','могу'})]

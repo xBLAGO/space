@@ -253,3 +253,107 @@ class Personal025Tests(unittest.TestCase):
             with self.assertRaises(RuntimeError):self.app.confirm(self.token,p['preview_id'])
         self.assertEqual(self.rows(),[]);self.assertEqual(self.web.store.recent_history(self.web.session(self.token)[0],100),())
         self.app.confirm(self.token,p['preview_id']);self.assertEqual(len(self.rows()),2)
+
+    def _tripod(self):
+        self.talk('У меня есть штатив.')
+        self.app.confirm(self.token, self.preview(self.items())['preview_id'])
+        return self.rows()[0]
+
+    def test_select_unrelated_goal_in_message_with_change(self):
+        original = self._tripod()
+        self.talk('Штатив я отдал. Хочу научиться рисовать.')
+        goal = next(c for c in self.items() if c['kind'] == 'need')
+        preview = self.preview([goal])
+        self.assertNotIn(original['value'], str(preview))
+        self.app.confirm(self.token, preview['preview_id'])
+        self.app = PersonalAgentRuntime(self.web)
+        rows = {r['id']: r for r in self.rows()}
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[original['id']], original)
+        self.assertEqual(rows[goal['id']]['value'], goal['quote'])
+        self.assertEqual(rows[goal['id']]['version'], 1)
+
+    def test_two_opportunities_do_not_share_a_change_target(self):
+        original = self._tripod()
+        self.talk('Я умею монтировать звук. Штатив я отдал.')
+        skill, change = self.items()
+        self.assertIsNone(skill['target'])
+        self.assertEqual(change['target'], original['id'])
+        self.app.confirm(self.token, self.preview([skill])['preview_id'])
+        self.assertIn(original, self.rows())
+
+    def test_unrelated_sentence_cannot_supply_a_change_target(self):
+        self._tripod()
+        response = self.talk('Я отдал книгу. Хочу проверить штатив.')
+        self.assertEqual(response['change_targets'], [])
+        self.assertTrue(all(c['target'] is None for c in self.items()))
+
+    def test_change_preview_names_exact_record_and_version(self):
+        original = self._tripod()
+        self.talk('Штатив я отдал. Хочу попробовать акварель.')
+        change = next(c for c in self.items() if 'отдал' in c['quote'])
+        p = self.preview([change])
+        self.assertEqual(p['items'][0].get('replaces'),
+                         {'value': original['value'], 'version': original['version']})
+        self.assertEqual(self.rows(), [original])
+        self.app.confirm(self.token, p['preview_id'])
+        self.assertEqual(len(self.rows()), 1)
+        self.assertEqual(self.rows()[0]['id'], original['id'])
+        self.assertEqual(self.rows()[0]['availability'], 'UNAVAILABLE')
+
+    def test_replaying_linked_completion_returns_the_case(self):
+        self.save_story()
+        goal = next(r for r in self.rows() if r['kind'] == 'need')
+        p = self.app.agent_plan(self.token, 'tab', 0, goal['id'], goal['version'])
+        case = self.app.confirm(self.token, p['preview_id'])
+        v = self.app.prepare(self.token, case['text'], 'result', case_id=case['id'],
+                             expected_version=case['version'], editor_id='tab', editor_revision=0)
+        done = self.app.confirm(self.token, v['preview_id'])
+        self.assertEqual(done['status'], 'done')
+        for restart in (False, True):
+            if restart:
+                self.app = PersonalAgentRuntime(self.web)
+            with self.subTest(restart=restart):
+                self.assertEqual(self.app.confirm(self.token, v['preview_id']), done)
+                self.assertEqual(self.app.preview_status(self.token, v['preview_id'])['case'], done)
+                self.assertEqual(self.app.today(self.token)['cases'], [done])
+                self.assertFalse(next(r for r in self.rows() if r['id'] == goal['id'])['current'])
+
+    def test_exact_moscow_resource_boundary_and_unknown_zone(self):
+        from datetime import datetime
+        self.app.calendar_clock=lambda:datetime.fromisoformat('2026-12-24T17:59:00+03:00')
+        self.talk('Хочу оцифровать рисунки. У меня есть сканер только до 18:00 24 декабря 2026 года по Москве.')
+        self.app.confirm(self.token,self.preview(self.items())['preview_id'])
+        scanner=next(x for x in self.rows() if x['kind']=='opportunity')
+        self.assertEqual(scanner['time_state'],'VALID')
+        for at in ('2026-12-24T18:00:00+03:00','2026-12-24T18:01:00+03:00'):
+            self.app.calendar_clock=lambda:datetime.fromisoformat(at)
+            self.assertEqual(next(x for x in self.rows() if x['id']==scanner['id'])['time_state'],'EXPIRED')
+            self.assertNotIn(scanner['id'],[x['id'] for x in self.talk('На что я могу опереться?')['assertions']])
+        q=policy.qualifiers('У меня есть сканер до вечера.')
+        self.assertIsNone(q['valid_until']);self.assertEqual(q['availability'],'UNKNOWN')
+
+    def test_simple_learning_and_named_place_are_independent_candidates(self):
+        self.talk('Я учусь рисовать. Моя мастерская называется Сосна-93.')
+        items=self.items();self.assertEqual(len(items),2);self.assertTrue(all(x['subject']=='self' for x in items))
+        self.app.confirm(self.token,self.preview(items[:1])['preview_id'])
+        self.assertEqual([x['value'] for x in self.rows()],['Я учусь рисовать.'])
+
+    def test_return_resource_after_history_window_retains_goal(self):
+        self.talk('Хочу починить полку. У меня есть дрель.');self.app.confirm(self.token,self.preview(self.items())['preview_id'])
+        original=self.rows();drill=next(x for x in original if x['kind']=='opportunity')
+        for _ in range(14):self.talk('Поговорим о погоде?')
+        r=self.talk('Дрель уже вернул. Как теперь быть?');self.assertEqual(r['change_targets'][0]['id'],drill['id'])
+        self.assertNotIn(drill['id'],[x['id'] for x in self.talk('На что я могу опереться?')['assertions']])
+        change=next(x for x in self.items() if 'вернул' in x['quote']);p=self.preview([change])
+        self.assertEqual(p['items'][0]['replaces']['value'],drill['value']);self.app.confirm(self.token,p['preview_id'])
+        self.app=PersonalAgentRuntime(self.web)
+        self.assertTrue(next(x for x in self.rows() if x['kind']=='need')['current'])
+        self.assertEqual(next(x for x in self.rows() if x['id']==drill['id'])['availability'],'UNAVAILABLE')
+
+    def test_generic_next_step_uses_one_goal_and_clarifies_many(self):
+        self.talk('Хочу подготовиться к смене работы. У меня есть черновик резюме. Могу выделить 15 минут вечером.')
+        self.app.confirm(self.token,self.preview(self.items())['preview_id']);r=self.talk('С чего мне начать?')
+        self.assertIn('резюме',r['reply']);self.assertIn('15 минут',r['reply'])
+        self.talk('Хочу научиться плавать.');self.app.confirm(self.token,self.preview(self.items())['preview_id'])
+        r=self.talk('С чего мне начать?');self.assertIn('несколько',r['reply'])
