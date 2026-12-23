@@ -27,9 +27,10 @@ async def run(width, output, chrome):
       await p.locator('#message').fill(text);await p.locator('#sendCommand').click();await expect(p.locator('#sendCommand')).to_be_enabled()
      async def choose(fragment):
       await p.get_by_test_id('memory-candidates').click();await expect(p.get_by_test_id('memory-preview')).to_be_visible()
-      for row in await p.locator('#agentMemoryDraft article[data-candidate-id]').all():
-       if fragment in await row.locator('[data-field="value"]').input_value():
-        await row.locator('[data-field="include"]').check();await row.locator('[data-field="future"]').check()
+      found=False
+      for row in reversed(await p.locator('#agentMemoryDraft article[data-candidate-id]').all()):
+       if not found and fragment in await row.locator('[data-field="value"]').input_value():
+        await row.locator('[data-field="include"]').check();await row.locator('[data-field="future"]').check();found=True
       await p.get_by_test_id('memory-preview').click();await expect(p.get_by_test_id('memory-confirm')).to_be_enabled()
      await send('У меня есть магнитофон.');await choose('магнитофон');await p.get_by_test_id('memory-confirm').click();await expect(p.locator('#agentRecords article')).to_have_count(1)
      await send('Магнитофон я отдал. Хочу научиться рисовать.');await choose('рисовать')
