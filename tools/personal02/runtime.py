@@ -282,6 +282,13 @@ class PersonalRuntime:
             work.update(published_id=ident,submitted_text=text)
             return self._view(ident,revised)
 
+    def _compose_plan(self, text, previous):
+        return '\n'.join(previous+([text] if text!=previous[-1] else [])) if previous else text
+
+    def _decorate_case(self, draft, value):
+        """Domain-specific fields, under the same canonical confirmation transaction."""
+        return value
+
     @staticmethod
     def _inputs(current):
         if not current or not current.get('economics'):return None
@@ -339,7 +346,7 @@ class PersonalRuntime:
         if choice == 'plan' and not case_id:
             with self.lock:
                 previous=self.conversations.get(conversation_key,[])
-                if previous:text='\n'.join(previous+([text] if not previous or text!=previous[-1] else []))
+                if previous:text=self._compose_plan(text,previous)
         if choice not in ('diary', 'plan', 'result'):
             raise Rejected('Выберите способ обработки')
         with self.store._locked_transaction() as db:
@@ -489,6 +496,7 @@ class PersonalRuntime:
                 if draft['choice']!='diary':
                     value['calendar']=copy.deepcopy(draft.get('calendar'))
                     if value['calendar'] is not None:value['calendar_format']='personal024-calendar-1'
+                value=self._decorate_case(draft,value)
                 if draft['choice']=='result':
                     value['economics']=copy.deepcopy(draft['economics'])
                     value['economics_inputs']=copy.deepcopy(draft['economics_inputs'])
