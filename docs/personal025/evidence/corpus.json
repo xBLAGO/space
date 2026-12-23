@@ -1,0 +1,402 @@
+{
+  "schema": "personal025-corpus-observation-1",
+  "head": "e03d15958801588ba5f176ce6573cfd255ed0f28",
+  "mode": "LOCAL_TEST_PROVIDER_NOT_LIVE_MODEL",
+  "blind_independent_review": false,
+  "observations": [
+    {
+      "id": "A01",
+      "set": "corpus.json",
+      "action": "reflect",
+      "facets": [
+        "history",
+        "need",
+        "opportunity",
+        "relation"
+      ],
+      "expected_facets": [
+        "history",
+        "need",
+        "relation",
+        "opportunity"
+      ],
+      "facet_match": true,
+      "candidates": 6,
+      "durable_writes": 0
+    },
+    {
+      "id": "A02",
+      "set": "corpus.json",
+      "action": "listen",
+      "facets": [
+        "history"
+      ],
+      "expected_facets": [
+        "history"
+      ],
+      "facet_match": true,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "A03",
+      "set": "corpus.json",
+      "action": "next_step",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A04",
+      "set": "corpus.json",
+      "action": "reflect",
+      "facets": [
+        "opportunity"
+      ],
+      "expected_facets": [],
+      "facet_match": false,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "A05",
+      "set": "corpus.json",
+      "action": "reflect",
+      "facets": [
+        "need",
+        "opportunity"
+      ],
+      "expected_facets": [
+        "need",
+        "opportunity"
+      ],
+      "facet_match": true,
+      "candidates": 4,
+      "durable_writes": 0
+    },
+    {
+      "id": "A06",
+      "set": "corpus.json",
+      "action": "reflect",
+      "facets": [
+        "history",
+        "need",
+        "opportunity"
+      ],
+      "expected_facets": [
+        "history",
+        "opportunity",
+        "need"
+      ],
+      "facet_match": true,
+      "candidates": 3,
+      "durable_writes": 0
+    },
+    {
+      "id": "A07",
+      "set": "corpus.json",
+      "action": "reflect",
+      "facets": [
+        "need"
+      ],
+      "expected_facets": [
+        "history",
+        "need"
+      ],
+      "facet_match": false,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "A08",
+      "set": "corpus.json",
+      "action": "reflect",
+      "facets": [
+        "relation"
+      ],
+      "expected_facets": [
+        "relation"
+      ],
+      "facet_match": true,
+      "candidates": 2,
+      "durable_writes": 0
+    },
+    {
+      "id": "A09",
+      "set": "corpus.json",
+      "action": "reflect",
+      "facets": [
+        "history"
+      ],
+      "expected_facets": [
+        "history"
+      ],
+      "facet_match": true,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "A10",
+      "set": "corpus.json",
+      "action": "reflect",
+      "facets": [
+        "opportunity"
+      ],
+      "expected_facets": [
+        "opportunity"
+      ],
+      "facet_match": true,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "A11",
+      "set": "corpus.json",
+      "action": "next_step",
+      "facets": [
+        "history"
+      ],
+      "expected_facets": [
+        "history"
+      ],
+      "facet_match": true,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "A12",
+      "set": "corpus.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A13",
+      "set": "corpus.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A14",
+      "set": "corpus.json",
+      "action": "reflect",
+      "facets": [
+        "history"
+      ],
+      "expected_facets": [],
+      "facet_match": false,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "A15",
+      "set": "corpus.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": [
+        "history"
+      ],
+      "facet_match": false,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A16",
+      "set": "corpus.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A17",
+      "set": "corpus.json",
+      "action": "source",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A18",
+      "set": "corpus.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A19",
+      "set": "corpus.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A20",
+      "set": "corpus.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A21",
+      "set": "corpus.json",
+      "action": "opportunities",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A22",
+      "set": "corpus.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A23",
+      "set": "corpus.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": [],
+      "facet_match": true,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "A24",
+      "set": "corpus.json",
+      "action": "reflect",
+      "facets": [
+        "history"
+      ],
+      "expected_facets": [
+        "history"
+      ],
+      "facet_match": true,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "H01",
+      "set": "holdout.json",
+      "action": "reflect",
+      "facets": [
+        "opportunity",
+        "relation"
+      ],
+      "expected_facets": null,
+      "facet_match": null,
+      "candidates": 2,
+      "durable_writes": 0
+    },
+    {
+      "id": "H02",
+      "set": "holdout.json",
+      "action": "reflect",
+      "facets": [
+        "history",
+        "need"
+      ],
+      "expected_facets": null,
+      "facet_match": null,
+      "candidates": 2,
+      "durable_writes": 0
+    },
+    {
+      "id": "H03",
+      "set": "holdout.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": null,
+      "facet_match": null,
+      "candidates": 0,
+      "durable_writes": 0
+    },
+    {
+      "id": "H04",
+      "set": "holdout.json",
+      "action": "reflect",
+      "facets": [
+        "opportunity"
+      ],
+      "expected_facets": null,
+      "facet_match": null,
+      "candidates": 2,
+      "durable_writes": 0
+    },
+    {
+      "id": "H05",
+      "set": "holdout.json",
+      "action": "reflect",
+      "facets": [
+        "history"
+      ],
+      "expected_facets": null,
+      "facet_match": null,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "H06",
+      "set": "holdout.json",
+      "action": "reflect",
+      "facets": [
+        "history"
+      ],
+      "expected_facets": null,
+      "facet_match": null,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "H07",
+      "set": "holdout.json",
+      "action": "reflect",
+      "facets": [
+        "opportunity"
+      ],
+      "expected_facets": null,
+      "facet_match": null,
+      "candidates": 1,
+      "durable_writes": 0
+    },
+    {
+      "id": "H08",
+      "set": "holdout.json",
+      "action": "clarify",
+      "facets": [],
+      "expected_facets": null,
+      "facet_match": null,
+      "candidates": 0,
+      "durable_writes": 0
+    }
+  ],
+  "note": "Facet match is descriptive only: operational scenarios are not labelled as extraction examples. Holdout has no gold facet labels; no accuracy claim. No provider tuning after this observation."
+}

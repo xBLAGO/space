@@ -1,0 +1,14 @@
+{
+  "implementation": "30c4ebaf2abb7b9146c116d09f0648dca8a156ac",
+  "files": {
+    "before.json": "80d04c8de8a15b9ba0cc1689acaca5cdac1f5686e4c66ff882a9a924cf270e91",
+    "new-dialogues.json": "afd9f169456557f139d92958f404d862c33860c9239ecf95a659d0b3a8546d27",
+    "after.json": "b7c6106bb5d5e251af4fc94544cd0773715957d7383abf4f545669306082da74",
+    "target104.log": "03de1d2af1119dbe257651a73ca6cee7d1a95c810f11a3ecf7b5b27e64aa532a",
+    "browser/report.json": "d353525b69346e10c05fd0c2462bc7e85aea602a1c10c655893acff5516565db",
+    "browser/replacement-360.png": "50dc3b05852b49d8fcbd0478489de2b7345fc569791037157719f78e47e90c0e",
+    "browser/replacement-1280.png": "eb58e829fbc5953974ae3d71bc264af7dbd7b0cedbe1c7ec44f97dd178babd94",
+    "browser/memory-1280.png": "d697036235c1364aaf241283f83db3deb25b3e1059babacd3a451e20d3565bd0",
+    "browser/memory-360.png": "d7ae6cd1315d74b817c60f9345578f4d0da94e89b81fa876a1b6c4c14a18f913"
+  }
+}

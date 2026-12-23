@@ -1,0 +1,29 @@
+test_backup_restore_cannot_resurrect_deleted_claim_or_derived_case (tests.test_personal025.Personal025Tests.test_backup_restore_cannot_resurrect_deleted_claim_or_derived_case) ... ok
+test_circumstance_applies_ephemerally_then_explicitly_updates_one (tests.test_personal025.Personal025Tests.test_circumstance_applies_ephemerally_then_explicitly_updates_one) ... ok
+test_commit_failure_rolls_back_every_fragment_and_can_retry (tests.test_personal025.Personal025Tests.test_commit_failure_rolls_back_every_fragment_and_can_retry) ... ok
+test_confirmation_replay_restart_no_duplicate (tests.test_personal025.Personal025Tests.test_confirmation_replay_restart_no_duplicate) ... ok
+test_context_change_invalidates_old_selection (tests.test_personal025.Personal025Tests.test_context_change_invalidates_old_selection) ... ok
+test_delete_removes_selected_source_versions_preserves_independent (tests.test_personal025.Personal025Tests.test_delete_removes_selected_source_versions_preserves_independent) ... ok
+test_diary_only_does_not_authorize_model_memory (tests.test_personal025.Personal025Tests.test_diary_only_does_not_authorize_model_memory) ... ok
+test_expiry_checked_before_source_reuse (tests.test_personal025.Personal025Tests.test_expiry_checked_before_source_reuse) ... ok
+test_goal_achievement_updates_use_even_when_value_and_candidate_status_unchanged (tests.test_personal025.Personal025Tests.test_goal_achievement_updates_use_even_when_value_and_candidate_status_unchanged) ... ok
+test_late_provider_after_withdrawal_is_not_delivered (tests.test_personal025.Personal025Tests.test_late_provider_after_withdrawal_is_not_delivered) ... ok
+test_namesakes_remain_distinct_private_mentions (tests.test_personal025.Personal025Tests.test_namesakes_remain_distinct_private_mentions) ... ok
+test_new_runtime_new_session_recalls_only_approved_and_exact_source (tests.test_personal025.Personal025Tests.test_new_runtime_new_session_recalls_only_approved_and_exact_source) ... ok
+test_plan_from_temporary_goal_requires_no_profile_consent (tests.test_personal025.Personal025Tests.test_plan_from_temporary_goal_requires_no_profile_consent) ... ok
+test_plan_separate_consent_single_case_no_raw_story (tests.test_personal025.Personal025Tests.test_plan_separate_consent_single_case_no_raw_story) ... ok
+test_provider_failure_retry_malformed_and_hallucinated_are_not_saved (tests.test_personal025.Personal025Tests.test_provider_failure_retry_malformed_and_hallucinated_are_not_saved) ... ok
+test_provider_is_untrusted_and_external_provider_rejected (tests.test_personal025.Personal025Tests.test_provider_is_untrusted_and_external_provider_rejected) ... ok
+test_quote_and_relation_never_become_owner_resource (tests.test_personal025.Personal025Tests.test_quote_and_relation_never_become_owner_resource) ... ok
+test_refusal_and_expiry_do_not_become_owner_resources (tests.test_personal025.Personal025Tests.test_refusal_and_expiry_do_not_become_owner_resources) ... ok
+test_source_only_revision_is_opt_in_and_exact_replay_is_idempotent (tests.test_personal025.Personal025Tests.test_source_only_revision_is_opt_in_and_exact_replay_is_idempotent) ... ok
+test_source_unknown_does_not_erase_value (tests.test_personal025.Personal025Tests.test_source_unknown_does_not_erase_value) ... ok
+test_story_is_temporary_until_selected_confirm_and_no_excluded_copy (tests.test_personal025.Personal025Tests.test_story_is_temporary_until_selected_confirm_and_no_excluded_copy) ... ok
+test_two_tabs_stale_grant_and_both_cancel_confirm_orders (tests.test_personal025.Personal025Tests.test_two_tabs_stale_grant_and_both_cancel_confirm_orders) ... ok
+test_veto_retires_pending_grant_without_erasing_confirmed (tests.test_personal025.Personal025Tests.test_veto_retires_pending_grant_without_erasing_confirmed) ... ok
+test_whole_message_veto_sensitive_and_foreign_session (tests.test_personal025.Personal025Tests.test_whole_message_veto_sensitive_and_foreign_session) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 68.983s
+
+OK
