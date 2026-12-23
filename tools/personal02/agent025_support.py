@@ -47,5 +47,5 @@ def upsert_with_source(store,uid,key,value,category,source,status,confidence):
             now=datetime.now(timezone.utc).isoformat();new_id=secrets.token_hex(16)
             db.execute("UPDATE semantic_memory SET status='superseded',updated_at=? WHERE id=?",(now,row['id']))
             db.execute("INSERT INTO semantic_memory(id,blago_user_id,memory_key,value_json,category,source,status,confidence,created_at,updated_at,supersedes_id) VALUES(?,?,?,?,?,?,?,?,?,?,?)",(new_id,uid,key,encoded,category,source,status,confidence,now,now,row['id']))
-            return next(x for x in store.all_semantic_memory(uid) if x.record_id==new_id)
+            return next(x for x in store.all_semantic_memory(uid,include_inactive=True) if x.record_id==new_id)
         return store.upsert_semantic_memory(uid,key,value,category,source,status,confidence)
