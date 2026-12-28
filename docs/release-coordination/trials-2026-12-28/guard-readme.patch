@@ -1,0 +1,31 @@
+diff --git a/release/baseline.json b/release/baseline.json
+index edb06e6..e6d7276 100644
+--- a/release/baseline.json
++++ b/release/baseline.json
+@@ -5,7 +5,7 @@
+   "audit_sha": "d62b6bb24dc5604ccfa6b3da453879c264040d6a",
+   "runtime_files_sha256": {
+     "Dockerfile": "d60450aadd65cdb0929c6fc7c5902ca2ce80a013aab31ad538d987ce7b7ff11e",
+-    "README.md": "89f7e81d350671ae22def0f36181632772e4eac6d53dca9253bd9c045d031b22",
++    "README.md": "d42c25aab97e72cded5ca3c046e546756b93d675ea41e5deb3599f3b3a4706a3",
+     "deploy/huggingface-space/README.md": "43a4517f22f286db136e4ac739c38870aff86733a6447e169e0792cb81c1ae5f",
+     "pyproject.toml": "f48bebe9f5e74d3248ab1afa1eb1d982ff757dd8122bca20c6cd2b7689ca17cf",
+     "src/xblago/__init__.py": "3fd56037e115af89fbc8832dfb33b2b17816fbfd968b045277c79a2e6c927fb9",
+diff --git a/tests/test_release_guard.py b/tests/test_release_guard.py
+index 2f2f9ae..aca7b01 100644
+--- a/tests/test_release_guard.py
++++ b/tests/test_release_guard.py
+@@ -50,7 +50,12 @@ class ReleaseGuardTests(unittest.TestCase):
+         # A private synthetic Git object database, never a branch of the real repo.
+         baseline=json.loads((ROOT/'release/baseline.json').read_text())
+         for path in baseline['runtime_files_sha256']:
+-            p=cls.root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(g.source(ROOT,BASE,path))
++            p=cls.root/path;p.parent.mkdir(parents=True,exist_ok=True)
++            # The public introduction changed after BASE. Keep the approved hash check.
++            data=(ROOT/path).read_bytes() if path=="README.md" else g.source(ROOT,BASE,path)
++            if g.sha(data)!=baseline["runtime_files_sha256"][path]:
++                raise AssertionError(f"Unreviewed source change: {path}")
++            p.write_bytes(data)
+         (cls.root/'release').mkdir()
+         for name in ('baseline.json','config.json'):shutil.copyfile(ROOT/'release'/name,cls.root/'release'/name)
+         subprocess.run(['git','init','-q',str(cls.root)],check=True)

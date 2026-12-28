@@ -1,0 +1,70 @@
+{
+  "format": "blago-release-coordination-1",
+  "main_sha": "3c218dc5757879c26b3aec520af3636b2d702715",
+  "guard40_sha": "5ff156dd1c68195162d32e52c0df6f6778c7f96d",
+  "main_merge": "NO-GO",
+  "deployment": "NO-GO",
+  "isolated_development": "GO",
+  "controls": [
+    {
+      "id": "old_workflow_disabled",
+      "observed": "PASS",
+      "owner_confirmation": "UNKNOWN",
+      "evidence": "github-observations.json/workflow.state=disabled_manually"
+    },
+    {
+      "id": "old_runs_quiescent",
+      "observed": "PASS",
+      "owner_confirmation": "UNKNOWN",
+      "evidence": "39/39 returned, active=[]"
+    },
+    {
+      "id": "exact_required_check",
+      "observed": "PASS",
+      "owner_confirmation": "UNKNOWN",
+      "evidence": "Release guard / baseline; app15368; head5ff156d; both success"
+    },
+    {
+      "id": "main_rules",
+      "observed": "FAIL",
+      "owner_confirmation": "UNKNOWN",
+      "evidence": "strict, review1, admins enforced, no force/delete; stale dismissal/last-push/codeowner=false"
+    },
+    {
+      "id": "production_release_environment",
+      "observed": "FAIL",
+      "owner_confirmation": "UNKNOWN",
+      "evidence": "404; accessible environments list contains only main, with admin bypass=true and no reviewer rule"
+    },
+    {
+      "id": "immutable_preparation_tags",
+      "observed": "UNKNOWN",
+      "owner_confirmation": "UNKNOWN",
+      "evidence": "active update/delete/non_fast_forward; no bypass; exact pattern coverage/trusted creation not proven"
+    },
+    {
+      "id": "preparation_disabled",
+      "observed": "UNKNOWN",
+      "owner_confirmation": "UNKNOWN",
+      "evidence": "repo variable absent; organization403; effective inherited value not proven"
+    },
+    {
+      "id": "credential_isolation",
+      "observed": "UNKNOWN",
+      "owner_confirmation": "UNKNOWN",
+      "evidence": "owner inspection needed, no secret values requested"
+    },
+    {
+      "id": "no_downstream_publisher",
+      "observed": "UNKNOWN",
+      "owner_confirmation": "UNKNOWN",
+      "evidence": "external hooks/settings not owner-attested"
+    },
+    {
+      "id": "separate_hf_upload_review",
+      "observed": "FAIL",
+      "owner_confirmation": "UNKNOWN",
+      "evidence": "static review PASS; independent current-head review missing; reviews[]"
+    }
+  ]
+}
