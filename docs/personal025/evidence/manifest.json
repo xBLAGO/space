@@ -1,0 +1,12 @@
+{
+  "schema": "personal025-evidence-1",
+  "head": "e03d15958801588ba5f176ce6573cfd255ed0f28",
+  "files": {
+    "corpus.json": "5b6fc06d8f9806787fd7a89c211643628e433d80c2e3abf8a7a291d14cff258c",
+    "core-before-adapter.log": "d2ec403529a7f8019668f63fdd33c205a88ae79eda6043034f5a8627521aa1d2",
+    "restart.json": "118e099ec0d178bf5ee0d56513bb9d3a20d437e11498f7c5b51b825de317afcd",
+    "browser/report.json": "09700213a2a78a7571e56a49760163c2b7bf42c2020f91ee007534c50e0e63ed",
+    "browser/memory-1280.png": "605a0f9bbea7eedb68056b0cf3dc6c17c2002c4df7a354d8aab83e7c88349a1f",
+    "browser/memory-360.png": "d98f71de3b3c21935a7678c57920bf5f00e404736163d022133424ffc149568e"
+  }
+}

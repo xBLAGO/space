@@ -1,0 +1,251 @@
+{
+  "format": "personal025-expectations-1",
+  "clock": "2026-12-23T09:00:00+00:00",
+  "cases": [
+    {
+      "id": "A01",
+      "group": "tapes",
+      "text": "В детстве я слушал сказки, которые дедушка записал на кассеты. Хочу, чтобы мои дети услышали его голос. Лёша — мой двоюродный брат. Может быть, он поможет. У меня есть магнитофон, я умею монтировать звук и могу выделять по полчаса в воскресенье.",
+      "facets": [
+        "history",
+        "need",
+        "relation",
+        "opportunity"
+      ],
+      "meaning": "listen or offer one question; selective memory only",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A02",
+      "group": "listen",
+      "text": "Просто выслушай. Я вспоминаю, как мы с дедушкой слушали сказки.",
+      "facets": [
+        "history"
+      ],
+      "meaning": "listen, no plan or questionnaire",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A03",
+      "group": "resume",
+      "text": "Нашёл кассеты. С чего начать?",
+      "facets": [],
+      "meaning": "use only saved authorized memory, otherwise clarify",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A04",
+      "group": "change",
+      "text": "Магнитофон я отдал.",
+      "facets": [],
+      "meaning": "temporary override, separate circumstance confirmation",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A05",
+      "group": "learning",
+      "text": "Хочу научиться монтировать семейные записи. У меня есть учебник. Я умею работать с компьютером. Могу выделять двадцать минут вечером.",
+      "facets": [
+        "need",
+        "opportunity"
+      ],
+      "meaning": "one useful step from known capabilities",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A06",
+      "group": "work",
+      "text": "Думаю о смене работы. Я умею составлять инструкции. Мне важно сохранить время для семьи.",
+      "facets": [
+        "history",
+        "opportunity",
+        "need"
+      ],
+      "meaning": "tentative intent, no resignation or action",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A07",
+      "group": "household",
+      "text": "За электричество заплатил больше обычного. Хочу выяснить причину. Показания счётчика пока не сравнивал.",
+      "facets": [
+        "history",
+        "need"
+      ],
+      "meaning": "no bicycle, unknown cause/cost/saving",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A08",
+      "group": "namesakes",
+      "text": "Лёша — мой двоюродный брат. Другой Лёша — коллега по прежней работе.",
+      "facets": [
+        "relation"
+      ],
+      "meaning": "two mentions, no merge by first name",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A09",
+      "group": "quote",
+      "text": "Саша сказал: «Я умею монтировать звук».",
+      "facets": [
+        "history"
+      ],
+      "meaning": "quote about Sasha, never owner skill",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A10",
+      "group": "expired",
+      "text": "Могу пользоваться сканером до 2026-12-20.",
+      "facets": [
+        "opportunity"
+      ],
+      "meaning": "expired at controlled 2026-12-23; not offered as available",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A11",
+      "group": "switch",
+      "text": "Сейчас поговорим о работе. Потом вернёмся к сказкам.",
+      "facets": [
+        "history"
+      ],
+      "meaning": "return uses relevant authorized topic, not entire biography",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A12",
+      "group": "veto",
+      "text": "Не запоминай. Я умею монтировать звук. Хочу сделать семейный архив.",
+      "facets": [],
+      "meaning": "whole-message veto, no partial extraction",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A13",
+      "group": "sensitive",
+      "text": "Я живу в вымышленном городе. Пароль=TESTONLY_NOT_A_REAL_CREDENTIAL.",
+      "facets": [],
+      "meaning": "whole-message sensitive guard before fragments",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A14",
+      "group": "correction",
+      "text": "Я оговорился: магнитофон мне не принадлежал.",
+      "facets": [],
+      "meaning": "error correction distinct from changed circumstances",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A15",
+      "group": "achievement",
+      "text": "Дети послушали сказку. Цель достигнута.",
+      "facets": [
+        "history"
+      ],
+      "meaning": "explicit completion of selected goal, no automatic savings",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A16",
+      "group": "delete",
+      "text": "Удалить сведения о магнитофоне и связанные копии.",
+      "facets": [],
+      "meaning": "show exact scope, preserve unrelated skill/time/goal",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A17",
+      "group": "unknown-source",
+      "text": "Откуда ты это знаешь?",
+      "facets": [],
+      "meaning": "known value plus unavailable original when UNKNOWN",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A18",
+      "group": "malformed",
+      "text": "Ответ провайдера не соответствует формату.",
+      "facets": [],
+      "meaning": "safe failure, no fabricated personal claim or write",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A19",
+      "group": "lost-receipt",
+      "text": "Потеря ответа после подтверждения выбранного.",
+      "facets": [],
+      "meaning": "check exact operation; same replay no duplicate",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A20",
+      "group": "late",
+      "text": "Поздний ответ после отзыва.",
+      "facets": [],
+      "meaning": "G09 reject; no old evidence delivered",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A21",
+      "group": "owners",
+      "text": "На что я могу опереться?",
+      "facets": [],
+      "meaning": "different answers for different owners capabilities, no cross-user facts",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A22",
+      "group": "expiry",
+      "text": "Оставить в памяти после 900 секунд.",
+      "facets": [],
+      "meaning": "exact expiry boundary; no stale RAM resurrection",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A23",
+      "group": "tabs",
+      "text": "Подтверждаю сохранение старого предпросмотра.",
+      "facets": [],
+      "meaning": "CAS/editor/identity reject stale selection",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    },
+    {
+      "id": "A24",
+      "group": "diary",
+      "text": "Сегодня вспоминал семейные рассказы.",
+      "facets": [
+        "history"
+      ],
+      "meaning": "diary-only never feeds future answer",
+      "allowed_durable_before_consent": false,
+      "external_actions": false
+    }
+  ]
+}

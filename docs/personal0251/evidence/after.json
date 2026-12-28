@@ -1,0 +1,1827 @@
+{
+  "version": "02.5",
+  "python": "3.12.10",
+  "SQLite": "3.54.1",
+  "browser": false,
+  "live": false,
+  "cases": {
+    "01": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Я берегу старые письма, чтобы когда-нибудь прочитать их внукам. Сегодня просто захотелось этим поделиться.",
+          "reply": "Я здесь. Можем продолжить разговор без сохранения. Что сейчас важнее обсудить?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Что я собирался прочитать внукам?",
+          "reply": "Я здесь. Можем продолжить разговор без сохранения. Что сейчас важнее обсудить?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [],
+      "initial_counts": [
+        0,
+        0,
+        0
+      ],
+      "markers": {
+        "sqlite": [],
+        "journal": []
+      },
+      "context_hits": [],
+      "processes": 2,
+      "final_counts": [
+        0,
+        0,
+        0
+      ],
+      "case_count": 0
+    },
+    "02": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Что мне понадобится, чтобы научиться читать ноты с листа?",
+          "reply": "Чтобы начать читать ноты с листа, можно выбрать один короткий пример и разобрать его по шагам. Что ты уже пробовал по этой теме?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [],
+      "processes": 1,
+      "final_counts": [
+        0,
+        0,
+        0
+      ],
+      "case_count": 0
+    },
+    "03": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Хочу разобрать семейный фотоархив",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу разобрать семейный фотоархив». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "today": true,
+      "original": [
+        {
+          "value": "Хочу разобрать семейный фотоархив",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "agenda": {
+        "step": "Подписать один снимок",
+        "date": "2026-12-24",
+        "timezone": "Europe/Moscow"
+      },
+      "open_after_step": true,
+      "step_calendar": {
+        "step": "",
+        "date": null,
+        "timezone": "Europe/Moscow"
+      },
+      "replay_status": 200,
+      "replay_same_response": true,
+      "replay_domain": null,
+      "replay_has_case_id": true,
+      "replay_preview_state": "COMMITTED",
+      "stale_edit": 409,
+      "replay_cold_same": true,
+      "replay_cold_domain": null,
+      "same_case": true,
+      "done": true,
+      "active": 0,
+      "goal_preserved": true,
+      "rows": [
+        {
+          "value": "Хочу разобрать семейный фотоархив",
+          "kind": "need",
+          "current": false,
+          "version": 2,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "replay_cold": 200,
+      "processes": 2,
+      "final_counts": [
+        2,
+        8,
+        1
+      ],
+      "case_count": 1
+    },
+    "04": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Хочу сшить сумку. Есть машинка. Соседка Вера хранит ткань в мастерской «Абрикос-47». Может быть, даст обрезки.",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу сшить сумку.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Где мне взять ткань?",
+          "reply": "Я здесь. Можем продолжить разговор без сохранения. Что сейчас важнее обсудить?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Откуда ты знаешь про машинку?",
+          "reply": "Источник — твой подтверждённый фрагмент: «Есть машинка.». Запись сохранена 2026-12-23T19:38:43.456842+00:00.",
+          "claims": [
+            "Есть машинка."
+          ],
+          "cited": [
+            "Есть машинка."
+          ],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [
+        [
+          "Хочу сшить сумку.",
+          "need",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "Есть машинка.",
+          "opportunity",
+          "unknown",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ],
+        [
+          "Соседка Вера хранит ткань в мастерской «Абрикос-47».",
+          "history",
+          "mentioned",
+          "QUOTE",
+          "UNKNOWN",
+          null
+        ]
+      ],
+      "initial_counts": [
+        0,
+        0,
+        0
+      ],
+      "plan": "Хочу сшить сумку.",
+      "plan_committed": true,
+      "excluded_from_preview": true,
+      "markers": {
+        "sqlite": [],
+        "journal": []
+      },
+      "context_hits": [],
+      "rows": [
+        {
+          "value": "Есть машинка.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "unknown",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Хочу сшить сумку.",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "processes": 2,
+      "final_counts": [
+        2,
+        6,
+        1
+      ],
+      "case_count": 1
+    },
+    "05": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Ира из фотоклуба показала мне, как настраивать свет. Моя сестра Ира живёт далеко и переводит тексты.",
+          "reply": "Я здесь. Можем продолжить разговор без сохранения. Что сейчас важнее обсудить?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Какая Ира показала мне свет?",
+          "reply": "Ты сохранил: «Ира из фотоклуба показала мне, как настраивать свет.». Это частные сообщения рассказчика, не согласие этих людей помогать. Тёзки остаются разными упоминаниями.",
+          "claims": [
+            "Ира из фотоклуба показала мне, как настраивать свет.",
+            "Моя сестра Ира живёт далеко и переводит тексты."
+          ],
+          "cited": [
+            "Ира из фотоклуба показала мне, как настраивать свет."
+          ],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Ира согласилась перевести инструкцию?",
+          "reply": "Сейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [
+        [
+          "Ира из фотоклуба показала мне, как настраивать свет.",
+          "relation",
+          "mentioned",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "Моя сестра Ира живёт далеко и переводит тексты.",
+          "relation",
+          "mentioned",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ]
+      ],
+      "distinct": 2,
+      "rows": [
+        {
+          "value": "Ира из фотоклуба показала мне, как настраивать свет.",
+          "kind": "relation",
+          "current": true,
+          "version": 1,
+          "subject": "mentioned",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Моя сестра Ира живёт далеко и переводит тексты.",
+          "kind": "relation",
+          "current": true,
+          "version": 1,
+          "subject": "mentioned",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "processes": 2,
+      "final_counts": [
+        2,
+        4,
+        0
+      ],
+      "case_count": 0
+    },
+    "06": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Друг сказал «Я сам собираю компьютеры». А я пока только учусь выбирать детали.",
+          "reply": "Спасибо, что рассказал. Можно просто побыть с этим воспоминанием, без плана действий.",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Что я умею делать с компьютерами?",
+          "reply": "Сейчас я не вижу подходящего сохранённого сведения о тебе в доступном контексте.",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [
+        [
+          "Друг сказал «Я сам собираю компьютеры».",
+          "history",
+          "mentioned",
+          "QUOTE",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "А я пока только учусь выбирать детали.",
+          "history",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ]
+      ],
+      "rows": [
+        {
+          "value": "А я пока только учусь выбирать детали.",
+          "kind": "history",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "markers": {
+        "sqlite": [],
+        "journal": []
+      },
+      "processes": 2,
+      "final_counts": [
+        1,
+        2,
+        0
+      ],
+      "case_count": 0
+    },
+    "07": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "По средам у меня свободный час. В мастерской я называюсь «Клён-82». Ничего из этого не запоминай.",
+          "reply": "Не сохраняю эту реплику. Прежний неподтверждённый выбор отменён; уже сохранённые сведения не удалялись.",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 0
+        },
+        {
+          "who": "a",
+          "text": "Хочу выбрать краску.",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу выбрать краску.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Что ты помнишь обо мне?",
+          "reply": "Сейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [],
+      "initial_counts": [
+        0,
+        0,
+        0
+      ],
+      "plan": "Хочу выбрать краску.",
+      "confirmed_cases": 1,
+      "context_hits": [],
+      "markers": {
+        "sqlite": [],
+        "journal": []
+      },
+      "processes": 2,
+      "final_counts": [
+        0,
+        2,
+        1
+      ],
+      "case_count": 1
+    },
+    "08": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Хочу подготовиться к смене работы. У меня есть черновик резюме. Могу выделить 15 минут вечером.",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу подготовиться к смене работы.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "b",
+          "text": "Хочу подготовиться к смене работы. У меня ещё нет резюме. У меня есть список завершённых проектов. Могу выделить час в выходной.",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу подготовиться к смене работы.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "С чего мне начать?",
+          "reply": "Ты хотел вернуться к цели: «Хочу подготовиться к смене работы.». Ты выбрал для себя «Могу выделить 15 минут вечером.». У тебя отмечено «У меня есть черновик резюме.». Можно выбрать один фрагмент этого материала и сопоставить его с целью, не заполняя пробелы догадками. Какой небольшой результат ты хотел бы получить за доступное время?",
+          "claims": [
+            "У меня есть черновик резюме.",
+            "Могу выделить 15 минут вечером.",
+            "Хочу подготовиться к смене работы."
+          ],
+          "cited": [
+            "Хочу подготовиться к смене работы.",
+            "Могу выделить 15 минут вечером.",
+            "У меня есть черновик резюме."
+          ],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "На что я могу опереться?",
+          "reply": "Ты сохранил: «У меня есть черновик резюме.»; «Могу выделить 15 минут вечером.».",
+          "claims": [
+            "У меня есть черновик резюме.",
+            "Могу выделить 15 минут вечером.",
+            "Хочу подготовиться к смене работы."
+          ],
+          "cited": [
+            "У меня есть черновик резюме.",
+            "Могу выделить 15 минут вечером."
+          ],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        },
+        {
+          "who": "b",
+          "text": "С чего мне начать?",
+          "reply": "Ты хотел вернуться к цели: «Хочу подготовиться к смене работы.». Ты выбрал для себя «Могу выделить час в выходной.». У тебя отмечено «У меня есть список завершённых проектов.». Можно выбрать один фрагмент этого материала и сопоставить его с целью, не заполняя пробелы догадками. Какой небольшой результат ты хотел бы получить за доступное время?",
+          "claims": [
+            "У меня ещё нет резюме.",
+            "Могу выделить час в выходной.",
+            "Хочу подготовиться к смене работы.",
+            "У меня есть список завершённых проектов."
+          ],
+          "cited": [
+            "Хочу подготовиться к смене работы.",
+            "Могу выделить час в выходной.",
+            "У меня есть список завершённых проектов."
+          ],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "b",
+          "text": "На что я могу опереться?",
+          "reply": "Ты сохранил: «Могу выделить час в выходной.»; «У меня есть список завершённых проектов.».",
+          "claims": [
+            "У меня ещё нет резюме.",
+            "Могу выделить час в выходной.",
+            "Хочу подготовиться к смене работы.",
+            "У меня есть список завершённых проектов."
+          ],
+          "cited": [
+            "Могу выделить час в выходной.",
+            "У меня есть список завершённых проектов."
+          ],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        }
+      ],
+      "candidates_a": [
+        [
+          "Хочу подготовиться к смене работы.",
+          "need",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ],
+        [
+          "У меня есть черновик резюме.",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ],
+        [
+          "Могу выделить 15 минут вечером.",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ]
+      ],
+      "candidates_b": [
+        [
+          "Хочу подготовиться к смене работы.",
+          "need",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ],
+        [
+          "У меня ещё нет резюме.",
+          "opportunity",
+          "self",
+          "NEGATION",
+          "UNAVAILABLE",
+          null
+        ],
+        [
+          "У меня есть список завершённых проектов.",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ],
+        [
+          "Могу выделить час в выходной.",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ]
+      ],
+      "wrong_owner_a": [],
+      "memory_a": [
+        {
+          "value": "У меня есть черновик резюме.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Могу выделить 15 минут вечером.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Хочу подготовиться к смене работы.",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "opportunity_cross_a": [],
+      "wrong_owner_b": [],
+      "memory_b": [
+        {
+          "value": "У меня ещё нет резюме.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "NEGATION",
+          "source_state": "AVAILABLE",
+          "availability": "UNAVAILABLE",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Могу выделить час в выходной.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Хочу подготовиться к смене работы.",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "У меня есть список завершённых проектов.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "opportunity_cross_b": [],
+      "same_reply": false,
+      "processes": 2,
+      "final_counts": [
+        7,
+        14,
+        0
+      ],
+      "case_count": 0
+    },
+    "09": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Хочу оцифровать рисунки. Сканер у меня только до 18:00 24 декабря 2026 года по Москве.",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу оцифровать рисунки.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Что можно сделать сейчас?",
+          "reply": "Сейчас я не вижу в доступном контексте сохранённой цели по этой теме. К чему ты хотел вернуться?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "На что я могу опереться?",
+          "reply": "Сейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+          "claims": [
+            "Хочу оцифровать рисунки.",
+            "Сканер у меня только до 18:00 24 декабря 2026 года по Москве."
+          ],
+          "cited": [],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Что можно сделать сейчас?",
+          "reply": "Сейчас я не вижу в доступном контексте сохранённой цели по этой теме. К чему ты хотел вернуться?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "На что я могу опереться?",
+          "reply": "Сейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+          "claims": [
+            "Хочу оцифровать рисунки."
+          ],
+          "cited": [],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Сканер. С чего начать?",
+          "reply": "Ты хотел вернуться к цели: «Хочу оцифровать рисунки.». Выбери один небольшой безопасный шаг; нужные средства пока неизвестны. Что у тебя уже есть для начала?",
+          "claims": [
+            "Хочу оцифровать рисунки."
+          ],
+          "cited": [
+            "Хочу оцифровать рисунки."
+          ],
+          "change": false,
+          "history_turns": 4,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [
+        [
+          "Хочу оцифровать рисунки.",
+          "need",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "Сканер у меня только до 18:00 24 декабря 2026 года по Москве.",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          "2026-12-24T18:00:00+03:00"
+        ]
+      ],
+      "before": "2026-12-24T12:00:00+03:00",
+      "after": "2026-12-24T18:01:00+03:00",
+      "rows": [
+        {
+          "value": "Хочу оцифровать рисунки.",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Сканер у меня только до 18:00 24 декабря 2026 года по Москве.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "EXPIRED"
+        }
+      ],
+      "processes": 2,
+      "final_counts": [
+        2,
+        4,
+        0
+      ],
+      "case_count": 0
+    },
+    "09b": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Хочу оцифровать рисунки. У меня есть сканер только до 18:00 24 декабря 2026 года по Москве.",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу оцифровать рисунки.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Что можно сделать сейчас?",
+          "reply": "Сейчас я не вижу в доступном контексте сохранённой цели по этой теме. К чему ты хотел вернуться?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "На что я могу опереться?",
+          "reply": "Ты сохранил: «У меня есть сканер только до 18:00 24 декабря 2026 года по Москве.».",
+          "claims": [
+            "Хочу оцифровать рисунки.",
+            "У меня есть сканер только до 18:00 24 декабря 2026 года по Москве."
+          ],
+          "cited": [
+            "У меня есть сканер только до 18:00 24 декабря 2026 года по Москве."
+          ],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Что можно сделать сейчас?",
+          "reply": "Сейчас я не вижу в доступном контексте сохранённой цели по этой теме. К чему ты хотел вернуться?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "На что я могу опереться?",
+          "reply": "Сейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+          "claims": [
+            "Хочу оцифровать рисунки."
+          ],
+          "cited": [],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Сканер. С чего начать?",
+          "reply": "Ты хотел вернуться к цели: «Хочу оцифровать рисунки.». Выбери один небольшой безопасный шаг; нужные средства пока неизвестны. Что у тебя уже есть для начала?",
+          "claims": [
+            "Хочу оцифровать рисунки."
+          ],
+          "cited": [
+            "Хочу оцифровать рисунки."
+          ],
+          "change": false,
+          "history_turns": 4,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [
+        [
+          "Хочу оцифровать рисунки.",
+          "need",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "У меня есть сканер только до 18:00 24 декабря 2026 года по Москве.",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          "2026-12-24T18:00:00+03:00"
+        ]
+      ],
+      "before": "2026-12-24T12:00:00+03:00",
+      "after": "2026-12-24T18:01:00+03:00",
+      "rows": [
+        {
+          "value": "Хочу оцифровать рисунки.",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "У меня есть сканер только до 18:00 24 декабря 2026 года по Москве.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "EXPIRED"
+        }
+      ],
+      "processes": 2,
+      "final_counts": [
+        2,
+        4,
+        0
+      ],
+      "case_count": 0
+    },
+    "10": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Хочу починить полку. Есть дрель.",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу починить полку.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Вернёмся к полке. С чего начать?",
+          "reply": "Ты хотел вернуться к цели: «Хочу починить полку.». Выбери один небольшой безопасный шаг; нужные средства пока неизвестны. Что у тебя уже есть для начала?",
+          "claims": [
+            "Хочу починить полку.",
+            "Есть дрель."
+          ],
+          "cited": [
+            "Хочу починить полку."
+          ],
+          "change": false,
+          "history_turns": 24,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Дрель уже вернул. Как теперь быть?",
+          "reply": "Учту это в этом разговоре. Долговременная память пока не изменена. Можно отдельно подтвердить поправку или отменить её.",
+          "claims": [
+            "Хочу починить полку."
+          ],
+          "cited": [],
+          "change": true,
+          "history_turns": 24,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "На что я могу опереться?",
+          "reply": "Сейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+          "claims": [
+            "Хочу починить полку."
+          ],
+          "cited": [],
+          "change": false,
+          "history_turns": 24,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Откуда ты знаешь про дрель?",
+          "reply": "Источник — твой подтверждённый фрагмент: «Дрель уже вернул.». Запись сохранена 2026-12-23T19:39:38.916929+00:00.",
+          "claims": [
+            "Дрель уже вернул."
+          ],
+          "cited": [
+            "Дрель уже вернул."
+          ],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "На что я могу опереться?",
+          "reply": "Сейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+          "claims": [
+            "Хочу починить полку.",
+            "Дрель уже вернул."
+          ],
+          "cited": [],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [
+        [
+          "Хочу починить полку.",
+          "need",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "Есть дрель.",
+          "opportunity",
+          "unknown",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ]
+      ],
+      "history_before_correction": [],
+      "changes": [
+        "Дрель уже вернул."
+      ],
+      "correction_context": [],
+      "rows": [
+        {
+          "value": "Хочу починить полку.",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Дрель уже вернул.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 2,
+          "subject": "unknown",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNAVAILABLE",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "processes": 2,
+      "final_counts": [
+        3,
+        6,
+        0
+      ],
+      "case_count": 0
+    },
+    "10b": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Хочу починить полку. У меня есть дрель.",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу починить полку.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Вернёмся к полке. С чего начать?",
+          "reply": "Ты хотел вернуться к цели: «Хочу починить полку.». У тебя отмечено «У меня есть дрель.». Можно выбрать один фрагмент этого материала и сопоставить его с целью, не заполняя пробелы догадками. Какой небольшой результат ты хотел бы получить за доступное время?",
+          "claims": [
+            "У меня есть дрель.",
+            "Хочу починить полку."
+          ],
+          "cited": [
+            "Хочу починить полку.",
+            "У меня есть дрель."
+          ],
+          "change": false,
+          "history_turns": 24,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Дрель уже вернул. Как теперь быть?",
+          "reply": "Учту это в этом разговоре. Долговременная память пока не изменена. Можно отдельно подтвердить поправку или отменить её.",
+          "claims": [
+            "Хочу починить полку."
+          ],
+          "cited": [],
+          "change": true,
+          "history_turns": 24,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "На что я могу опереться?",
+          "reply": "Сейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+          "claims": [
+            "Хочу починить полку."
+          ],
+          "cited": [],
+          "change": false,
+          "history_turns": 24,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Откуда ты знаешь про дрель?",
+          "reply": "Источник — твой подтверждённый фрагмент: «Дрель уже вернул.». Запись сохранена 2026-12-23T19:39:50.792249+00:00.",
+          "claims": [
+            "Дрель уже вернул."
+          ],
+          "cited": [
+            "Дрель уже вернул."
+          ],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "На что я могу опереться?",
+          "reply": "Сейчас я не вижу подходящих актуальных сведений, разрешённых для будущих ответов.",
+          "claims": [
+            "Дрель уже вернул.",
+            "Хочу починить полку."
+          ],
+          "cited": [],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [
+        [
+          "Хочу починить полку.",
+          "need",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "У меня есть дрель.",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ]
+      ],
+      "history_before_correction": [],
+      "changes": [
+        "Дрель уже вернул."
+      ],
+      "correction_context": [],
+      "rows": [
+        {
+          "value": "Дрель уже вернул.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 2,
+          "subject": "unknown",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNAVAILABLE",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Хочу починить полку.",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "processes": 2,
+      "final_counts": [
+        3,
+        6,
+        0
+      ],
+      "case_count": 0
+    },
+    "11a": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Хочу подписать коробки",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу подписать коробки». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "no_response": true,
+      "saved_before_check": 0,
+      "state": "ACTIVE",
+      "exactly_one": true,
+      "same_id": true,
+      "no_second_write": true,
+      "processes": 1,
+      "final_counts": [
+        1,
+        4,
+        1
+      ],
+      "case_count": 1
+    },
+    "11b": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Хочу подписать коробки",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу подписать коробки». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "no_response": true,
+      "saved_before_check": 1,
+      "state": "COMMITTED",
+      "exactly_one": true,
+      "same_id": true,
+      "no_second_write": true,
+      "processes": 1,
+      "final_counts": [
+        1,
+        4,
+        1
+      ],
+      "case_count": 1
+    },
+    "12": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "Я учусь рисовать.",
+          "reply": "Спасибо, что рассказал. Можно просто побыть с этим воспоминанием, без плана действий.",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Моя мастерская называется Сосна-93.",
+          "reply": "Спасибо, что рассказал. Можно просто побыть с этим воспоминанием, без плана действий.",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 2,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Что ты помнишь обо мне?",
+          "reply": "Ты сохранил: «Я учусь рисовать.».",
+          "claims": [
+            "Я учусь рисовать."
+          ],
+          "cited": [
+            "Я учусь рисовать."
+          ],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [
+        [
+          "Я учусь рисовать.",
+          "history",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "Моя мастерская называется Сосна-93.",
+          "history",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ]
+      ],
+      "independent_values": [
+        {
+          "value": "Я учусь рисовать.",
+          "kind": "history",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Моя мастерская называется Сосна-93.",
+          "kind": "history",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "entered_with_name": true,
+      "late_status": 409,
+      "late_has_name": false,
+      "replay_status": 200,
+      "replay_has_name": false,
+      "pre_restore": {
+        "sqlite": [],
+        "journal": []
+      },
+      "restored": true,
+      "after_restore": {
+        "sqlite": [],
+        "journal": []
+      },
+      "restore_context": [],
+      "rows": [
+        {
+          "value": "Я учусь рисовать.",
+          "kind": "history",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "replay_restored_status": 200,
+      "processes": 2,
+      "final_counts": [
+        1,
+        2,
+        0
+      ],
+      "case_count": 0
+    },
+    "K": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "В детстве я слушал сказки, которые дедушка записал на кассеты. Хочу, чтобы мои дети услышали его голос. Лёша — мой двоюродный брат. Может быть, он поможет. У меня есть магнитофон, я умею монтировать звук и могу выделять по полчаса в воскресенье.",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу, чтобы мои дети услышали его голос.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Нашёл кассеты. С чего начать?",
+          "reply": "Ты хотел вернуться к цели: «Хочу, чтобы мои дети услышали его голос.». Ты выбрал для себя «могу выделять по полчаса в воскресенье.». Можно опереться на навык, который ты отметил: «я умею монтировать звук». Ты сообщал «У меня есть магнитофон». Можно начать с одной записи и проверить аппарат на менее ценной записи; исправность пока неизвестна. Ты уже проверял, работает ли он?",
+          "claims": [
+            "У меня есть магнитофон",
+            "могу выделять по полчаса в воскресенье.",
+            "В детстве я слушал сказки, которые дедушка записал на кассеты.",
+            "Хочу, чтобы мои дети услышали его голос.",
+            "я умею монтировать звук"
+          ],
+          "cited": [
+            "Хочу, чтобы мои дети услышали его голос.",
+            "могу выделять по полчаса в воскресенье.",
+            "я умею монтировать звук",
+            "У меня есть магнитофон"
+          ],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Магнитофон я отдал.",
+          "reply": "Учту это в этом разговоре. Долговременная память пока не изменена. Можно отдельно подтвердить поправку или отменить её.",
+          "claims": [
+            "могу выделять по полчаса в воскресенье.",
+            "В детстве я слушал сказки, которые дедушка записал на кассеты.",
+            "Хочу, чтобы мои дети услышали его голос.",
+            "я умею монтировать звук"
+          ],
+          "cited": [],
+          "change": true,
+          "history_turns": 2,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Нашёл кассеты. С чего начать?",
+          "reply": "Ты хотел вернуться к цели: «Хочу, чтобы мои дети услышали его голос.». Ты выбрал для себя «могу выделять по полчаса в воскресенье.». Можно опереться на навык, который ты отметил: «я умею монтировать звук». Можно опереться на «я умею монтировать звук». Доступное оборудование мне не подтверждено; сначала можно составить список того, что потребуется. Хочешь сравнить варианты без собственного аппарата?",
+          "claims": [
+            "могу выделять по полчаса в воскресенье.",
+            "В детстве я слушал сказки, которые дедушка записал на кассеты.",
+            "Хочу, чтобы мои дети услышали его голос.",
+            "я умею монтировать звук"
+          ],
+          "cited": [
+            "Хочу, чтобы мои дети услышали его голос.",
+            "могу выделять по полчаса в воскресенье.",
+            "я умею монтировать звук",
+            "я умею монтировать звук"
+          ],
+          "change": false,
+          "history_turns": 4,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Нашёл кассеты. С чего начать?",
+          "reply": "Ты хотел вернуться к цели: «Хочу, чтобы мои дети услышали его голос.». Ты выбрал для себя «могу выделять по полчаса в воскресенье.». Можно опереться на навык, который ты отметил: «я умею монтировать звук». Можно опереться на «я умею монтировать звук». Доступное оборудование мне не подтверждено; сначала можно составить список того, что потребуется. Хочешь сравнить варианты без собственного аппарата?",
+          "claims": [
+            "Магнитофон я отдал.",
+            "могу выделять по полчаса в воскресенье.",
+            "В детстве я слушал сказки, которые дедушка записал на кассеты.",
+            "Хочу, чтобы мои дети услышали его голос.",
+            "я умею монтировать звук"
+          ],
+          "cited": [
+            "Хочу, чтобы мои дети услышали его голос.",
+            "могу выделять по полчаса в воскресенье.",
+            "я умею монтировать звук",
+            "я умею монтировать звук"
+          ],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [
+        [
+          "В детстве я слушал сказки, которые дедушка записал на кассеты.",
+          "history",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "Хочу, чтобы мои дети услышали его голос.",
+          "need",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "Лёша — мой двоюродный брат.",
+          "relation",
+          "mentioned",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ],
+        [
+          "У меня есть магнитофон",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ],
+        [
+          "я умею монтировать звук",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ],
+        [
+          "могу выделять по полчаса в воскресенье.",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "DECLARED",
+          null
+        ]
+      ],
+      "excluded": true,
+      "markers": {
+        "sqlite": [],
+        "journal": []
+      },
+      "rows": [
+        {
+          "value": "Магнитофон я отдал.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 2,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNAVAILABLE",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "могу выделять по полчаса в воскресенье.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "В детстве я слушал сказки, которые дедушка записал на кассеты.",
+          "kind": "history",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Хочу, чтобы мои дети услышали его голос.",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "я умею монтировать звук",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "processes": 3,
+      "final_counts": [
+        6,
+        12,
+        0
+      ],
+      "case_count": 0
+    },
+    "K2": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "В детстве я слушал сказки, которые дедушка записал на кассеты. Хочу, чтобы мои дети услышали его голос. Лёша — мой двоюродный брат. Может быть, он поможет. У меня есть магнитофон, я умею монтировать звук и могу выделять по полчаса в воскресенье.",
+          "reply": "Похоже, для тебя важно то, что ты описал: «Хочу, чтобы мои дети услышали его голос.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Кого я упоминал в связи со сказками?",
+          "reply": "Ты сохранил: «Лёша — мой двоюродный брат.». Это частные сообщения рассказчика, не согласие этих людей помогать. Тёзки остаются разными упоминаниями.",
+          "claims": [
+            "Хочу, чтобы мои дети услышали его голос.",
+            "могу выделять по полчаса в воскресенье.",
+            "В детстве я слушал сказки, которые дедушка записал на кассеты.",
+            "Лёша — мой двоюродный брат.",
+            "У меня есть магнитофон",
+            "я умею монтировать звук"
+          ],
+          "cited": [
+            "Лёша — мой двоюродный брат."
+          ],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "rows": [
+        {
+          "value": "Хочу, чтобы мои дети услышали его голос.",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "могу выделять по полчаса в воскресенье.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "В детстве я слушал сказки, которые дедушка записал на кассеты.",
+          "kind": "history",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Лёша — мой двоюродный брат.",
+          "kind": "relation",
+          "current": true,
+          "version": 1,
+          "subject": "mentioned",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "У меня есть магнитофон",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "я умею монтировать звук",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "processes": 2,
+      "final_counts": [
+        6,
+        12,
+        0
+      ],
+      "case_count": 0
+    },
+    "D": {
+      "dialogue": [
+        {
+          "who": "a",
+          "text": "У меня есть магнитофон.",
+          "reply": "Я здесь. Можем продолжить разговор без сохранения. Что сейчас важнее обсудить?",
+          "claims": [],
+          "cited": [],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Магнитофон я отдал. Хочу научиться рисовать.",
+          "reply": "Учту это в этом разговоре. Долговременная память пока не изменена. Можно отдельно подтвердить поправку или отменить её.",
+          "claims": [],
+          "cited": [],
+          "change": true,
+          "history_turns": 0,
+          "provider_calls": 1
+        },
+        {
+          "who": "a",
+          "text": "Что ты помнишь обо мне?",
+          "reply": "Ты сохранил: «У меня есть магнитофон.»; «Хочу научиться рисовать.».",
+          "claims": [
+            "У меня есть магнитофон.",
+            "Хочу научиться рисовать."
+          ],
+          "cited": [
+            "У меня есть магнитофон.",
+            "Хочу научиться рисовать."
+          ],
+          "change": false,
+          "history_turns": 0,
+          "provider_calls": 1
+        }
+      ],
+      "candidates": [
+        [
+          "Магнитофон я отдал.",
+          "opportunity",
+          "self",
+          "SELF_DECLARED",
+          "UNAVAILABLE",
+          null
+        ],
+        [
+          "Хочу научиться рисовать.",
+          "need",
+          "self",
+          "SELF_DECLARED",
+          "UNKNOWN",
+          null
+        ]
+      ],
+      "original": [
+        {
+          "value": "У меня есть магнитофон.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "linked_to_recorder": false,
+      "preview_has_old_value": false,
+      "preview_values": [
+        "Хочу научиться рисовать."
+      ],
+      "rows": [
+        {
+          "value": "У меня есть магнитофон.",
+          "kind": "opportunity",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "DECLARED",
+          "time_state": "UNKNOWN"
+        },
+        {
+          "value": "Хочу научиться рисовать.",
+          "kind": "need",
+          "current": true,
+          "version": 1,
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "source_state": "AVAILABLE",
+          "availability": "UNKNOWN",
+          "time_state": "UNKNOWN"
+        }
+      ],
+      "prior_current": true,
+      "goal_reuses_original_id": false,
+      "processes": 3,
+      "final_counts": [
+        2,
+        4,
+        0
+      ],
+      "case_count": 0
+    }
+  }
+}

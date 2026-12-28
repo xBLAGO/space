@@ -1,0 +1,13 @@
+{
+  "schema": "personal025-cold-restart-1",
+  "head": "e03d15958801588ba5f176ce6573cfd255ed0f28",
+  "status": "PASS",
+  "distinct_processes": true,
+  "same_database": true,
+  "records": 3,
+  "same_selected_memory": true,
+  "reply": "Ты хотел вернуться к цели: «Хочу сохранить семейные записи для детей.». Можно опереться на навык, который ты отметил: «Я умею монтировать звук.». Ты сообщал «У меня есть магнитофон.». Можно начать с одной записи и проверить аппарат на менее ценной записи; исправность пока неизвестна. Ты уже проверял, работает ли он?",
+  "replay_no_duplicate": true,
+  "no_implicit_plan": true,
+  "live_model": "NOT EXECUTED"
+}

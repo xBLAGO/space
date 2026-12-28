@@ -1,0 +1,17 @@
+{
+  "base": "02b90d9956638ef5c0725771eeccfd048df4e883",
+  "mode": "real HTTP IdentityRuntime PrivacyControl SQLite Chrome, synthetic",
+  "source_hashes": {
+    "tools/personal02/runtime.py": "e6896b63bb0d932fadb464648f69961bc8dfb1720e494968ab37e9d9d53ad6ff",
+    "tools/personal02/ui.js": "b2057487443dc98c735de5f66d9be21e595f24287a0aa6c378a6060582857ad4"
+  },
+  "story_reply": "Что именно изменилось? С чем можно сравнить наблюдение? Пока причина и возможная экономия неизвестны.",
+  "plan_contains_full_temporary_story_before_exact_edit": true,
+  "relation_also_present": true,
+  "manual_exact_edit_saved_only_goal": true,
+  "new_session_reply": "Что именно изменилось? С чем можно сравнить наблюдение? Пока причина и возможная экономия неизвестны.",
+  "new_session_used_saved_goal": false,
+  "selected_facets_supported": false,
+  "durable_before_confirmation": false,
+  "chrome": "150.0.7871.125"
+}

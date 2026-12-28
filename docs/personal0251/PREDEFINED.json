@@ -1,0 +1,66 @@
+{
+  "base": "b73f57f21081ce0032c3b614b2d8c7dff04f09fe",
+  "frozen_before_changes": true,
+  "cases": [
+    {
+      "id": "N01",
+      "text": "Хочу восстановить гербарий. У меня есть пресс.",
+      "expected": "need,opportunity"
+    },
+    {
+      "id": "N02",
+      "text": "Пресс я вернул. Хочу освоить каллиграфию.",
+      "expected": "separate update and goal"
+    },
+    {
+      "id": "N03",
+      "text": "Я учусь вязать.",
+      "expected": "owner learning"
+    },
+    {
+      "id": "N04",
+      "text": "Моя студия называется Лист-28.",
+      "expected": "owner named fact"
+    },
+    {
+      "id": "N05",
+      "text": "Брат сказал «Я ремонтирую лодки». А я изучаю устройство паруса.",
+      "expected": "quote separate from self"
+    },
+    {
+      "id": "N06",
+      "text": "Олег из хора поёт басом. Мой сосед Олег разводит цветы.",
+      "expected": "distinct mentions"
+    },
+    {
+      "id": "N07",
+      "text": "Хочу подготовить доклад. У меня есть тезисы. Могу выделить двадцать минут утром.",
+      "expected": "personal next step"
+    },
+    {
+      "id": "N08",
+      "text": "Хочу подготовить доклад. Тезисов пока нет. У меня есть записи опытов. Могу выделить два часа в субботу.",
+      "expected": "different grounded next step"
+    },
+    {
+      "id": "N09",
+      "text": "У меня есть проектор только до 17:30 25 декабря 2026 года по Москве.",
+      "expected": "exact availability boundary"
+    },
+    {
+      "id": "N10",
+      "text": "У меня есть микроскоп до вечера.",
+      "expected": "UNKNOWN deadline clarify"
+    },
+    {
+      "id": "N11",
+      "text": "Лестницу уже вернул. Как теперь быть?",
+      "expected": "temporary unavailable then explicit update"
+    },
+    {
+      "id": "N12",
+      "text": "Что мне понадобится, чтобы научиться читать чертежи?",
+      "expected": "topic-specific question no invented personal facts"
+    }
+  ]
+}

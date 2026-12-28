@@ -5,6 +5,15 @@ let csrf = '', editorRevision = 0, generation = 0, inspection = 0, refreshReques
 let preview = null, editor = null, phase = 'idle', busy = false, calendarWork = null;
 const inputs = ['alternative','alternativeSource','budget','budgetSource','part','partSource','modelCost','modelSource','minutes'];
 function say(text) { $('#status').textContent = text; }
+async function enableAgent(v) {
+  if(!v.agent025 || window.personalAgent025Mounted)return;
+  const module=await import('/agent025.js');
+  module.mount({api,say,render,clearEditor,refresh,
+    editor:()=>({editor_id:editorId,editor_revision:editorRevision}),
+    setRevision:v=>{if(!Number.isInteger(v)||v<editorRevision)throw Error('Версия редактора не подтверждена');editorRevision=v;},
+    basePreview:()=>preview,basePhase:()=>phase});
+  window.personalAgent025Mounted=true;
+}
 async function api(path, data) {
   const r = await fetch('/api/' + path, {method: data ? 'POST' : 'GET',
     headers: data ? {'Content-Type':'application/json','X-CSRF-Token':csrf} : {},
@@ -143,6 +152,7 @@ async function committed(result, already=true) {
   if(!already) { $('#message').value='';$('#command').value=''; }
   const seq=generation, receipt=already?'Подтверждение уже состоялось.':'Сохранено.';
   say(receipt+' Обновляется список «Сегодня».');
+  document.dispatchEvent(new CustomEvent('personal02:committed'));
   try {
     const applied=await refresh();
     if(seq===generation && applied)say(receipt+' Показано фактическое состояние'+(result.case?': версия '+result.case.version:'')+'.');
@@ -360,7 +370,7 @@ function showPreviews(options) {
 document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>prepare(b.dataset.choice));
 $('#login').onclick=async()=>{
   try { const v=await api('login',{username:$('#username').value,password:$('#password').value}); csrf=v.csrf;
-    clearEditor(); $('#password').value=''; $('#message').value=''; $('#command').value=''; $('#auth').hidden=true; $('#workspace').hidden=false; await refresh();
+    clearEditor(); $('#password').value=''; $('#message').value=''; $('#command').value=''; $('#auth').hidden=true; $('#workspace').hidden=false; await enableAgent(v); await refresh();
   } catch(e) { say(e.message); }
 };
 $('#logout').onclick=async()=>{ try { await api('logout',{}); clearEditor(); location.reload(); } catch(e) { say('Выход не подтверждён. Повторите.'); } };
@@ -374,7 +384,7 @@ $('#refresh').onclick=async()=>{
 $('#example').onclick=async()=>{
   try { const v=await api('example'); $('#economy').replaceChildren(economicsTable({...v.case,budget_remaining:v.budget_remaining_rub,ai_attributable_saving:v.ai_attributable_saving})); say(v.warning); } catch(e) { say(e.message); }
 };
-(async()=>{ try { csrf=(await api('me')).csrf; $('#auth').hidden=true; $('#workspace').hidden=false; await refresh(); } catch(e){if(!$('#workspace').hidden)say('Список «Сегодня» не обновлён. Повторите обновление.');} controls(); })();
+(async()=>{ try { const me=await api('me');csrf=me.csrf; $('#auth').hidden=true; $('#workspace').hidden=false; await enableAgent(me); await refresh(); } catch(e){if(!$('#workspace').hidden)say('Список «Сегодня» не обновлён. Повторите обновление.');} controls(); })();
 
 // Re-read selection when returning to the tab, without any durable write.
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible' && !$('#workspace').hidden)$('#refresh').click();});

@@ -4,7 +4,7 @@ on:
   push:
     branches: ["feat/**", "fix/**", "integration/**"]
   pull_request:
-    branches: ["feat/foundation-09-3-collective-custody", "feat/foundation-09-2-capital-governance", "feat/foundation-09-1-durable-capital", "feat/foundation-09-collective-balance", "feat/uel-03-checkpoint-recovery", "feat/uel-02-local-durable-ledger", "docs/universal-event-ledger-01", "feat/collective-calculator-01", "integration/foundation-02-unified-mvp", "feat/privacy-01-4-operational-retention", "feat/privacy-01-3-data-lifecycle", "fix/privacy-01-2-context-fencing", "feat/foundation-help-01-1", "feat/foundation-help-01", "integration/foundation-01-06-1", "main", "feat/foundation-04-semantic-memory", "fix/foundation-04-memory-pilot", "feat/foundation-05-identity-store", "feat/foundation-05-secure-identity-runtime", "feat/foundation-05-privacy-recovery", "feat/foundation-06-human-interface-05-4"]
+    branches: ["feat/personal-mvp-02", "feat/foundation-09-3-collective-custody", "feat/foundation-09-2-capital-governance", "feat/foundation-09-1-durable-capital", "feat/foundation-09-collective-balance", "feat/uel-03-checkpoint-recovery", "feat/uel-02-local-durable-ledger", "docs/universal-event-ledger-01", "feat/collective-calculator-01", "integration/foundation-02-unified-mvp", "feat/privacy-01-4-operational-retention", "feat/privacy-01-3-data-lifecycle", "fix/privacy-01-2-context-fencing", "feat/foundation-help-01-1", "feat/foundation-help-01", "integration/foundation-01-06-1", "main", "feat/foundation-04-semantic-memory", "fix/foundation-04-memory-pilot", "feat/foundation-05-identity-store", "feat/foundation-05-secure-identity-runtime", "feat/foundation-05-privacy-recovery", "feat/foundation-06-human-interface-05-4"]
   workflow_dispatch:
 
 permissions:
@@ -97,6 +97,12 @@ jobs:
         run: PYTHONPATH=.:src python -m tools.personal02.check024 --synthetic --output "$RUNNER_TEMP/personal024-refresh" --chrome "$(command -v google-chrome)"
       - name: Personal 02.4 next local day and cold restart on real HTTP and Chrome
         run: PYTHONPATH=.:src python -m tools.personal02.nextday024 --synthetic --new-root "$RUNNER_TEMP/personal024-nextday-state" --output "$RUNNER_TEMP/personal024-nextday" --chrome "$(command -v google-chrome)"
+      - name: Personal Agent 02.5 selected memory on HTTP SQLite and Chrome
+        run: PYTHONPATH=.:src python -m tools.personal02.check025 --output "$RUNNER_TEMP/personal025-browser" --chrome "$(command -v google-chrome)"
+      - name: Personal Agent 02.5.1 consent correction and lost receipt browser regression
+        run: PYTHONPATH=.:src python -m tools.personal02.check0251 --output "$RUNNER_TEMP/personal0251-browser" --chrome "$(command -v google-chrome)"
+      - name: Personal Agent 02.5 cold process restart and receipt replay
+        run: PYTHONPATH=.:src python -m tools.personal02.restart025 --synthetic --new-root "$RUNNER_TEMP/personal025-restart-state" --output "$RUNNER_TEMP/personal025-restart.json"
       - name: Real Chrome WebAuthn UI (virtual CTAP2, synthetic localhost)
         run: python tools/pilot_browser_check.py --chrome "$(command -v google-chrome)" --output "$RUNNER_TEMP/browser-evidence" --integration
       - name: Help 01 two-person browser cycle
@@ -161,6 +167,9 @@ jobs:
             ${{ runner.temp }}/personal021-restart.json
             ${{ runner.temp }}/personal024-refresh
             ${{ runner.temp }}/personal024-nextday
+            ${{ runner.temp }}/personal025-browser
+            ${{ runner.temp }}/personal0251-browser
+            ${{ runner.temp }}/personal025-restart.json
             ${{ runner.temp }}/integration-evidence.json
             ${{ runner.temp }}/help-browser
             ${{ runner.temp }}/help-demo.json
@@ -452,4 +461,4 @@ jobs:
       - name: Docker personal consent, restart and synthetic economics (no network)
         run: |
           docker run --rm --network none -v "$PWD/tools:/app/tools:ro" -v "$PWD/tests:/app/tests:ro" --entrypoint python \
-            xblago-space:${{ github.sha }} -m unittest tests.test_personal02 tests.test_personal021 tests.test_personal022 tests.test_personal023 tests.test_personal024 -v
+            xblago-space:${{ github.sha }} -m unittest tests.test_personal02 tests.test_personal021 tests.test_personal022 tests.test_personal023 tests.test_personal024 tests.test_personal025 -v

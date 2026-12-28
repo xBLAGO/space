@@ -1,0 +1,285 @@
+{
+  "head": "18f7e83fc9a82ba5b495551addb05cbc6d9d00ab",
+  "mode": "LOCAL_TEST_PROVIDER_NOT_LIVE_MODEL",
+  "cases": [
+    {
+      "id": "N01",
+      "text": "Хочу восстановить гербарий. У меня есть пресс.",
+      "expected": "need,opportunity",
+      "reply": "Похоже, для тебя важно то, что ты описал: «Хочу восстановить гербарий.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+      "candidates": [
+        {
+          "quote": "Хочу восстановить гербарий.",
+          "kind": "need",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "UNKNOWN",
+          "valid_until": null,
+          "target": null
+        },
+        {
+          "quote": "У меня есть пресс.",
+          "kind": "opportunity",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "DECLARED",
+          "valid_until": null,
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N02",
+      "text": "Пресс я вернул. Хочу освоить каллиграфию.",
+      "expected": "separate update and goal",
+      "reply": "Похоже, для тебя важно то, что ты описал: «Хочу освоить каллиграфию.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+      "candidates": [
+        {
+          "quote": "Пресс я вернул.",
+          "kind": "opportunity",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "UNAVAILABLE",
+          "valid_until": null,
+          "target": null
+        },
+        {
+          "quote": "Хочу освоить каллиграфию.",
+          "kind": "need",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "UNKNOWN",
+          "valid_until": null,
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N03",
+      "text": "Я учусь вязать.",
+      "expected": "owner learning",
+      "reply": "Спасибо, что рассказал. Можно просто побыть с этим воспоминанием, без плана действий.",
+      "candidates": [
+        {
+          "quote": "Я учусь вязать.",
+          "kind": "history",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "UNKNOWN",
+          "valid_until": null,
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N04",
+      "text": "Моя студия называется Лист-28.",
+      "expected": "owner named fact",
+      "reply": "Спасибо, что рассказал. Можно просто побыть с этим воспоминанием, без плана действий.",
+      "candidates": [
+        {
+          "quote": "Моя студия называется Лист-28.",
+          "kind": "history",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "UNKNOWN",
+          "valid_until": null,
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N05",
+      "text": "Брат сказал «Я ремонтирую лодки». А я изучаю устройство паруса.",
+      "expected": "quote separate from self",
+      "reply": "Спасибо, что рассказал. Можно просто побыть с этим воспоминанием, без плана действий.",
+      "candidates": [
+        {
+          "quote": "Брат сказал «Я ремонтирую лодки».",
+          "kind": "history",
+          "subject": "mentioned",
+          "truth": "QUOTE",
+          "availability": "UNKNOWN",
+          "valid_until": null,
+          "target": null
+        },
+        {
+          "quote": "А я изучаю устройство паруса.",
+          "kind": "history",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "UNKNOWN",
+          "valid_until": null,
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N06",
+      "text": "Олег из хора поёт басом. Мой сосед Олег разводит цветы.",
+      "expected": "distinct mentions",
+      "reply": "Я здесь. Можем продолжить разговор без сохранения. Что сейчас важнее обсудить?",
+      "candidates": [
+        {
+          "quote": "Олег из хора поёт басом.",
+          "kind": "relation",
+          "subject": "mentioned",
+          "truth": "SELF_DECLARED",
+          "availability": "UNKNOWN",
+          "valid_until": null,
+          "target": null
+        },
+        {
+          "quote": "Мой сосед Олег разводит цветы.",
+          "kind": "relation",
+          "subject": "mentioned",
+          "truth": "SELF_DECLARED",
+          "availability": "UNKNOWN",
+          "valid_until": null,
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N07",
+      "text": "Хочу подготовить доклад. У меня есть тезисы. Могу выделить двадцать минут утром.",
+      "expected": "personal next step",
+      "reply": "Похоже, для тебя важно то, что ты описал: «Хочу подготовить доклад.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+      "candidates": [
+        {
+          "quote": "Хочу подготовить доклад.",
+          "kind": "need",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "DECLARED",
+          "valid_until": null,
+          "target": null
+        },
+        {
+          "quote": "У меня есть тезисы.",
+          "kind": "opportunity",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "DECLARED",
+          "valid_until": null,
+          "target": null
+        },
+        {
+          "quote": "Могу выделить двадцать минут утром.",
+          "kind": "opportunity",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "DECLARED",
+          "valid_until": null,
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N08",
+      "text": "Хочу подготовить доклад. Тезисов пока нет. У меня есть записи опытов. Могу выделить два часа в субботу.",
+      "expected": "different grounded next step",
+      "reply": "Похоже, для тебя важно то, что ты описал: «Хочу подготовить доклад.». Хочешь рассказать об этом подробнее или вместе подумать, с чего начать?",
+      "candidates": [
+        {
+          "quote": "Хочу подготовить доклад.",
+          "kind": "need",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "DECLARED",
+          "valid_until": null,
+          "target": null
+        },
+        {
+          "quote": "У меня есть записи опытов.",
+          "kind": "opportunity",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "DECLARED",
+          "valid_until": null,
+          "target": null
+        },
+        {
+          "quote": "Могу выделить два часа в субботу.",
+          "kind": "opportunity",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "DECLARED",
+          "valid_until": null,
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N09",
+      "text": "У меня есть проектор только до 17:30 25 декабря 2026 года по Москве.",
+      "expected": "exact availability boundary",
+      "reply": "Я здесь. Можем продолжить разговор без сохранения. Что сейчас важнее обсудить?",
+      "candidates": [
+        {
+          "quote": "У меня есть проектор только до 17:30 25 декабря 2026 года по Москве.",
+          "kind": "opportunity",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "DECLARED",
+          "valid_until": "2026-12-25T17:30:00+03:00",
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N10",
+      "text": "У меня есть микроскоп до вечера.",
+      "expected": "UNKNOWN deadline clarify",
+      "reply": "Я здесь. Можем продолжить разговор без сохранения. Что сейчас важнее обсудить?",
+      "candidates": [
+        {
+          "quote": "У меня есть микроскоп до вечера.",
+          "kind": "opportunity",
+          "subject": "self",
+          "truth": "SELF_DECLARED",
+          "availability": "UNKNOWN",
+          "valid_until": null,
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N11",
+      "text": "Лестницу уже вернул. Как теперь быть?",
+      "expected": "temporary unavailable then explicit update",
+      "reply": "Сейчас я не вижу в доступном контексте сохранённой цели по этой теме. К чему ты хотел вернуться?",
+      "candidates": [
+        {
+          "quote": "Лестницу уже вернул.",
+          "kind": "opportunity",
+          "subject": "unknown",
+          "truth": "SELF_DECLARED",
+          "availability": "UNAVAILABLE",
+          "valid_until": null,
+          "target": null
+        }
+      ],
+      "durable_records": 0
+    },
+    {
+      "id": "N12",
+      "text": "Что мне понадобится, чтобы научиться читать чертежи?",
+      "expected": "topic-specific question no invented personal facts",
+      "reply": "Чтобы начать читать чертежи, можно выбрать один короткий пример и разобрать его по шагам. Что ты уже пробовал по этой теме?",
+      "candidates": [],
+      "durable_records": 0
+    }
+  ],
+  "note": "Observations, not independent human utility scores; expected text was frozen before changes."
+}

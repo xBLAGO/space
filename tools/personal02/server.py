@@ -36,9 +36,11 @@ def handler(app):
             try:
                 if self.path=='/':return self.send(200,Path(__file__).with_name('index.html').read_text(),html=True)
                 if self.path=='/ui.js':return self.send(200,Path(__file__).with_name('ui.js').read_text(),html=True,content_type='text/javascript; charset=utf-8')
+                if self.path=='/agent025.js' and getattr(app,'agent025',False):
+                    return self.send(200,Path(__file__).with_name('agent025.js').read_text(),html=True,content_type='text/javascript; charset=utf-8')
                 if self.path=='/api/today':return self.send(200,app.today(self.token()))
                 if self.path=='/api/me':
-                    _,csrf=app.web.session(self.token());return self.send(200,{'csrf':csrf})
+                    _,csrf=app.web.session(self.token());return self.send(200,{'csrf':csrf,**({'agent025':True} if getattr(app,'agent025',False) else {})})
                 if self.path=='/api/example':
                     app.web.session(self.token());return self.send(200,app.teaching_example())
                 self.send(404,{'error':'Not found'})
@@ -56,10 +58,18 @@ def handler(app):
                 if not isinstance(data,dict):raise ApiError(400,'Object required')
                 if self.path=='/api/login':
                     token,csrf=app.web.login(data.get('username',''),data.get('password',''))
-                    return self.send(200,{'csrf':csrf},'blago_session='+token+'; HttpOnly; SameSite=Strict; Path=/')
+                    return self.send(200,{'csrf':csrf,**({'agent025':True} if getattr(app,'agent025',False) else {})},'blago_session='+token+'; HttpOnly; SameSite=Strict; Path=/')
                 token=self.token();_,csrf=app.web.session(token)
                 if not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),csrf):raise ApiError(403,'CSRF rejected')
-                if self.path=='/api/calendar-date':result=app.calendar_date(token,**data)
+                if self.path.startswith('/api/agent/'):
+                    if not getattr(app,'agent025',False):raise ApiError(404,'Not found')
+                    methods={'talk':app.agent_talk,'command':app.agent_command,'state':app.agent_state,
+                             'candidates':app.agent_candidates,'preview':app.agent_preview,'mutation':app.agent_mutation,
+                             'plan':app.agent_plan,'new-dialogue':app.agent_new_dialogue,'edit':app.agent_edit}
+                    method=methods.get(self.path[len('/api/agent/'):])
+                    if method is None:raise ApiError(404,'Not found')
+                    result=method(token,**data)
+                elif self.path=='/api/calendar-date':result=app.calendar_date(token,**data)
                 elif self.path=='/api/command':result=app.command(token,**data)
                 elif self.path=='/api/prepare':result=app.prepare(token,**data)
                 elif self.path=='/api/begin-edit':result=app.begin_edit(token,**data)
@@ -84,11 +94,13 @@ def handler(app):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,required=True);p.add_argument('--synthetic',action='store_true',required=True)
+    p.add_argument('--agent025',action='store_true',help='Opt-in local test ChatProvider and selective private memory')
     p.add_argument('--calendar-at',help='Synthetic product clock only: timezone-aware ISO timestamp; security clocks are unchanged')
     p.add_argument('--init',action='store_true');p.add_argument('--bind',default='127.0.0.1');p.add_argument('--port',type=int,default=8767)
     args=p.parse_args()
     addr=ipaddress.ip_address(args.bind)
     if not (addr.is_loopback or addr.is_private) or addr.is_unspecified: p.error('Explicit private LAN or loopback address required')
+    if args.agent025 and not addr.is_loopback:p.error('Personal Agent 02.5 is loopback-only')
     if args.init:config=create(args.root,context_fencing=True,lifecycle=True)
     else:config=json.loads((args.root/'public-config.json').read_text())
     if config.get('XBLAGO_INTEGRATION_MODE')!='synthetic' or config.get('XBLAGO_LLM_PROVIDER')!='local':p.error('Synthetic local configuration required')
@@ -109,7 +121,12 @@ def main():
         at=datetime.fromisoformat(args.calendar_at)
         if at.tzinfo is None:p.error('--calendar-at requires an offset')
         calendar_clock=lambda:at
-    server=ThreadingHTTPServer((args.bind,args.port),handler(PersonalRuntime(web,calendar_clock=calendar_clock)))
+    runtime=PersonalRuntime(web,calendar_clock=calendar_clock)
+    if args.agent025:
+        os.environ['BLAGO_PERSONAL_AGENT025']='synthetic-only'
+        from tools.personal02.agent025_runtime import PersonalAgentRuntime
+        runtime=PersonalAgentRuntime(web,calendar_clock=calendar_clock)
+    server=ThreadingHTTPServer((args.bind,args.port),handler(runtime))
     server.allowed_hosts={f'{args.bind}:{args.port}'}
     print(f'http://{args.bind}:{args.port}/ · SYNTHETIC ONLY',flush=True)
     server.serve_forever()
